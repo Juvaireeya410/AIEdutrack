@@ -1,8 +1,7 @@
 // Central API configuration for AIEdutrack (Local, GitHub Pages, and Android APK).
 // After deploying the backend on Render, replace LIVE_API_BASE with your Render URL (no trailing slash).
 (function () {
-    const LIVE_API_BASE = "https://YOUR-RENDER-BACKEND.onrender.com";
-
+const LIVE_API_BASE = "https://aiedutrack-api.onrender.com";
     const isCapacitor =
         Boolean(
             window.Capacitor &&
