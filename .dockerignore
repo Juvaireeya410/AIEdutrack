@@ -1,0 +1,12 @@
+**/.git
+**/.vs
+**/bin
+**/obj
+**/node_modules
+android
+AIEdutrack/App_Data
+AIEdutrack/appsettings.Development.json
+*.user
+*.suo
+*.apk
+*.aab

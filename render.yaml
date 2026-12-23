@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: aiedutrack-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aiedutrack-db
+          property: connectionString
+      - key: Jwt__Key
+        generateValue: true
+      - key: Jwt__Issuer
+        value: AIEdutrack
+      - key: Jwt__Audience
+        value: AIEdutrackClient
+      - key: Gemini__Model
+        value: gemini-3.5-flash-lite
+      - key: Gemini__ApiKey
+        sync: false
+
+databases:
+  - name: aiedutrack-db
+    plan: free
+    databaseName: aiedutrack
+    user: aiedutrack_user

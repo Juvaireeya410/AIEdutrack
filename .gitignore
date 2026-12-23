@@ -1,0 +1,26 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.log
+
+# Local secrets & uploads (NEVER push to GitHub)
+AIEdutrack/appsettings.Development.json
+AIEdutrack/App_Data/
+.env
+.env.*
+
+# Node / Capacitor
+node_modules/
+
+# Android build outputs & signing keys
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
