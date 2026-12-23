@@ -1,0 +1,2132 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AIEdutrack | Learn Smarter, Grow Faster</title>
+    <meta name="description" content="Interactive quizzes, live learning, flashcards and student progress tracking with AIEdutrack.">
+
+    <style>
+        :root {
+            --primary: #6246e5;
+            --primary-dark: #4930bd;
+            --blue: #4385f5;
+            --yellow: #ffd166;
+            --ink: #201d43;
+            --muted: #77758f;
+            --bg: #f8f8ff;
+            --white: #ffffff;
+            --border: #ecebfa;
+            --green: #1ca879;
+            --shadow: 0 18px 50px rgba(61, 46, 140, .10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+            body.modal-open {
+                overflow: hidden;
+            }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: 0 auto;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 19px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s, background .2s;
+            text-align: center;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+            .btn:hover {
+                transform: translateY(-2px);
+            }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(135deg, var(--primary), #7959f6);
+            box-shadow: 0 8px 20px #6246e52d;
+        }
+
+            .btn-primary:hover {
+                box-shadow: 0 12px 25px #6246e540;
+            }
+
+        .btn-outline {
+            color: var(--ink);
+            background: white;
+            border-color: var(--border);
+        }
+
+            .btn-outline:hover {
+                border-color: #c8c0ff;
+                background: #fbfaff;
+            }
+
+        /* NAVIGATION */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(236,235,250,.9);
+        }
+
+        .nav-inner {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 850;
+            letter-spacing: -.9px;
+            white-space: nowrap;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            color: white;
+            font-size: 23px;
+            background: linear-gradient(135deg, var(--primary), var(--blue));
+            box-shadow: 0 7px 18px #6246e536;
+        }
+
+        .brand-ai {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+            .nav-links a {
+                color: #65627d;
+                font-size: 14px;
+                font-weight: 650;
+            }
+
+                .nav-links a:hover,
+                .footer-links a:hover {
+                    color: var(--primary);
+                }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 43px;
+            height: 43px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            color: var(--ink);
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            padding: 78px 0 75px;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 85% 18%, #e4e0ff 0, transparent 31%), radial-gradient(ellipse at 8% 85%, #e7f0ff 0, transparent 30%), #fafaff;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.03fr .97fr;
+            align-items: center;
+            gap: 54px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 13px;
+            border: 1px solid #e6e0ff;
+            border-radius: 30px;
+            color: #5c43d5;
+            background: #f1edff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            background: #21bd89;
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            max-width: 600px;
+            margin: 23px 0 20px;
+            font-size: clamp(40px, 5vw, 62px);
+            line-height: 1.09;
+            letter-spacing: -2.6px;
+            font-weight: 850;
+        }
+
+        .gradient-text {
+            color: var(--primary);
+            background: linear-gradient(100deg, #6246e5, #4385f5);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            max-width: 510px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+            .hero-actions .btn {
+                padding: 15px 22px;
+            }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .note-checks {
+            display: flex;
+            gap: 5px;
+        }
+
+            .note-checks span {
+                display: grid;
+                place-items: center;
+                width: 24px;
+                height: 24px;
+                color: #258b68;
+                background: #dff8ee;
+                border-radius: 50%;
+            }
+
+        /* DASHBOARD PREVIEW */
+
+        .hero-visual {
+            position: relative;
+            min-width: 0;
+        }
+
+        .visual-glow {
+            position: absolute;
+            inset: 9% 4%;
+            background: linear-gradient(135deg, #a89aff, #83bdff);
+            border-radius: 45px;
+            filter: blur(45px);
+            opacity: .24;
+        }
+
+        .dashboard-card {
+            position: relative;
+            padding: 25px;
+            border: 1px solid white;
+            border-radius: 26px;
+            background: rgba(255,255,255,.96);
+            box-shadow: 0 30px 85px rgba(59,43,137,.16);
+        }
+
+        .dash-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 23px;
+        }
+
+        .dash-heading {
+            font-size: 16px;
+            font-weight: 850;
+        }
+
+        .dash-subheading {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .live-badge {
+            padding: 6px 10px;
+            border-radius: 30px;
+            color: #15865e;
+            background: #e2f8ee;
+            font-size: 10px;
+            font-weight: 850;
+        }
+
+        .dash-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 10px;
+        }
+
+        .dash-stat {
+            padding: 14px 10px;
+            border: 1px solid #f0effa;
+            border-radius: 15px;
+            background: #fcfbff;
+        }
+
+        .dash-stat-icon {
+            font-size: 19px;
+        }
+
+        .dash-stat strong {
+            display: block;
+            margin-top: 7px;
+            font-size: 20px;
+        }
+
+        .dash-stat small {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .dash-stat:nth-child(1) strong {
+            color: var(--primary);
+        }
+
+        .dash-stat:nth-child(2) strong {
+            color: #2588e8;
+        }
+
+        .dash-stat:nth-child(3) strong {
+            color: #15966c;
+        }
+
+        .dash-quiz {
+            margin-top: 20px;
+            padding: 18px;
+            border: 1px solid #eae7ff;
+            border-radius: 18px;
+            background: linear-gradient(125deg, #f5f1ff, #f3f8ff);
+        }
+
+        .quiz-topline {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+        }
+
+            .quiz-topline strong {
+                font-size: 13px;
+            }
+
+            .quiz-topline span {
+                color: #6c54d9;
+                font-size: 10px;
+                font-weight: 850;
+            }
+
+        .quiz-question {
+            margin-top: 10px;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-top: 14px;
+        }
+
+        .quiz-option {
+            padding: 10px;
+            border: 1px solid #e8e5f7;
+            border-radius: 10px;
+            color: #5f5a7c;
+            background: white;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+            .quiz-option.correct {
+                border-color: #82d8b8;
+                color: #16825b;
+                background: #e8fff5;
+            }
+
+        .dash-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #eeedf7;
+        }
+
+            .dash-bottom small {
+                color: var(--muted);
+                font-size: 10px;
+            }
+
+        .dash-progress {
+            width: 105px;
+            height: 7px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #eae7fa;
+        }
+
+            .dash-progress span {
+                display: block;
+                width: 78%;
+                height: 100%;
+                border-radius: inherit;
+                background: linear-gradient(90deg, var(--primary), var(--blue));
+            }
+
+        .floating-pill {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 16px;
+            border: 1px solid white;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 15px 40px #35247b1c;
+        }
+
+        .float-icon {
+            display: grid;
+            place-items: center;
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            background: #fff3d4;
+            font-size: 19px;
+        }
+
+        .floating-pill strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .floating-pill small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .pill-one {
+            top: 8%;
+            right: -20px;
+        }
+
+        .pill-two {
+            bottom: 7%;
+            left: -27px;
+        }
+
+            .pill-two .float-icon {
+                background: #e0f8ed;
+            }
+
+        /* TRUST STRIP */
+
+        .trust-strip {
+            padding: 26px 0;
+            border-top: 1px solid #efedf9;
+            border-bottom: 1px solid #efedf9;
+            background: white;
+        }
+
+        .trust-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .trust-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #565373;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+            .trust-item span {
+                font-size: 19px;
+            }
+
+        /* SECTIONS */
+
+        .section {
+            padding: 88px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 43px;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin: 12px 0;
+            font-size: clamp(29px,4vw,41px);
+            line-height: 1.2;
+            letter-spacing: -1.3px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* FEATURES */
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 19px;
+        }
+
+        .feature-card {
+            padding: 25px 22px;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            background: white;
+            box-shadow: 0 6px 22px #382a7908;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+            .feature-card:hover {
+                transform: translateY(-6px);
+                box-shadow: var(--shadow);
+            }
+
+        .feature-icon {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            font-size: 24px;
+        }
+
+        .feature-card:nth-child(1) .feature-icon {
+            background: #eee9ff;
+        }
+
+        .feature-card:nth-child(2) .feature-icon {
+            background: #e5f0ff;
+        }
+
+        .feature-card:nth-child(3) .feature-icon {
+            background: #fff1ce;
+        }
+
+        .feature-card:nth-child(4) .feature-icon {
+            background: #def8ed;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 9px;
+            font-size: 17px;
+        }
+
+        .feature-card p {
+            min-height: 66px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 17px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 850;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-section {
+            background: white;
+            border-top: 1px solid #efedf9;
+            border-bottom: 1px solid #efedf9;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 25px;
+        }
+
+        .step-card {
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: #fdfcff;
+        }
+
+        .step-number {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            margin-bottom: 19px;
+            border-radius: 14px;
+            color: white;
+            background: linear-gradient(135deg,var(--primary),var(--blue));
+            font-size: 17px;
+            font-weight: 850;
+        }
+
+        .step-card h3 {
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* JOIN QUIZ */
+
+        .join-section {
+            padding: 82px 0;
+        }
+
+        .join-card {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            padding: 43px;
+            overflow: hidden;
+            border-radius: 28px;
+            color: white;
+            background: linear-gradient(120deg,#4930bd,#6847e9 55%,#4385f5);
+            box-shadow: 0 22px 55px #6246e52c;
+        }
+
+        .join-copy {
+            position: relative;
+            z-index: 1;
+            max-width: 570px;
+        }
+
+            .join-copy .section-tag {
+                color: #ffe29b;
+            }
+
+            .join-copy h2 {
+                margin: 12px 0;
+                font-size: clamp(27px,3.5vw,38px);
+                line-height: 1.2;
+            }
+
+            .join-copy p {
+                color: #e7e3ff;
+                font-size: 13px;
+                line-height: 1.9;
+            }
+
+        .join-action {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .btn-yellow {
+            padding: 15px 22px;
+            color: #34225f;
+            background: var(--yellow);
+        }
+
+        /* ROLE CARDS */
+
+        .roles-section {
+            padding: 10px 0 88px;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 23px;
+        }
+
+        .role-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 29px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: white;
+            box-shadow: 0 8px 30px #382a7907;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+            .role-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow);
+            }
+
+        .role-icon {
+            display: grid;
+            place-items: center;
+            width: 62px;
+            height: 62px;
+            flex-shrink: 0;
+            border-radius: 18px;
+            background: #eee9ff;
+            font-size: 30px;
+        }
+
+        .role-card:nth-child(2) .role-icon {
+            background: #e5f0ff;
+        }
+
+        .role-content {
+            flex: 1;
+        }
+
+            .role-content h3 {
+                margin-bottom: 7px;
+                font-size: 19px;
+            }
+
+            .role-content p {
+                margin-bottom: 17px;
+                color: var(--muted);
+                font-size: 12px;
+                line-height: 1.9;
+            }
+
+            .role-content .btn {
+                padding: 11px 16px;
+                font-size: 12px;
+            }
+
+        /* FOOTER */
+
+        footer {
+            padding: 38px 0 22px;
+            border-top: 1px solid #eceaf8;
+            background: white;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 35px;
+            padding-bottom: 28px;
+        }
+
+        .footer-brand {
+            max-width: 330px;
+        }
+
+            .footer-brand p {
+                margin-top: 13px;
+                color: var(--muted);
+                font-size: 12px;
+                line-height: 1.9;
+            }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-top: 12px;
+        }
+
+            .footer-links a {
+                color: #66637f;
+                font-size: 12px;
+                font-weight: 700;
+            }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #f0eff8;
+            color: #89869e;
+            font-size: 11px;
+        }
+
+        /* LOGIN SELECTION POPUP */
+
+        .login-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25,20,60,.62);
+            backdrop-filter: blur(6px);
+        }
+
+            .login-modal.show {
+                display: flex;
+            }
+
+        .login-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px 24px;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 25px 80px rgba(20,15,60,.25);
+            animation: modalIn .2s ease-out;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .login-modal-close {
+            position: absolute;
+            top: 13px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 12px;
+            background: #f3f1fc;
+            color: var(--ink);
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .login-modal-card h2 {
+            margin: 5px 35px 8px 0;
+            color: var(--ink);
+            font-size: 25px;
+            line-height: 1.3;
+        }
+
+        .login-modal-card > p {
+            margin-bottom: 24px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .login-choice {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            margin-top: 12px;
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: white;
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+            transition: border-color .2s, background .2s, transform .2s;
+        }
+
+            .login-choice:hover,
+            .login-choice:focus-visible {
+                border-color: #a99aff;
+                background: #f8f6ff;
+                transform: translateY(-2px);
+                outline: none;
+            }
+
+        .login-choice-icon {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: #eee9ff;
+            font-size: 27px;
+        }
+
+        .login-choice.teacher .login-choice-icon {
+            background: #e5f0ff;
+        }
+
+        .login-choice-copy {
+            flex: 1;
+        }
+
+            .login-choice-copy strong {
+                display: block;
+                font-size: 16px;
+            }
+
+            .login-choice-copy small {
+                display: block;
+                margin-top: 3px;
+                color: var(--muted);
+                font-size: 12px;
+            }
+
+        .login-choice-arrow {
+            color: var(--primary);
+            font-size: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero-grid {
+                gap: 35px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .pill-one {
+                right: -8px;
+            }
+
+            .pill-two {
+                left: -8px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .nav-inner {
+                min-height: 70px;
+            }
+
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                display: none;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 5% 18px;
+                border-bottom: 1px solid var(--border);
+                background: white;
+                box-shadow: 0 18px 25px #35247b0d;
+            }
+
+                .nav-links.open {
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                .nav-links a {
+                    padding: 12px 0;
+                    border-bottom: 1px solid #f2f0fa;
+                }
+
+            .nav-actions .btn-outline {
+                display: none;
+            }
+
+            .nav-actions .btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 20px;
+            }
+
+            .hero {
+                padding: 54px 0 60px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .hero-copy {
+                text-align: center;
+            }
+
+            .hero h1 {
+                margin-top: 20px;
+                font-size: clamp(38px,9vw,54px);
+                letter-spacing: -1.8px;
+            }
+
+            .hero-description {
+                margin: 0 auto;
+                font-size: 14px;
+            }
+
+            .hero-actions,
+            .hero-note {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                width: min(100%,500px);
+                margin: 0 auto;
+            }
+
+            .dashboard-card {
+                padding: 20px;
+            }
+
+            .pill-one {
+                top: -24px;
+                right: 0;
+            }
+
+            .pill-two {
+                bottom: -26px;
+                left: 0;
+            }
+
+            .trust-inner {
+                justify-content: center;
+                gap: 18px 25px;
+            }
+
+            .trust-label {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-heading {
+                margin-bottom: 30px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .step-card {
+                padding: 23px;
+            }
+
+            .join-section {
+                padding: 60px 0;
+            }
+
+            .join-card {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 30px 25px;
+                border-radius: 22px;
+            }
+
+            .roles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .roles-section {
+                padding-bottom: 65px;
+            }
+
+            .footer-main {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .container {
+                width: 91%;
+            }
+
+            .nav-actions .btn-primary {
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+                .hero-actions .btn {
+                    width: 100%;
+                }
+
+            .dashboard-card {
+                padding: 15px;
+                border-radius: 20px;
+            }
+
+            .dash-stats {
+                gap: 6px;
+            }
+
+            .dash-stat {
+                padding: 10px 7px;
+            }
+
+                .dash-stat strong {
+                    font-size: 18px;
+                }
+
+                .dash-stat small {
+                    font-size: 9px;
+                }
+
+            .quiz-options {
+                gap: 7px;
+            }
+
+            .quiz-option {
+                padding: 9px 7px;
+                font-size: 10px;
+            }
+
+            .floating-pill {
+                padding: 9px 11px;
+            }
+
+                .floating-pill .float-icon {
+                    width: 32px;
+                    height: 32px;
+                    font-size: 16px;
+                }
+
+                .floating-pill strong {
+                    font-size: 10px;
+                }
+
+                .floating-pill small {
+                    font-size: 9px;
+                }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 22px;
+            }
+
+                .feature-card p {
+                    min-height: 0;
+                }
+
+            .role-card {
+                gap: 13px;
+                padding: 20px;
+            }
+
+            .role-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+                border-radius: 14px;
+            }
+
+            .footer-links {
+                gap: 17px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+            .login-modal-card {
+                padding: 27px 19px;
+                border-radius: 20px;
+            }
+
+            .login-choice {
+                padding: 14px 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+    <style id="aie-theme-overrides">
+        /* AIEdutrack shared palette: Peach, Coral and Cream */
+        :root {
+            color-scheme: light;
+            --primary: #e96952;
+            --primary-dark: #b94835;
+            --blue: #f29a7b;
+            --yellow: #ffd7a8;
+            --ink: #382722;
+            --muted: #846e66;
+            --bg: #fff8f1;
+            --white: #ffffff;
+            --border: #f0ddd2;
+            --green: #278568;
+            --shadow: 0 18px 50px rgba(130, 69, 48, .12);
+            --surface: #ffffff;
+            --surface-soft: #fff1e8;
+            --text-link: #c64e3c;
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --primary: #f28b75;
+            --primary-dark: #d96550;
+            --blue: #f6b69c;
+            --yellow: #f7c98e;
+            --ink: #fff0e8;
+            --muted: #c3aaa0;
+            --bg: #1f1b1a;
+            --white: #292321;
+            --border: #493631;
+            --green: #77c9a8;
+            --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+            --surface: #292321;
+            --surface-soft: #382925;
+            --text-link: #ff9d87;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+        }
+
+        .navbar {
+            background: color-mix(in srgb, var(--surface) 94%, transparent);
+            border-bottom-color: var(--border);
+        }
+
+        .nav-links a, .footer-links a, .trust-item {
+            color: var(--muted);
+        }
+
+        .brand-ai, .section-tag, .feature-link, .login-choice-arrow {
+            color: var(--primary);
+        }
+
+        .btn-primary, .brand-icon, .step-number {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--blue));
+        }
+
+        .btn-primary {
+            color: #fff;
+            box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 22%, transparent);
+        }
+
+        .btn-outline, .menu-toggle {
+            color: var(--ink);
+            background: var(--surface);
+            border-color: var(--border);
+        }
+
+            .btn-outline:hover {
+                border-color: var(--primary);
+                background: var(--surface-soft);
+            }
+
+        .hero {
+            background: radial-gradient(ellipse at 85% 18%, color-mix(in srgb, var(--blue) 28%, transparent) 0, transparent 31%), radial-gradient(ellipse at 8% 85%, color-mix(in srgb, var(--primary) 16%, transparent) 0, transparent 30%), var(--bg);
+        }
+
+        .eyebrow {
+            border-color: var(--border);
+            color: var(--primary-dark);
+            background: var(--surface-soft);
+        }
+
+        .gradient-text {
+            color: var(--primary);
+            background: linear-gradient(100deg, var(--primary-dark), var(--primary), var(--blue));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .visual-glow {
+            background: linear-gradient(135deg, var(--primary), var(--blue));
+        }
+
+        .dashboard-card, .floating-pill, .trust-strip, .feature-card, .how-section, .role-card, footer, .login-modal-card {
+            background: var(--surface);
+            color: var(--ink);
+            border-color: var(--border);
+        }
+
+        .dash-stat {
+            background: var(--bg);
+            border-color: var(--border);
+        }
+
+            .dash-stat:nth-child(1) strong, .dash-stat:nth-child(2) strong {
+                color: var(--primary);
+            }
+
+        .dash-quiz {
+            background: linear-gradient(125deg, var(--surface-soft), var(--bg));
+            border-color: var(--border);
+        }
+
+        .quiz-topline span {
+            color: var(--primary);
+        }
+
+        .quiz-option {
+            color: var(--muted);
+            background: var(--surface);
+            border-color: var(--border);
+        }
+
+        .dash-bottom, .trust-strip, .how-section, footer {
+            border-color: var(--border);
+        }
+
+        .dash-progress {
+            background: var(--border);
+        }
+
+            .dash-progress span {
+                background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--blue));
+            }
+
+        .floating-pill {
+            border-color: var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .float-icon, .feature-card:nth-child(1) .feature-icon, .feature-card:nth-child(2) .feature-icon,
+        .feature-card:nth-child(3) .feature-icon, .feature-card:nth-child(4) .feature-icon,
+        .role-icon, .login-choice-icon, .login-modal-close {
+            background: var(--surface-soft);
+        }
+
+        .step-card {
+            background: var(--bg);
+            border-color: var(--border);
+        }
+
+        .join-card {
+            background: linear-gradient(120deg, #9a3d2e, var(--primary-dark) 55%, var(--primary));
+            box-shadow: var(--shadow);
+        }
+
+        .join-copy .section-tag {
+            color: #ffe1c5;
+        }
+
+        .join-copy p {
+            color: #fff0e8;
+        }
+
+        .btn-yellow {
+            color: #4d2a20;
+            background: var(--yellow);
+        }
+
+        .login-modal {
+            background: rgba(25, 15, 12, .68);
+        }
+
+        .login-choice {
+            color: var(--ink);
+            background: var(--surface);
+            border-color: var(--border);
+        }
+
+            .login-choice:hover, .login-choice:focus-visible {
+                border-color: var(--primary);
+                background: var(--surface-soft);
+            }
+
+        .login-modal-close {
+            color: var(--ink);
+        }
+
+        .footer-bottom {
+            border-color: var(--border);
+            color: var(--muted);
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 42px;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 750;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+            .theme-toggle:hover {
+                border-color: var(--primary);
+                background: var(--surface-soft);
+            }
+
+        .theme-toggle-icon {
+            font-size: 15px;
+            line-height: 1;
+        }
+
+        @media (max-width: 760px) {
+            .theme-toggle {
+                padding: 9px 10px;
+            }
+
+            .theme-toggle-label {
+                display: none;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .nav-actions {
+                gap: 7px;
+            }
+
+            .theme-toggle {
+                min-height: 38px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="container nav-inner">
+
+            <a href="index.html" class="brand" aria-label="AIEdutrack home">
+                <span class="brand-icon">✦</span>
+                <span><span class="brand-ai">AI</span>Edutrack</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#for-everyone">For Students &amp; Teachers</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="teacher-login.html" class="btn btn-outline">
+                    Teacher Login
+                </a>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-open-login>
+                    Get Started <span>→</span>
+                </button>
+
+                <button type="button" class="theme-toggle" id="themeToggle"
+                        aria-label="Switch to dark mode" aria-pressed="false" title="Toggle light/dark mode">
+                    <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+                    <span class="theme-toggle-label">Dark</span>
+                </button>
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                        aria-controls="navLinks">
+                    ☰
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+
+                <div class="hero-copy">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        Your smarter learning journey
+                    </div>
+
+                    <h1>
+                        Learn Smarter.<br>
+                        <span class="gradient-text">Achieve More.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Make learning more engaging with interactive quizzes,
+                        live classroom challenges, smart flashcards and
+                        progress tracking — all in one place.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                data-open-login>
+                            Start Learning <span>→</span>
+                        </button>
+
+                        <a href="join-quiz.html" class="btn btn-outline">
+                            <span>⚡</span> Join a Live Quiz
+                        </a>
+
+                    </div>
+
+                    <div class="hero-note">
+                        <div class="note-checks">
+                            <span>✓</span>
+                            <span>✓</span>
+                            <span>✓</span>
+                        </div>
+                        <span>Practice, participate and track your progress</span>
+                    </div>
+
+                </div>
+
+                <!-- Dashboard preview -->
+                <div class="hero-visual">
+
+                    <div class="visual-glow"></div>
+
+                    <div class="dashboard-card">
+
+                        <div class="dash-top">
+                            <div>
+                                <div class="dash-heading">Your Learning Space</div>
+                                <div class="dash-subheading">Learn something new today</div>
+                            </div>
+                            <span class="live-badge">✦ SMART LEARNING</span>
+                        </div>
+
+                        <div class="dash-stats">
+
+                            <div class="dash-stat">
+                                <div class="dash-stat-icon">📝</div>
+                                <strong>Tests</strong>
+                                <small>Practice &amp; improve</small>
+                            </div>
+
+                            <div class="dash-stat">
+                                <div class="dash-stat-icon">📚</div>
+                                <strong>Cards</strong>
+                                <small>Revise &amp; remember</small>
+                            </div>
+
+                            <div class="dash-stat">
+                                <div class="dash-stat-icon">📈</div>
+                                <strong>Growth</strong>
+                                <small>Track progress</small>
+                            </div>
+
+                        </div>
+
+                        <div class="dash-quiz">
+
+                            <div class="quiz-topline">
+                                <strong>Quick Learning Challenge</strong>
+                                <span>MCQ PRACTICE</span>
+                            </div>
+
+                            <div class="quiz-question">
+                                Which habit helps learning most?
+                            </div>
+
+                            <div class="quiz-options">
+                                <div class="quiz-option correct">✓ Regular practice</div>
+                                <div class="quiz-option">✦ Never revising</div>
+                                <div class="quiz-option">◇ Skipping feedback</div>
+                                <div class="quiz-option">○ Giving up early</div>
+                            </div>
+
+                            <div class="dash-bottom">
+                                <small>Keep learning, one step at a time</small>
+                                <div class="dash-progress"><span></span></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="floating-pill pill-one">
+                        <div class="float-icon">⚡</div>
+                        <div>
+                            <strong>Live Quiz</strong>
+                            <small>Learn together</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-pill pill-two">
+                        <div class="float-icon">✓</div>
+                        <div>
+                            <strong>Keep improving!</strong>
+                            <small>Every attempt counts</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFITS STRIP -->
+        <section class="trust-strip" aria-label="Platform features">
+            <div class="container trust-inner">
+
+                <div class="trust-label">EVERYTHING YOU NEED TO LEARN</div>
+                <div class="trust-item"><span>📝</span> Quick Tests</div>
+                <div class="trust-item"><span>🎮</span> Live Quizzes</div>
+                <div class="trust-item"><span>📚</span> Flashcards</div>
+                <div class="trust-item"><span>📊</span> Progress Reports</div>
+
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="section" id="features">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div class="section-tag">Explore AIEdutrack</div>
+                    <h2>
+                        Everything to make learning
+                        <span class="gradient-text">more effective</span>
+                    </h2>
+                    <p>
+                        From daily practice to live classroom activities,
+                        use simple tools to stay engaged and understand
+                        how you're progressing.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Quick Tests</h3>
+                        <p>
+                            Practice with multiple-choice questions and
+                            review your scores after each attempt.
+                        </p>
+                        <a href="student-login.html" class="feature-link">
+                            Start practicing →
+                        </a>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Live Quiz Battles</h3>
+                        <p>
+                            Join a teacher's live quiz using a Game PIN
+                            and compete in a fun learning session.
+                        </p>
+                        <a href="join-quiz.html" class="feature-link">
+                            Join a quiz →
+                        </a>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Smart Flashcards</h3>
+                        <p>
+                            Revise key concepts with interactive cards
+                            that help you practice remembering information.
+                        </p>
+                        <a href="student-login.html" class="feature-link">
+                            Explore learning →
+                        </a>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Progress Tracking</h3>
+                        <p>
+                            Review your test history, scores and learning
+                            progress to identify areas for improvement.
+                        </p>
+                        <a href="student-login.html" class="feature-link">
+                            View your progress →
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section how-section" id="how-it-works">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div class="section-tag">Simple to get started</div>
+                    <h2>Your learning journey in <span class="gradient-text">3 steps</span></h2>
+                    <p>
+                        Sign in, choose your learning activity and keep
+                        building your knowledge at your own pace.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+                        <div class="step-number">01</div>
+                        <h3>Choose Your Role</h3>
+                        <p>
+                            Sign in as a student to practice and track
+                            progress, or as a teacher to manage quizzes
+                            and learning activities.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-number">02</div>
+                        <h3>Learn &amp; Participate</h3>
+                        <p>
+                            Take tests, revise with flashcards or join
+                            a live classroom quiz with a Game PIN.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-number">03</div>
+                        <h3>Review Your Progress</h3>
+                        <p>
+                            Check your results, understand your performance
+                            and use every attempt as a chance to improve.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- JOIN LIVE QUIZ -->
+        <section class="join-section">
+            <div class="container">
+
+                <div class="join-card">
+
+                    <div class="join-copy">
+                        <div class="section-tag">Learning is better together</div>
+                        <h2>Have a Game PIN? Join the fun!</h2>
+                        <p>
+                            Your teacher has started a live quiz?
+                            Jump into the classroom challenge and test
+                            your knowledge in real time.
+                        </p>
+                    </div>
+
+                    <div class="join-action">
+                        <a href="join-quiz.html" class="btn btn-yellow">
+                            Join Live Quiz →
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENT & TEACHER PORTALS -->
+        <section class="roles-section" id="for-everyone">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div class="section-tag">One platform, two experiences</div>
+                    <h2>Built for <span class="gradient-text">learners and educators</span></h2>
+                    <p>
+                        Get the right tools for your role and make
+                        every learning session count.
+                    </p>
+                </div>
+
+                <div class="roles-grid">
+
+                    <article class="role-card">
+                        <div class="role-icon">🎓</div>
+
+                        <div class="role-content">
+                            <h3>Student Portal</h3>
+                            <p>
+                                Take quick tests, join live quizzes,
+                                practice with flashcards and track
+                                your performance.
+                            </p>
+                            <a href="student-login.html" class="btn btn-primary">
+                                Login as Student →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="role-card">
+                        <div class="role-icon">👩‍🏫</div>
+
+                        <div class="role-content">
+                            <h3>Teacher Portal</h3>
+                            <p>
+                                Create quizzes, manage learning content,
+                                host live quiz sessions and review
+                                student results.
+                            </p>
+                            <a href="teacher-login.html" class="btn btn-outline">
+                                Login as Teacher →
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <a href="index.html" class="brand">
+                        <span class="brand-icon">✦</span>
+                        <span><span class="brand-ai">AI</span>Edutrack</span>
+                    </a>
+
+                    <p>
+                        A smarter learning experience with interactive
+                        quizzes, flashcards, live classroom activities
+                        and progress tracking.
+                    </p>
+                </div>
+
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="student-login.html">Student Login</a>
+                    <a href="teacher-login.html">Teacher Login</a>
+                    <a href="join-quiz.html">Join Quiz</a>
+                </nav>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>
+                    © <span id="currentYear">2026</span> AIEdutrack.
+                    All rights reserved.
+                </span>
+                <span>Learn • Practice • Improve</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- STUDENT / TEACHER LOGIN POPUP -->
+    <div class="login-modal"
+         id="loginModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="loginModalTitle"
+         aria-hidden="true">
+
+        <div class="login-modal-card">
+
+            <button type="button"
+                    class="login-modal-close"
+                    id="closeLoginModal"
+                    aria-label="Close login options">
+                &times;
+            </button>
+
+            <h2 id="loginModalTitle">Welcome to AIEdutrack!</h2>
+            <p>Choose how you want to continue.</p>
+
+            <button type="button"
+                    class="login-choice student"
+                    data-login-url="student-login.html">
+
+                <span class="login-choice-icon">🎓</span>
+
+                <span class="login-choice-copy">
+                    <strong>Student Login</strong>
+                    <small>Learn, practice and track progress</small>
+                </span>
+
+                <span class="login-choice-arrow">›</span>
+            </button>
+
+            <button type="button"
+                    class="login-choice teacher"
+                    data-login-url="teacher-login.html">
+
+                <span class="login-choice-icon">👩‍🏫</span>
+
+                <span class="login-choice-copy">
+                    <strong>Teacher Login</strong>
+                    <small>Create quizzes and manage students</small>
+                </span>
+
+                <span class="login-choice-arrow">›</span>
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        // LIGHT / DARK THEME (saved across refreshes)
+        const themeToggle = document.getElementById("themeToggle");
+        const themeRoot = document.documentElement;
+
+        function applyTheme(theme) {
+            const isDark = theme === "dark";
+            themeRoot.setAttribute("data-theme", isDark ? "dark" : "light");
+            if (themeToggle) {
+                themeToggle.setAttribute("aria-pressed", String(isDark));
+                themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+                themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+                themeToggle.querySelector(".theme-toggle-icon").textContent = isDark ? "☀️" : "🌙";
+                themeToggle.querySelector(".theme-toggle-label").textContent = isDark ? "Light" : "Dark";
+            }
+        }
+
+        let savedTheme = "light";
+        try { savedTheme = localStorage.getItem("aie-theme") || "light"; } catch (error) { /* storage may be disabled */ }
+        applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+        themeToggle.addEventListener("click", function () {
+            const nextTheme = themeRoot.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            applyTheme(nextTheme);
+            try { localStorage.setItem("aie-theme", nextTheme); } catch (error) { /* theme still works for this visit */ }
+        });
+
+        // MOBILE NAVIGATION
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("open");
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        // CLOSE MOBILE MENU WHEN A LINK IS SELECTED
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
+
+        // LOGIN ROLE POPUP
+        const loginModal = document.getElementById("loginModal");
+        const closeLoginModal = document.getElementById("closeLoginModal");
+        const loginOpeners = document.querySelectorAll("[data-open-login]");
+        let previousFocus = null;
+
+        function openLoginModal() {
+            previousFocus = document.activeElement;
+
+            // Close the mobile navigation if it is open.
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+
+            loginModal.classList.add("show");
+            loginModal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("modal-open");
+
+            closeLoginModal.focus();
+        }
+
+        function closeLoginOptions() {
+            loginModal.classList.remove("show");
+            loginModal.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("modal-open");
+
+            if (previousFocus && typeof previousFocus.focus === "function") {
+                previousFocus.focus();
+            }
+        }
+
+        loginOpeners.forEach(function (button) {
+            button.addEventListener("click", openLoginModal);
+        });
+
+        closeLoginModal.addEventListener("click", closeLoginOptions);
+
+        // Close when clicking the dark background.
+        loginModal.addEventListener("click", function (event) {
+            if (event.target === loginModal) {
+                closeLoginOptions();
+            }
+        });
+
+        // Close with Escape key.
+        document.addEventListener("keydown", function (event) {
+            if (
+                event.key === "Escape" &&
+                loginModal.classList.contains("show")
+            ) {
+                closeLoginOptions();
+            }
+        });
+
+        // Navigate to the selected login page.
+        loginModal.querySelectorAll("[data-login-url]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                window.location.href = button.dataset.loginUrl;
+            });
+        });
+
+        // CURRENT YEAR IN FOOTER
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>

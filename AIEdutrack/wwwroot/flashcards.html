@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIEdutrack | AI Flashcards</title>
+    <style>
+        :root {
+            --bg: #fff3ed;
+            --card: #fff;
+            --primary: #f28b75;
+            --dark: #d96550;
+            --text: #49332e;
+            --muted: #876f68;
+            --border: #f0d9d0
+        }
+
+        body.dark {
+            --bg: #211b1a;
+            --card: #302523;
+            --text: #fff0e9;
+            --muted: #d0b8af;
+            --border: #57413c
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial,sans-serif
+        }
+
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark)
+        }
+
+        button, input, select {
+            font: inherit
+        }
+
+        button {
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer
+        }
+
+        .primary {
+            background: var(--primary);
+            color: #38231f
+        }
+
+        .secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border)
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: wait
+        }
+
+        main {
+            max-width: 1050px;
+            width: 92%;
+            margin: 32px auto
+        }
+
+        .heading {
+            margin-bottom: 22px
+        }
+
+            .heading p, .muted {
+                color: var(--muted);
+                line-height: 1.6
+            }
+
+        .panel, .status, .empty {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px
+        }
+
+            .field label {
+                font-weight: bold
+            }
+
+            .field input, select {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--card);
+                color: var(--text)
+            }
+
+        .actions, .toolbar, .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 14px
+        }
+
+        .toolbar {
+            margin: 22px 0
+        }
+
+            .toolbar select {
+                flex: 1;
+                min-width: 180px;
+                margin: 0
+            }
+
+        .status[hidden], .empty[hidden], #cardArea[hidden] {
+            display: none
+        }
+
+        .status.error {
+            color: #a83232
+        }
+
+        .status.success {
+            color: #27734a
+        }
+
+        .flashcard-section {
+            perspective: 1000px;
+            max-width: 760px;
+            margin: 0 auto 20px
+        }
+
+        .flashcard {
+            position: relative;
+            min-height: 320px;
+            transform-style: preserve-3d;
+            transition: transform .5s;
+            cursor: pointer
+        }
+
+            .flashcard.flipped {
+                transform: rotateY(180deg)
+            }
+
+        .face {
+            position: absolute;
+            inset: 0;
+            min-height: 320px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            backface-visibility: hidden;
+            box-shadow: 0 12px 30px #6e41301a
+        }
+
+        .back {
+            transform: rotateY(180deg)
+        }
+
+        .label {
+            color: var(--dark);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 18px
+        }
+
+        .content {
+            font-size: clamp(20px,3vw,27px);
+            line-height: 1.5;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 22px
+        }
+
+        .controls {
+            justify-content: center
+        }
+
+        .counter {
+            min-width: 80px;
+            text-align: center;
+            color: var(--muted);
+            font-weight: bold
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        @media(max-width:600px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            main {
+                margin: 22px auto
+            }
+
+            .flashcard, .face {
+                min-height: 350px
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+<body>
+    <header>
+        <div class="brand">AIEdutrack</div>
+        <div class="actions" style="margin:0">
+            <button class="secondary" id="themeButton">🌙 Dark Mode</button>
+            <button class="secondary" onclick="location.href='student-dashboard.html'">← Dashboard</button>
+        </div>
+    </header>
+    <main>
+        <section class="heading">
+            <h1>My AI Flashcards 📚</h1>
+            <p>Enter a subject and topic. AI will create flashcards for your revision.</p>
+        </section>
+
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+        <section class="panel">
+            <h2>✨ Generate Flashcards</h2>
+            <form id="generateForm">
+                <div class="grid">
+                    <div class="field">
+                        <label for="subject">Subject</label>
+                        <input id="subject" maxlength="100" placeholder="e.g. Science" required>
+                    </div>
+                    <div class="field">
+                        <label for="topic">Topic</label>
+                        <input id="topic" maxlength="160" placeholder="e.g. Photosynthesis" required>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="primary" id="generateButton" type="submit">✨ Generate 10 Flashcards</button>
+                    <span class="muted">Cards are saved to your account.</span>
+                </div>
+            </form>
+        </section>
+
+        <section class="toolbar">
+            <select id="subjectFilter" aria-label="Filter subject"><option value="all">All Subjects</option></select>
+            <select id="topicFilter" aria-label="Filter topic"><option value="all">All Topics</option></select>
+            <button class="primary" id="refreshButton">↻ Refresh</button>
+        </section>
+
+        <section id="cardArea" hidden>
+            <div class="flashcard-section">
+                <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+                    <div class="face front">
+                        <div class="label">QUESTION</div>
+                        <div class="content" id="frontText"></div>
+                        <div class="hint">Tap to reveal answer</div>
+                    </div>
+                    <div class="face back">
+                        <div class="label">ANSWER</div>
+                        <div class="content" id="backText"></div>
+                        <div class="hint">Tap to return to question</div>
+                    </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="secondary" id="previous">← Previous</button>
+                <span class="counter" id="counter">0 / 0</span>
+                <button class="primary" id="next">Next →</button>
+            </div>
+        </section>
+
+        <section class="empty" id="empty" hidden>
+            <h2 id="emptyTitle">No flashcards yet</h2>
+            <p id="emptyText">Enter a subject and topic above to generate flashcards.</p>
+        </section>
+    </main>
+    <footer>© 2026 AIEdutrack · Keep learning, one card at a time.</footer>
+
+    <script>
+        "use strict";
+
+        const API_BASE_URL = window.AIEDUTRACK_API_BASE;
+        const $ = id => document.getElementById(id);
+
+        let allCards = [];
+        let visibleCards = [];
+        let current = 0;
+        let busy = false;
+
+        function token() {
+            // Read common token keys used by the login page.
+            const keys = [
+                "accessToken", "access_token", "token", "jwtToken", "jwt",
+                "authToken", "auth_token", "studentToken", "userToken", "bearerToken"
+            ];
+
+            try {
+                for (const key of keys) {
+                    const value = localStorage.getItem(key);
+                    if (!value) continue;
+
+                    // Some login pages store the token directly; others store a JSON object.
+                    let candidate = value.trim();
+                    if (candidate.startsWith("{")) {
+                        try {
+                            const parsed = JSON.parse(candidate);
+                            candidate = parsed.token || parsed.accessToken ||
+                                parsed.access_token || parsed.jwtToken || "";
+                        } catch { /* Ignore non-JSON values. */ }
+                    }
+
+                    candidate = String(candidate || "").trim();
+                    if (candidate.toLowerCase().startsWith("bearer ")) {
+                        candidate = candidate.slice(7).trim();
+                    }
+                    if (candidate) return candidate;
+                }
+            } catch (error) {
+                console.error("Could not read login token from localStorage:", error);
+            }
+
+            return "";
+        }
+
+        function headers(json = false) {
+            const h = { Accept: "application/json" };
+            if (json) h["Content-Type"] = "application/json";
+            const t = token();
+            if (t) h.Authorization = `Bearer ${t}`;
+            return h;
+        }
+
+        function status(message, type = "") {
+            $("status").textContent = message;
+            $("status").className = "status" + (type ? " " + type : "");
+            $("status").hidden = !message;
+        }
+
+        async function errorMessage(response) {
+            let message = `Request failed (HTTP ${response.status}).`;
+            try {
+                const body = await response.json();
+                message = body.message || body.title || message;
+            } catch { }
+            if (response.status === 401)
+                message = "Your login token is missing, expired, or invalid. Please log in again.";
+            if (response.status === 403)
+                message = "Access denied. Please log in with a student account and try again.";
+            if (response.status === 404)
+                message = "API endpoint not found. Check that the updated FlashcardController is running.";
+            return message;
+        }
+
+        function normalize(card) {
+            return {
+                id: card.id ?? card.flashcardId ?? null,
+                subject: String(card.subject ?? "General"),
+                topic: String(card.topic ?? "General"),
+                front: String(card.front ?? card.question ?? ""),
+                back: String(card.back ?? card.answer ?? "")
+            };
+        }
+
+        async function loadCards() {
+            if (busy) return;
+
+            if (!token()) {
+                status("Please log in again. No login token was found in this browser.", "error");
+                showEmpty("Login required", "Go to the student login page, sign in, then reopen Flashcards.");
+                return;
+            }
+
+            busy = true;
+            $("refreshButton").disabled = true;
+            status("Loading saved flashcards...");
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/Flashcard/my`, {
+                    headers: headers()
+                });
+                if (!response.ok) throw new Error(await errorMessage(response));
+
+                const data = await response.json();
+                const list = Array.isArray(data) ? data : data.flashcards;
+                if (!Array.isArray(list)) throw new Error("Unexpected flashcard API response.");
+
+                allCards = list.map(normalize);
+                populateFilters();
+                applyFilters();
+                status(allCards.length
+                    ? `${allCards.length} flashcard(s) loaded.`
+                    : "No saved cards yet. Generate some using the form above.",
+                    allCards.length ? "success" : "");
+            } catch (error) {
+                console.error(error);
+                status(error.message || "Could not load flashcards.", "error");
+                showEmpty("Unable to load flashcards", error.message || "Check your backend.");
+            } finally {
+                busy = false;
+                $("refreshButton").disabled = false;
+            }
+        }
+
+        async function generateCards(event) {
+            event.preventDefault();
+            if ($("generateButton").disabled) return;
+
+            if (!token()) {
+                status("Please log in again. No login token was found in this browser.", "error");
+                showEmpty("Login required", "Go to the student login page, sign in, then reopen Flashcards.");
+                return;
+            }
+
+            const subject = $("subject").value.trim();
+            const topic = $("topic").value.trim();
+            if (!subject || !topic) {
+                status("Please enter both subject and topic.", "error");
+                return;
+            }
+
+            $("generateButton").disabled = true;
+            $("generateButton").textContent = "⏳ Generating...";
+            status("AI is generating your flashcards. Please wait...");
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/Flashcard/generate`, {
+                    method: "POST",
+                    headers: headers(true),
+                    body: JSON.stringify({ subject, topic, count: 10 })
+                });
+
+                if (!response.ok) throw new Error(await errorMessage(response));
+
+                const result = await response.json();
+                $("subject").value = "";
+                $("topic").value = "";
+
+                allCards = (result.flashcards || []).map(normalize);
+                populateFilters();
+                applyFilters();
+                status(`${result.count || allCards.length} flashcard(s) generated and saved!`, "success");
+
+                // Reload from the database to verify saved cards.
+                await loadCards();
+            } catch (error) {
+                console.error(error);
+                status(error.message || "AI generation failed.", "error");
+            } finally {
+                $("generateButton").disabled = false;
+                $("generateButton").textContent = "✨ Generate 10 Flashcards";
+            }
+        }
+
+        function setOptions(select, values, label) {
+            const old = select.value;
+            select.replaceChildren();
+            const first = document.createElement("option");
+            first.value = "all";
+            first.textContent = label;
+            select.appendChild(first);
+
+            values.forEach(value => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = value;
+                select.appendChild(option);
+            });
+
+            if (values.includes(old)) select.value = old;
+        }
+
+        function populateFilters() {
+            setOptions($("subjectFilter"),
+                [...new Set(allCards.map(c => c.subject))].sort(), "All Subjects");
+            setOptions($("topicFilter"),
+                [...new Set(allCards.map(c => c.topic))].sort(), "All Topics");
+        }
+
+        function applyFilters() {
+            const subject = $("subjectFilter").value;
+            const topic = $("topicFilter").value;
+
+            visibleCards = allCards.filter(c =>
+                (subject === "all" || c.subject === subject) &&
+                (topic === "all" || c.topic === topic));
+
+            current = 0;
+
+            if (!visibleCards.length) {
+                $("cardArea").hidden = true;
+                showEmpty("No flashcards found", "Generate cards above or change the filters.");
+                return;
+            }
+
+            $("empty").hidden = true;
+            $("cardArea").hidden = false;
+            renderCard();
+        }
+
+        function showEmpty(title, message) {
+            $("cardArea").hidden = true;
+            $("empty").hidden = false;
+            $("emptyTitle").textContent = title;
+            $("emptyText").textContent = message;
+        }
+
+        function renderCard() {
+            if (!visibleCards.length) return;
+            const card = visibleCards[current];
+            $("frontText").textContent = card.front;
+            $("backText").textContent = card.back;
+            $("flashcard").classList.remove("flipped");
+            $("counter").textContent = `${current + 1} / ${visibleCards.length}`;
+            $("previous").disabled = current === 0;
+            $("next").disabled = current === visibleCards.length - 1;
+        }
+
+        function flip() {
+            if (visibleCards.length) $("flashcard").classList.toggle("flipped");
+        }
+
+        $("generateForm").addEventListener("submit", generateCards);
+        $("refreshButton").addEventListener("click", loadCards);
+        $("subjectFilter").addEventListener("change", applyFilters);
+        $("topicFilter").addEventListener("change", applyFilters);
+        $("flashcard").addEventListener("click", flip);
+        $("flashcard").addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                flip();
+            }
+        });
+        $("previous").addEventListener("click", () => {
+            if (current > 0) { current--; renderCard(); }
+        });
+        $("next").addEventListener("click", () => {
+            if (current < visibleCards.length - 1) { current++; renderCard(); }
+        });
+
+        function theme(dark) {
+            document.body.classList.toggle("dark", dark);
+            $("themeButton").textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+            localStorage.setItem("flashcardsTheme", dark ? "dark" : "light");
+        }
+        try { theme(localStorage.getItem("flashcardsTheme") === "dark"); }
+        catch { theme(false); }
+        $("themeButton").addEventListener("click", () =>
+            theme(!document.body.classList.contains("dark")));
+
+        loadCards();
+    </script>
+</body>
+</html>

@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFF7EB">
+    <title>Quick Test - AIEdutrack</title>
+
+    <style>
+        :root {
+            --peach: #F8D6C5;
+            --coral: #F07868;
+            --coral-light: #FFF0E9;
+            --coral-dark: #D96550;
+            --cream: #FFF7EB;
+            --text: #633E34;
+            --muted: #92766B;
+            --border: #F0D9C9;
+            --surface: #FFFFFF;
+            --shadow: 0 12px 34px rgba(99, 62, 52, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, rgba(248, 214, 197, .35), transparent 32%), var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        button {
+            font: inherit;
+            transition: transform .18s ease, background .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+
+            button:focus-visible,
+            input:focus-visible {
+                outline: 3px solid rgba(240, 120, 104, .35);
+                outline-offset: 3px;
+            }
+
+            button:disabled {
+                opacity: .65;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+        /* Header */
+        header {
+            background: linear-gradient(120deg, #F8D6C5, #F7BDAA);
+            color: var(--text);
+            padding: 18px clamp(18px, 6vw, 80px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 5px 22px rgba(99, 62, 52, .08);
+            border-bottom: 1px solid rgba(217, 101, 80, .12);
+        }
+
+            header h2 {
+                font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+                font-weight: 800;
+                letter-spacing: -.4px;
+            }
+
+            header span {
+                background: rgba(255, 255, 255, .62);
+                border: 1px solid rgba(255, 255, 255, .8);
+                padding: 7px 15px;
+                border-radius: 999px;
+                font-size: .88rem;
+                font-weight: 700;
+                color: var(--coral-dark);
+            }
+
+        /* Main layout */
+        .container {
+            width: min(900px, 100%);
+            margin: 34px auto 60px;
+            padding: 0 20px;
+        }
+
+        .back-button,
+        .dashboard-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            color: var(--text);
+            background: #FFFFFF;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(99, 62, 52, .04);
+        }
+
+        .back-button {
+            margin-bottom: 25px;
+        }
+
+            .back-button:hover {
+                background: var(--coral-light);
+                border-color: var(--coral);
+                transform: translateY(-1px);
+            }
+
+        h1 {
+            font-size: clamp(1.65rem, 4vw, 2.2rem);
+            line-height: 1.25;
+            margin-bottom: 8px;
+            letter-spacing: -.6px;
+            overflow-wrap: anywhere;
+        }
+
+        .test-info {
+            color: var(--muted);
+            margin-bottom: 25px;
+            font-size: .96rem;
+        }
+
+        /* Loading and error messages */
+        #message {
+            background: #FFFFFF;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--coral);
+            border-radius: 13px;
+            margin-bottom: 20px;
+            color: var(--muted);
+            box-shadow: 0 5px 18px rgba(99, 62, 52, .04);
+            overflow-wrap: anywhere;
+        }
+
+
+        /* Available Quick Tests */
+        #testPicker {
+            margin-bottom: 24px;
+        }
+
+        .test-picker-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 14px 0;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+            .test-picker-card h3 {
+                margin-bottom: 5px;
+                font-size: 1.05rem;
+            }
+
+        .test-picker-meta {
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .start-test-button {
+            flex: 0 0 auto;
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 17px;
+            color: #fff;
+            background: linear-gradient(120deg, var(--coral), var(--coral-dark));
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .picker-empty {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 18px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 560px) {
+            .test-picker-card {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .start-test-button {
+                width: 100%;
+            }
+        }
+
+        .test-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .test-tab {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            border-radius: 999px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+            .test-tab.active {
+                background: var(--coral);
+                border-color: var(--coral);
+                color: #fff;
+            }
+
+        .save-status {
+            min-height: 24px;
+            color: var(--muted);
+            font-size: .9rem;
+            margin: 8px 0 12px;
+        }
+
+        .section-heading {
+            margin: 18px 0 8px;
+        }
+
+        /* Question cards */
+        .question-card {
+            position: relative;
+            background: var(--surface);
+            padding: clamp(20px, 4vw, 28px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            animation: cardAppear .35s ease both;
+        }
+
+            .question-card h3 {
+                margin-bottom: 20px;
+                font-size: 1.08rem;
+                line-height: 1.65;
+                overflow-wrap: anywhere;
+            }
+
+                .question-card h3::first-letter {
+                    color: var(--coral-dark);
+                }
+
+        /* Answer options */
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 15px;
+            margin-bottom: 11px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            background: #FFFCF9;
+            transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+        }
+
+            .option:last-child {
+                margin-bottom: 0;
+            }
+
+            .option:hover {
+                background: var(--coral-light);
+                border-color: #F4B4A5;
+                transform: translateY(-1px);
+            }
+
+            .option:has(input:checked) {
+                background: #FFF0E9;
+                border-color: var(--coral);
+                box-shadow: inset 0 0 0 1px var(--coral);
+            }
+
+            .option input {
+                margin-top: 6px;
+                accent-color: var(--coral-dark);
+                flex: 0 0 auto;
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+            }
+
+            .option span {
+                overflow-wrap: anywhere;
+                color: var(--text);
+                flex: 1;
+            }
+
+        /* Submit button */
+        #submitButton {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(120deg, var(--coral), var(--coral-dark));
+            color: #FFFFFF;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-top: 5px;
+            box-shadow: 0 8px 20px rgba(217, 101, 80, .22);
+        }
+
+            #submitButton:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 26px rgba(217, 101, 80, .3);
+            }
+
+        /* Result panel */
+        #result {
+            display: none;
+            background: var(--surface);
+            padding: clamp(24px, 5vw, 40px);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .result-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--coral-light);
+            font-size: 2.3rem;
+        }
+
+        #result h2 {
+            margin-bottom: 12px;
+            font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+        }
+
+        .score {
+            display: inline-block;
+            font-size: clamp(2.7rem, 8vw, 3.5rem);
+            line-height: 1.2;
+            color: var(--coral-dark);
+            font-weight: 800;
+            margin: 14px 0;
+            letter-spacing: -1px;
+        }
+
+        #percentageText {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .dashboard-button {
+            margin-top: 25px;
+            padding: 13px 22px;
+            border: none;
+            background: linear-gradient(120deg, var(--coral), var(--coral-dark));
+            color: #FFFFFF;
+            box-shadow: 0 8px 18px rgba(217, 101, 80, .18);
+        }
+
+            .dashboard-button:hover {
+                background: var(--coral-dark);
+                transform: translateY(-2px);
+                box-shadow: 0 11px 24px rgba(217, 101, 80, .25);
+            }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 560px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 16px 20px;
+                gap: 10px;
+            }
+
+                header span {
+                    align-self: flex-start;
+                }
+
+            .container {
+                margin-top: 24px;
+                padding: 0 14px;
+            }
+
+            .question-card {
+                padding: 19px 15px;
+                border-radius: 15px;
+            }
+
+                .question-card h3 {
+                    font-size: 1rem;
+                }
+
+            .option {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .back-button {
+                margin-bottom: 21px;
+            }
+
+            .dashboard-button {
+                width: 100%;
+            }
+
+            #message {
+                padding: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .stat-card {
+            padding: 17px 12px;
+            background: #FFFCF9;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+            .stat-card strong {
+                display: block;
+                font-size: 1.7rem;
+                color: var(--coral-dark);
+            }
+
+            .stat-card span {
+                color: var(--muted);
+                font-size: .9rem;
+                font-weight: 700;
+            }
+
+        .review-section, .leaderboard-section {
+            margin-top: 28px;
+            text-align: left;
+        }
+
+            .review-section h3, .leaderboard-section h3 {
+                margin-bottom: 14px;
+            }
+
+        .review-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 5px solid #D96550;
+            border-radius: 13px;
+            padding: 17px;
+            margin-bottom: 13px;
+            overflow-wrap: anywhere;
+        }
+
+            .review-item.correct {
+                border-left-color: #23945F;
+            }
+
+            .review-item.wrong {
+                border-left-color: #D96550;
+            }
+
+            .review-item.unanswered {
+                border-left-color: #B8A79F;
+            }
+
+            .review-item p {
+                margin-top: 7px;
+            }
+
+        .review-status {
+            font-weight: 800;
+        }
+
+        .correct-text {
+            color: #18794E;
+        }
+
+        .wrong-text {
+            color: #B9382B;
+        }
+
+        .leaderboard-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 420px;
+            background: white;
+        }
+
+            .leaderboard-table th, .leaderboard-table td {
+                padding: 12px 14px;
+                border-bottom: 1px solid var(--border);
+                text-align: left;
+            }
+
+            .leaderboard-table th {
+                background: var(--coral-light);
+            }
+
+            .leaderboard-table tr:last-child td {
+                border-bottom: none;
+            }
+
+        .empty-state {
+            padding: 16px;
+            color: var(--muted);
+            background: #FFFCF9;
+            border-radius: 12px;
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+    <header>
+        <h2>🎓 AIEdutrack</h2>
+        <span>📝 Quick Test</span>
+    </header>
+
+    <main class="container">
+        <button class="back-button" type="button" onclick="goBack()">
+            ← Back
+        </button>
+
+        <section id="testPicker" style="display:none;">
+            <h1>Quick Tests</h1>
+            <p class="test-info">Tests assigned to classrooms you have joined.</p>
+            <div class="test-tabs" role="tablist" aria-label="Quick Test categories">
+                <button class="test-tab active" type="button" data-tab="available" onclick="showTestTab('available')">Available</button>
+                <button class="test-tab" type="button" data-tab="pending" onclick="showTestTab('pending')">Pending</button>
+                <button class="test-tab" type="button" data-tab="completed" onclick="showTestTab('completed')">Completed</button>
+            </div>
+            <div id="testListMessage" class="picker-empty" role="status" aria-live="polite">Loading tests...</div>
+            <div id="availableTests" class="test-tab-panel"></div>
+            <div id="pendingTests" class="test-tab-panel" style="display:none;"></div>
+            <div id="completedTests" class="test-tab-panel" style="display:none;"></div>
+        </section>
+
+        <section id="testContent">
+            <h1 id="testTitle">Loading Test...</h1>
+            <p class="test-info" id="testInfo"></p>
+
+            <div id="message" role="status" aria-live="polite">
+                Loading questions...
+            </div>
+
+            <div id="questionsContainer"></div>
+            <div id="saveStatus" class="save-status" aria-live="polite"></div>
+
+            <button id="submitButton"
+                    type="button"
+                    onclick="submitTest()"
+                    style="display:none;">
+                Submit Test
+            </button>
+        </section>
+
+        <section id="result" aria-live="polite">
+            <div class="result-icon" aria-hidden="true">🎉</div>
+
+            <h2>Test Completed!</h2>
+
+            <div class="score" id="scoreText">0/0</div>
+
+            <p id="percentageText">Your Score: 0%</p>
+
+            <div class="result-stats">
+                <div class="stat-card"><strong id="correctCount">0</strong><span>Correct</span></div>
+                <div class="stat-card"><strong id="wrongCount">0</strong><span>Wrong</span></div>
+                <div class="stat-card"><strong id="unansweredCount">0</strong><span>Unanswered</span></div>
+            </div>
+
+            <section class="review-section">
+                <h3>📘 Answer Review</h3>
+                <div id="answerReview"><p class="empty-state">Answer review will appear here.</p></div>
+            </section>
+
+            <section class="leaderboard-section">
+                <h3>🏆 Leaderboard</h3>
+                <div id="leaderboard"><p class="empty-state">Leaderboard will appear after submission.</p></div>
+            </section>
+
+            <button class="dashboard-button"
+                    type="button"
+                    onclick="goBack()">
+                🏠 Back to Dashboard
+            </button>
+        </section>
+    </main>
+
+    <script>
+        const API_BASE = window.AIEDUTRACK_API_BASE;
+        const studentId = localStorage.getItem("studentId");
+        const urlParams = new URLSearchParams(window.location.search);
+        let testId = urlParams.get("testId");
+        let attemptId = null;
+        let questions = [];
+        let saveTimer = null;
+        let isSubmitting = false;
+
+        async function readResponse(response) {
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.message || `Request failed (${response.status}).`);
+            return data;
+        }
+
+        async function loadAvailableTests() {
+            document.getElementById("testContent").style.display = "none";
+            document.getElementById("result").style.display = "none";
+            document.getElementById("testPicker").style.display = "block";
+            const message = document.getElementById("testListMessage");
+            message.style.display = "block";
+            message.textContent = "Loading your classroom tests...";
+            ["availableTests", "pendingTests", "completedTests"].forEach(id => document.getElementById(id).innerHTML = "");
+
+            if (!studentId) {
+                message.textContent = "Student login information not found. Please login again.";
+                return;
+            }
+
+            try {
+                const data = await readResponse(await fetch(`${API_BASE}/api/TestAttempt/quick-tests/${encodeURIComponent(studentId)}`));
+                renderTestCards("availableTests", data.available || [], "Start Test", item => startQuickTest(item.testId));
+                renderTestCards("pendingTests", data.pending || [], "Resume Test", item => startQuickTest(item.test.testId));
+                renderCompletedCards(data.completed || []);
+
+                const total = (data.available || []).length + (data.pending || []).length + (data.completed || []).length;
+                message.textContent = total ? "Your classroom tests are listed below." : "No tests are currently assigned to classrooms you have joined.";
+                message.style.display = total ? "none" : "block";
+                showTestTab("available");
+            } catch (error) {
+                console.error("Quick Test list error:", error);
+                message.textContent = "❌ " + error.message;
+            }
+        }
+
+        function showTestTab(tab) {
+            const panels = { available: "availableTests", pending: "pendingTests", completed: "completedTests" };
+            Object.entries(panels).forEach(([key, id]) => {
+                document.getElementById(id).style.display = key === tab ? "block" : "none";
+            });
+            document.querySelectorAll(".test-tab").forEach(button => {
+                button.classList.toggle("active", button.dataset.tab === tab);
+            });
+        }
+
+        function renderTestCards(containerId, items, buttonText, onAction) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = "";
+            if (!items.length) {
+                container.innerHTML = '<p class="picker-empty">No tests in this section.</p>';
+                return;
+            }
+            items.forEach(item => {
+                const test = item.test || item;
+                const id = Number(test.testId ?? test.id);
+                if (!Number.isInteger(id) || id <= 0) return;
+                const card = document.createElement("article");
+                card.className = "test-picker-card";
+                const details = document.createElement("div");
+                const heading = document.createElement("h3");
+                heading.textContent = `${test.subject || "Quick Test"}${test.topic ? " — " + test.topic : ""}`;
+                const meta = document.createElement("p");
+                meta.className = "test-picker-meta";
+                meta.textContent = `Difficulty: ${test.difficulty || "Not specified"} | Questions: ${test.questionCount ?? item.totalQuestions ?? "—"}`;
+                details.append(heading, meta);
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "start-test-button";
+                button.textContent = buttonText;
+                button.addEventListener("click", () => onAction(item));
+                card.append(details, button);
+                container.appendChild(card);
+            });
+        }
+
+        function renderCompletedCards(items) {
+            const container = document.getElementById("completedTests");
+            container.innerHTML = "";
+            if (!items.length) {
+                container.innerHTML = '<p class="picker-empty">No completed tests yet.</p>';
+                return;
+            }
+            items.forEach(item => {
+                const test = item.test || {};
+                const card = document.createElement("article");
+                card.className = "test-picker-card";
+                const details = document.createElement("div");
+                const heading = document.createElement("h3");
+                heading.textContent = `${test.subject || "Quick Test"}${test.topic ? " — " + test.topic : ""}`;
+                const meta = document.createElement("p");
+                meta.className = "test-picker-meta";
+                meta.textContent = `Score: ${item.score ?? 0}/${item.totalQuestions ?? test.questionCount ?? 0} | ${item.percentage ?? 0}%`;
+                details.append(heading, meta);
+                card.appendChild(details);
+                container.appendChild(card);
+            });
+        }
+
+        async function startQuickTest(id) {
+            testId = String(id);
+            const url = new URL(window.location.href);
+            url.searchParams.set("testId", testId);
+            window.history.replaceState({}, "", url);
+            document.getElementById("testPicker").style.display = "none";
+            document.getElementById("result").style.display = "none";
+            document.getElementById("testContent").style.display = "block";
+            document.getElementById("testTitle").textContent = "Loading Test...";
+            document.getElementById("message").style.display = "block";
+            document.getElementById("message").textContent = "Starting or resuming your test...";
+            document.getElementById("questionsContainer").innerHTML = "";
+            document.getElementById("submitButton").style.display = "none";
+            document.getElementById("saveStatus").textContent = "";
+
+            try {
+                const data = await readResponse(await fetch(`${API_BASE}/api/TestAttempt/quick-start`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ studentId: Number(studentId), testId: Number(testId) })
+                }));
+                attemptId = data.attemptId;
+                questions = (data.questions || []).map(q => ({
+                    id: q.questionId ?? q.id,
+                    questionText: q.questionText,
+                    optionA: q.optionA, optionB: q.optionB, optionC: q.optionC, optionD: q.optionD
+                }));
+                if (!questions.length) throw new Error("No questions are available for this test.");
+                document.getElementById("testTitle").textContent = `${data.subject || "Quick Test"}${data.topic ? " - " + data.topic : ""}`;
+                document.getElementById("testInfo").textContent = `Questions: ${questions.length} | Duration: ${data.durationSeconds || 0} seconds`;
+                displayQuestions(data.savedAnswers || {});
+                document.getElementById("message").style.display = "none";
+                document.getElementById("submitButton").style.display = "block";
+            } catch (error) {
+                console.error(error);
+                document.getElementById("message").textContent = "❌ " + error.message;
+            }
+        }
+
+        function displayQuestions(savedAnswers) {
+            const container = document.getElementById("questionsContainer");
+            container.innerHTML = "";
+            questions.forEach((question, index) => {
+                const card = document.createElement("div");
+                card.className = "question-card";
+                const heading = document.createElement("h3");
+                heading.textContent = `${index + 1}. ${question.questionText || ""}`;
+                card.appendChild(heading);
+                const qid = String(question.id);
+                [["A", question.optionA], ["B", question.optionB], ["C", question.optionC], ["D", question.optionD]].forEach(([value, optionText]) => {
+                    const label = document.createElement("label");
+                    label.className = "option";
+                    const input = document.createElement("input");
+                    input.type = "radio";
+                    input.name = `question-${qid}`;
+                    input.value = value;
+                    if (String(savedAnswers[qid] || "").toUpperCase() === value) input.checked = true;
+                    input.addEventListener("change", scheduleSave);
+                    const span = document.createElement("span");
+                    span.textContent = `${value}. ${optionText || ""}`;
+                    label.append(input, span);
+                    card.appendChild(label);
+                });
+                container.appendChild(card);
+            });
+        }
+
+        function collectAnswers() {
+            return questions.map(question => {
+                const selected = document.querySelector(`input[name="question-${CSS.escape(String(question.id))}"]:checked`);
+                return { questionId: Number(question.id), answer: selected ? selected.value : "" };
+            });
+        }
+
+        function scheduleSave() {
+            if (isSubmitting) return;
+            document.getElementById("saveStatus").textContent = "Saving your answers...";
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(saveAnswers, 650);
+        }
+
+        async function saveAnswers() {
+            if (!testId || !studentId || isSubmitting) return;
+            try {
+                const response = await fetch(`${API_BASE}/api/TestAttempt/quick-save`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ studentId: Number(studentId), testId: Number(testId), answers: collectAnswers() })
+                });
+                const data = await readResponse(response);
+                document.getElementById("saveStatus").textContent = "✓ Answers saved";
+            } catch (error) {
+                console.error("Answer save failed:", error);
+                document.getElementById("saveStatus").textContent = "⚠ Could not save answers. Check your connection.";
+            }
+        }
+
+        async function submitTest() {
+            if (isSubmitting) return;
+            clearTimeout(saveTimer);
+            isSubmitting = true;
+            const submitButton = document.getElementById("submitButton");
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+            try {
+                const data = await readResponse(await fetch(`${API_BASE}/api/TestAttempt/quick-submit`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ studentId: Number(studentId), testId: Number(testId), answers: collectAnswers() })
+                }));
+                document.getElementById("testContent").style.display = "none";
+                document.getElementById("result").style.display = "block";
+                document.getElementById("scoreText").textContent = `${data.score}/${data.totalQuestions}`;
+                document.getElementById("percentageText").textContent = `Your Score: ${data.percentage}%`;
+                document.getElementById("correctCount").textContent = data.correctAnswers ?? data.score ?? 0;
+                document.getElementById("wrongCount").textContent = data.wrongAnswers ?? 0;
+                document.getElementById("unansweredCount").textContent = data.unanswered ?? 0;
+                renderAnswerReview(Array.isArray(data.answerReview) ? data.answerReview : []);
+                renderLeaderboard(Array.isArray(data.leaderboard) ? data.leaderboard : []);
+            } catch (error) {
+                console.error(error);
+                alert("Unable to submit: " + error.message);
+                isSubmitting = false;
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Test";
+            }
+        }
+
+        function renderAnswerReview(items) {
+            const container = document.getElementById("answerReview");
+            container.innerHTML = "";
+            if (!items.length) {
+                container.innerHTML = '<p class="empty-state">No answer review was returned by the API.</p>';
+                return;
+            }
+            items.forEach((item, index) => {
+                const card = document.createElement("article");
+                const unanswered = Boolean(item.isUnanswered);
+                const correct = Boolean(item.isCorrect);
+                card.className = "review-item " + (unanswered ? "unanswered" : correct ? "correct" : "wrong");
+                const heading = document.createElement("h4");
+                heading.textContent = `${index + 1}. ${item.questionText || "Question"}`;
+                const status = document.createElement("p");
+                status.className = "review-status " + (correct ? "correct-text" : "wrong-text");
+                status.textContent = unanswered ? "⚪ Not answered" : correct ? "✅ Correct" : "❌ Wrong";
+                const selected = document.createElement("p");
+                selected.textContent = "Your answer: " + (item.selectedAnswer ? `${item.selectedAnswer}${item.selectedAnswerText ? " — " + item.selectedAnswerText : ""}` : "Not answered");
+                const answer = document.createElement("p");
+                answer.className = "correct-text";
+                answer.textContent = `Correct answer: ${item.correctAnswer || "Not provided"}${item.correctAnswerText ? " — " + item.correctAnswerText : ""}`;
+                card.append(heading, status, selected, answer);
+                container.appendChild(card);
+            });
+        }
+
+        function renderLeaderboard(items) {
+            const container = document.getElementById("leaderboard");
+            container.innerHTML = "";
+            if (!items.length) {
+                container.innerHTML = '<p class="empty-state">No leaderboard entries available yet.</p>';
+                return;
+            }
+            const wrap = document.createElement("div");
+            wrap.className = "leaderboard-table-wrap";
+            const table = document.createElement("table");
+            table.className = "leaderboard-table";
+            const thead = document.createElement("thead");
+            const row = document.createElement("tr");
+            ["Rank", "Student", "Score", "Percentage"].forEach(label => {
+                const th = document.createElement("th"); th.textContent = label; row.appendChild(th);
+            });
+            thead.appendChild(row); table.appendChild(thead);
+            const tbody = document.createElement("tbody");
+            items.forEach(item => {
+                const tr = document.createElement("tr");
+                [`#${item.rank}`, item.studentName || "Student", `${item.score ?? 0}/${item.totalQuestions ?? 0}`, `${item.percentage ?? 0}%`].forEach(value => {
+                    const td = document.createElement("td"); td.textContent = String(value); tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody); wrap.appendChild(table); container.appendChild(wrap);
+        }
+
+        function goBack() {
+            window.location.href = "student-dashboard.html";
+        }
+
+        if (!studentId) {
+            document.getElementById("testContent").style.display = "none";
+            document.getElementById("testPicker").style.display = "block";
+            document.getElementById("testListMessage").textContent = "Student login information not found. Please login again.";
+        } else if (testId) {
+            startQuickTest(Number(testId));
+        } else {
+            loadAvailableTests();
+        }
+    </script>
+</body>
+</html>

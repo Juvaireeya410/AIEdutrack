@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFF8F4">
+    <title>Study Planner - AIEdutrack</title>
+    <style>
+        :root {
+            --primary: #F97360;
+            --primary-dark: #D94F40;
+            --primary-light: #FFF0E9;
+            --yellow: #E9A23B;
+            --green: #21865A;
+            --red: #D83A45;
+            --text: #452A25;
+            --muted: #8B6D64;
+            --border: #F0DCD3;
+            --bg: #FFF8F4;
+            --white: #FFFFFF;
+            --shadow: 0 12px 35px rgba(116,62,43,.08);
+            --sidebar: #382521
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: Inter,"Segoe UI",Arial,sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh
+        }
+
+        button, input, select, textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .app {
+            min-height: 100vh
+        }
+
+        .main {
+            margin: 0 auto;
+            padding: 30px clamp(18px,3vw,42px) 48px;
+            max-width: 1600px;
+            width: 100%
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 27px
+        }
+
+        .back-dashboard {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 750;
+            margin-bottom: 15px;
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            transition: background .2s,border-color .2s
+        }
+
+            .back-dashboard:hover {
+                background: var(--primary-light);
+                border-color: #F4BDAA
+            }
+
+            .back-dashboard .back-arrow {
+                font-size: 17px;
+                line-height: 1
+            }
+
+        .eyebrow {
+            color: var(--primary-dark);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            margin-bottom: 7px
+        }
+
+        h1 {
+            font-size: clamp(26px,3vw,34px);
+            letter-spacing: -1px;
+            line-height: 1.2
+        }
+
+        .subheading {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 8px
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 800;
+            border: 1px solid var(--border)
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 11px;
+            padding: 11px 16px;
+            font-weight: 750;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: .2s
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 6px 14px rgba(249,115,96,.2)
+        }
+
+            .btn-primary:hover {
+                background: var(--primary-dark);
+                transform: translateY(-1px)
+            }
+
+        .btn-soft {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid var(--border)
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--text);
+            border: 1px solid var(--border)
+        }
+
+        .btn-danger {
+            background: #FFF0F0;
+            color: #B4232D;
+            border: 1px solid #F4D0D2
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 15px;
+            margin-bottom: 22px
+        }
+
+        .stat {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 19px;
+            box-shadow: var(--shadow);
+            min-width: 0
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 650
+        }
+
+        .stat-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: var(--primary-light);
+            display: grid;
+            place-items: center;
+            font-size: 16px
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 850;
+            letter-spacing: -.8px;
+            margin-top: 12px
+        }
+
+        .stat-note {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            overflow: hidden
+        }
+
+        .planner-panel {
+            margin-bottom: 22px
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 20px 22px;
+            border-bottom: 1px solid #F7E9E2;
+            flex-wrap: wrap
+        }
+
+            .panel-head h2 {
+                font-size: 17px;
+                letter-spacing: -.3px
+            }
+
+            .panel-head p {
+                font-size: 12px;
+                color: var(--muted);
+                margin-top: 5px
+            }
+
+        .view-switch {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: #FFF5F0;
+            border: 1px solid var(--border);
+            border-radius: 11px
+        }
+
+            .view-switch button {
+                border: 0;
+                background: transparent;
+                color: var(--muted);
+                padding: 8px 13px;
+                border-radius: 8px;
+                font-size: 12px;
+                font-weight: 750
+            }
+
+                .view-switch button.active {
+                    background: white;
+                    color: var(--primary-dark);
+                    box-shadow: 0 2px 8px rgba(90,45,30,.08)
+                }
+
+        .date-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+            .date-controls input {
+                border: 1px solid var(--border);
+                background: #FFFCF9;
+                border-radius: 9px;
+                padding: 9px 10px;
+                color: var(--text);
+                font-size: 12px
+            }
+
+        .week-strip {
+            display: grid;
+            grid-template-columns: repeat(7,minmax(0,1fr));
+            gap: 8px;
+            padding: 17px 20px 5px
+        }
+
+        .day-chip {
+            border: 1px solid transparent;
+            background: #FFFAF7;
+            border-radius: 12px;
+            padding: 12px 5px;
+            text-align: center;
+            color: var(--muted);
+            min-width: 0
+        }
+
+            .day-chip .day-name {
+                font-size: 10px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: .6px
+            }
+
+            .day-chip .day-num {
+                display: grid;
+                place-items: center;
+                width: 32px;
+                height: 32px;
+                margin: 8px auto 0;
+                border-radius: 10px;
+                font-size: 13px;
+                font-weight: 800;
+                color: var(--text)
+            }
+
+            .day-chip .day-count {
+                font-size: 10px;
+                margin-top: 6px
+            }
+
+            .day-chip.active {
+                background: var(--primary-light);
+                border-color: #F7C6B5;
+                color: var(--primary-dark)
+            }
+
+                .day-chip.active .day-num {
+                    background: var(--primary);
+                    color: white
+                }
+
+            .day-chip.today:not(.active) .day-num {
+                border: 1px solid var(--primary);
+                color: var(--primary-dark)
+            }
+
+        .task-area {
+            padding: 18px 22px 22px
+        }
+
+        .task-area-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+            .task-area-head h3 {
+                font-size: 15px
+            }
+
+            .task-area-head span {
+                font-size: 12px;
+                color: var(--muted)
+            }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .task-row {
+            display: grid;
+            grid-template-columns: 26px minmax(0,1fr) auto;
+            gap: 12px;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #FFFEFD;
+            transition: .18s
+        }
+
+            .task-row:hover {
+                border-color: #F4BDAA;
+                box-shadow: 0 5px 15px rgba(116,62,43,.05)
+            }
+
+        .check-task {
+            width: 21px;
+            height: 21px;
+            border: 2px solid #E8C9BC;
+            border-radius: 7px;
+            background: white;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 13px
+        }
+
+            .check-task.checked {
+                background: var(--green);
+                border-color: var(--green)
+            }
+
+        .task-title {
+            font-size: 13px;
+            font-weight: 800;
+            overflow-wrap: anywhere
+        }
+
+        .task-row.completed .task-title {
+            text-decoration: line-through;
+            color: #9D8A82
+        }
+
+        .task-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px 12px;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px
+        }
+
+        .subject-tag {
+            display: inline-flex;
+            align-items: center;
+            background: #FFF0E9;
+            color: #A94732;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800
+        }
+
+        .task-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .icon-btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center
+        }
+
+            .icon-btn:hover {
+                background: var(--primary-light);
+                color: var(--primary-dark)
+            }
+
+        .empty {
+            padding: 36px 15px;
+            text-align: center;
+            border: 1px dashed #EBCFC3;
+            border-radius: 14px;
+            background: #FFFCFA
+        }
+
+        .empty-icon {
+            font-size: 30px;
+            margin-bottom: 10px
+        }
+
+        .empty h3 {
+            font-size: 15px;
+            margin-bottom: 6px
+        }
+
+        .empty p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 15px
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 20px
+        }
+
+        .progress-content {
+            padding: 22px
+        }
+
+        .progress-main {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 22px
+        }
+
+        .progress-ring {
+            width: 94px;
+            height: 94px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            position: relative;
+            flex: 0 0 auto;
+            background: conic-gradient(var(--primary) 0deg,#F9E7DF 0deg)
+        }
+
+            .progress-ring:before {
+                content: "";
+                position: absolute;
+                inset: 8px;
+                border-radius: 50%;
+                background: white
+            }
+
+            .progress-ring strong {
+                position: relative;
+                font-size: 21px
+            }
+
+        .progress-copy h3 {
+            font-size: 15px;
+            margin-bottom: 5px
+        }
+
+        .progress-copy p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        .progress-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+
+        .progress-line-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 7px
+        }
+
+            .progress-line-head span:last-child {
+                color: var(--muted)
+            }
+
+        .bar {
+            height: 7px;
+            background: #F8E9E2;
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0;
+            background: var(--primary);
+            border-radius: 99px;
+            transition: width .3s
+        }
+
+            .bar-fill.green {
+                background: var(--green)
+            }
+
+        .focus-content {
+            padding: 22px
+        }
+
+        .focus-card {
+            background: linear-gradient(135deg,#FFF0E9,#FFF9F5);
+            border: 1px solid #F6D7CA;
+            border-radius: 14px;
+            padding: 17px
+        }
+
+            .focus-card .focus-label {
+                font-size: 10px;
+                font-weight: 850;
+                color: var(--primary-dark);
+                text-transform: uppercase;
+                letter-spacing: 1px
+            }
+
+            .focus-card h3 {
+                font-size: 15px;
+                margin: 9px 0 6px
+            }
+
+            .focus-card p {
+                font-size: 12px;
+                color: var(--muted);
+                line-height: 1.6
+            }
+
+        .focus-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 14px;
+            font-size: 11px;
+            font-weight: 750
+        }
+
+            .focus-foot span {
+                color: var(--primary-dark)
+            }
+
+        .message {
+            display: none;
+            margin-bottom: 15px;
+            padding: 12px 14px;
+            border-radius: 11px;
+            font-size: 13px;
+            line-height: 1.5
+        }
+
+            .message.show {
+                display: block
+            }
+
+            .message.error {
+                background: #FFF0F0;
+                color: #A3212B;
+                border: 1px solid #F2C8CC
+            }
+
+            .message.success {
+                background: #ECF8F0;
+                color: #17663E;
+                border: 1px solid #C9EAD5
+            }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(43,27,22,.48);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+            .modal-backdrop.open {
+                display: flex
+            }
+
+        .modal {
+            width: min(560px,100%);
+            max-height: 92vh;
+            overflow: auto;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 25px 80px rgba(40,20,12,.25)
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 21px 23px;
+            border-bottom: 1px solid #F7E9E2
+        }
+
+            .modal-head h2 {
+                font-size: 19px
+            }
+
+        .close-modal {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            font-size: 20px;
+            color: var(--muted)
+        }
+
+        form {
+            padding: 22px 23px
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0
+        }
+
+            .field.full {
+                grid-column: 1/-1
+            }
+
+            .field label {
+                font-size: 12px;
+                font-weight: 800
+            }
+
+            .field input, .field select, .field textarea {
+                width: 100%;
+                border: 1px solid var(--border);
+                background: #FFFCF9;
+                border-radius: 10px;
+                padding: 11px 12px;
+                font-size: 13px;
+                color: var(--text);
+                outline: none
+            }
+
+                .field input:focus, .field select:focus, .field textarea:focus {
+                    border-color: var(--primary);
+                    box-shadow: 0 0 0 3px rgba(249,115,96,.12)
+                }
+
+            .field textarea {
+                min-height: 80px;
+                resize: vertical
+            }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            margin-top: 20px
+        }
+
+        .loading {
+            padding: 28px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        footer {
+            text-align: center;
+            color: #A38A80;
+            font-size: 11px;
+            margin-top: 25px
+        }
+
+        .mobile-menu {
+            display: none
+        }
+
+        @media(max-width:1100px) {
+            .stats {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:760px) {
+            .main {
+                margin: 0;
+                padding: 23px 15px 35px
+            }
+
+            .topbar {
+                align-items: flex-start
+            }
+
+            .top-actions .btn {
+                padding: 10px
+            }
+
+                .top-actions .btn .btn-text {
+                    display: none
+                }
+
+            .week-strip {
+                gap: 4px;
+                padding: 12px 10px 3px
+            }
+
+            .day-chip {
+                padding: 9px 2px
+            }
+
+                .day-chip .day-name {
+                    font-size: 9px
+                }
+
+                .day-chip .day-num {
+                    width: 27px;
+                    height: 27px
+                }
+
+            .task-area {
+                padding: 15px 12px
+            }
+
+            .panel-head {
+                padding: 17px 14px
+            }
+
+            .task-row {
+                grid-template-columns: 23px minmax(0,1fr);
+                gap: 9px;
+                padding: 12px
+            }
+
+            .task-actions {
+                grid-column: 2;
+                justify-content: flex-end
+            }
+
+            .task-meta {
+                gap: 6px
+            }
+
+            .date-controls {
+                width: 100%
+            }
+
+                .date-controls input {
+                    flex: 1;
+                    min-width: 0
+                }
+
+            .progress-content, .focus-content {
+                padding: 16px
+            }
+        }
+
+        @media(max-width:430px) {
+            .stats {
+                gap: 9px
+            }
+
+            .stat {
+                padding: 13px
+            }
+
+            .stat-value {
+                font-size: 24px
+            }
+
+            .stat-top {
+                font-size: 10px
+            }
+
+            .stat-icon {
+                width: 29px;
+                height: 29px
+            }
+
+            .topbar {
+                gap: 8px
+            }
+
+            .top-actions {
+                gap: 6px
+            }
+
+            .avatar {
+                width: 36px;
+                height: 36px
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .field.full {
+                grid-column: auto
+            }
+
+            .view-switch button {
+                padding: 8px 9px
+            }
+
+            .progress-main {
+                align-items: flex-start
+            }
+
+            .progress-ring {
+                width: 78px;
+                height: 78px
+            }
+
+                .progress-ring strong {
+                    font-size: 18px
+                }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+<body>
+    <div class="app">
+
+
+        <main class="main">
+            <a class="back-dashboard" href="student-dashboard.html"><span class="back-arrow" aria-hidden="true">←</span> Back to Dashboard</a>
+            <header class="topbar">
+                <div>
+                    <div class="eyebrow">Your personal learning space</div>
+                    <h1>Study Planner <span aria-hidden="true">✦</span></h1>
+                    <p class="subheading" id="welcomeText">Plan small. Learn consistently. Make progress.</p>
+                </div>
+                <div class="top-actions">
+                    <button class="btn btn-primary" id="addTaskTop"><span>＋</span><span class="btn-text">Add study task</span></button>
+                    <div class="avatar" id="avatar">S</div>
+                </div>
+            </header>
+
+            <div id="pageMessage" class="message" role="status" aria-live="polite"></div>
+
+            <section class="stats" aria-label="Study statistics">
+                <article class="stat"><div class="stat-top"><span>Tasks planned</span><span class="stat-icon">▦</span></div><div class="stat-value" id="statTotal">—</div><div class="stat-note">For the selected period</div></article>
+                <article class="stat"><div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div><div class="stat-value" id="statCompleted">—</div><div class="stat-note">Tasks checked off</div></article>
+                <article class="stat"><div class="stat-top"><span>Study time planned</span><span class="stat-icon">◷</span></div><div class="stat-value" id="statMinutes">—</div><div class="stat-note">Total planned time</div></article>
+                <article class="stat"><div class="stat-top"><span>Completion rate</span><span class="stat-icon">↗</span></div><div class="stat-value" id="statRate">—</div><div class="stat-note">Based on your tasks</div></article>
+            </section>
+
+            <section class="panel planner-panel">
+                <div class="panel-head">
+                    <div><h2>Your schedule</h2><p>Keep your study sessions organised, one day at a time.</p></div>
+                    <div class="view-switch" role="group" aria-label="Planner view">
+                        <button type="button" class="active" data-view="day">Daily</button>
+                        <button type="button" data-view="week">Weekly</button>
+                    </div>
+                </div>
+                <div class="panel-head" style="border-bottom:0;padding-top:14px;padding-bottom:0">
+                    <div class="date-controls">
+                        <button class="btn btn-outline" id="prevPeriod" aria-label="Previous period">←</button>
+                        <input type="date" id="selectedDate" aria-label="Choose date">
+                        <button class="btn btn-outline" id="nextPeriod" aria-label="Next period">→</button>
+                        <button class="btn btn-soft" id="todayButton">Today</button>
+                    </div>
+                    <button class="btn btn-primary" id="addTaskInline">＋ Add task</button>
+                </div>
+                <div class="week-strip" id="weekStrip"></div>
+                <div class="task-area">
+                    <div class="task-area-head"><h3 id="taskDateHeading">Tasks for today</h3><span id="taskCount">Loading tasks…</span></div>
+                    <div id="taskList" class="task-list"><div class="loading">Loading your study plan…</div></div>
+                </div>
+            </section>
+
+            <div class="bottom-grid">
+                <section class="panel">
+                    <div class="panel-head"><div><h2>Progress overview</h2><p>A quick look at how your plan is going.</p></div><span class="stat-icon">↗</span></div>
+                    <div class="progress-content">
+                        <div class="progress-main">
+                            <div class="progress-ring" id="progressRing"><strong id="ringPercent">0%</strong></div>
+                            <div class="progress-copy"><h3 id="progressTitle">Every session counts</h3><p id="progressDescription">Complete a planned task to see your progress grow.</p></div>
+                        </div>
+                        <div class="progress-bars">
+                            <div><div class="progress-line-head"><span>Tasks completed</span><span id="completedLabel">0 / 0</span></div><div class="bar"><div class="bar-fill green" id="completedBar"></div></div></div>
+                            <div><div class="progress-line-head"><span>Study time completed</span><span id="timeLabel">0 min</span></div><div class="bar"><div class="bar-fill" id="timeBar"></div></div></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panel-head"><div><h2>Next up</h2><p>Your next pending study session.</p></div><span class="stat-icon">✦</span></div>
+                    <div class="focus-content" id="focusContent"><div class="focus-card"><div class="focus-label">Your focus</div><h3>Make a plan that works for you</h3><p>Add a study task and it will appear here, ready for you to tackle.</p></div></div>
+                </section>
+            </div>
+            <footer>AIEdutrack · Keep learning, keep growing.</footer>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <div class="modal-head"><h2 id="modalTitle">Add study task</h2><button type="button" class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+            <form id="taskForm">
+                <div class="form-grid">
+                    <div class="field full"><label for="taskTitle">Task title *</label><input id="taskTitle" name="title" maxlength="150" placeholder="e.g. Revise algebra formulas" required></div>
+                    <div class="field"><label for="taskSubject">Subject *</label><input id="taskSubject" name="subject" maxlength="100" placeholder="e.g. Mathematics" required></div>
+                    <div class="field"><label for="taskDate">Study date *</label><input id="taskDate" name="studyDate" type="date" required></div>
+                    <div class="field"><label for="taskTime">Start time</label><input id="taskTime" name="startTime" type="time"></div>
+                    <div class="field"><label for="taskDuration">Duration (minutes) *</label><input id="taskDuration" name="durationMinutes" type="number" min="1" max="1440" value="30" required></div>
+                    <div class="field full"><label for="taskReminder">Reminder (optional)</label><input id="taskReminder" name="reminderAt" type="datetime-local"></div>
+                    <div class="field full"><label for="taskDescription">Notes (optional)</label><textarea id="taskDescription" name="description" maxlength="1000" placeholder="What would you like to cover?"></textarea></div>
+                </div>
+                <div class="form-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="saveTaskButton">Save task</button></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            "use strict";
+            const API_BASE = window.AIEDUTRACK_API_BASE;
+            const token = () => localStorage.getItem("accessToken");
+            const studentId = () => localStorage.getItem("studentId");
+            const $ = (id) => document.getElementById(id);
+            const localISODate = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+            const parseDate = (value) => { const [y, m, d] = value.split("-").map(Number); return new Date(y, m - 1, d); };
+            const addDays = (date, n) => { const copy = new Date(date); copy.setDate(copy.getDate() + n); return copy; };
+            const startOfWeek = (date) => { const d = new Date(date); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); d.setHours(0, 0, 0, 0); return d; };
+            const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+            const durationLabel = (minutes) => minutes >= 60 ? `${Math.floor(minutes / 60)}h${minutes % 60 ? ` ${minutes % 60}m` : ""}` : `${minutes} min`;
+            const timeLabel = (value) => {
+                if (!value) return "Time not set";
+                const match = String(value).match(/^(\d{1,2}):(\d{2})/);
+                if (!match) return value;
+                let h = Number(match[1]); const m = match[2]; const suffix = h >= 12 ? "PM" : "AM";
+                h = h % 12 || 12; return `${h}:${m} ${suffix}`;
+            };
+            let selectedDate = new Date(); selectedDate.setHours(0, 0, 0, 0);
+            let view = "day"; let tasks = []; let editingId = null; let isLoading = false;
+            const displayName = localStorage.getItem("studentName") || "Student";
+            $("welcomeText").textContent = `Welcome${displayName.trim() ? `, ${displayName.trim().split(/\s+/)[0]}` : ""}! Plan small. Learn consistently.`;
+            $("avatar").textContent = displayName.trim() ? displayName.trim().charAt(0).toUpperCase() : "S";
+            $("selectedDate").value = localISODate(selectedDate);
+
+            function showMessage(text, type = "success") {
+                const el = $("pageMessage"); el.textContent = text; el.className = `message show ${type}`;
+                window.clearTimeout(showMessage.timer); showMessage.timer = window.setTimeout(() => { el.className = "message"; }, 5500);
+            }
+            function authHeaders(json = true) {
+                const t = token(); if (!t) throw new Error("Your login session is missing. Please log in again.");
+                return { ...(json ? { "Content-Type": "application/json" } : {}), "Authorization": `Bearer ${t}` };
+            }
+            async function api(path, options = {}) {
+                let response;
+                try { response = await fetch(`${API_BASE}${path}`, { ...options, headers: { ...authHeaders(options.body !== undefined), ...(options.headers || {}) } }); }
+                catch (err) { throw new Error("Could not connect to AIEdutrack API. Check that the backend is running and reachable."); }
+                let data = null; const raw = await response.text(); if (raw) { try { data = JSON.parse(raw) } catch { data = raw } }
+                if (response.status === 401) { throw new Error("Your session has expired or the token was not accepted. Please log in again."); }
+                if (response.status === 403) { throw new Error("The API rejected this student ID. Please check the JWT student-ID claim in the login controller."); }
+                if (!response.ok) throw new Error(data?.message || data?.title || `Request failed (${response.status}).`);
+                return data;
+            }
+            function requireSession() {
+                if (!token() || !studentId()) {
+                    showMessage("Please log in as a student before opening the Study Planner.", "error");
+                    window.setTimeout(() => window.location.assign("student-login.html"), 1200);
+                    return false;
+                }
+                if (!/^\d+$/.test(studentId())) { showMessage("The saved student ID is invalid. Please log in again.", "error"); return false; }
+                return true;
+            }
+            const tasksUrl = () => `/api/study-planner/student/${encodeURIComponent(studentId())}/tasks`;
+            function rangeForView() {
+                if (view === "day") return { from: localISODate(selectedDate), to: localISODate(addDays(selectedDate, 1)) };
+                const from = startOfWeek(selectedDate); return { from: localISODate(from), to: localISODate(addDays(from, 7)) };
+            }
+            async function loadTasks() {
+                if (!requireSession()) return;
+                isLoading = true; $("taskList").innerHTML = '<div class="loading">Loading your study plan…</div>';
+                const range = rangeForView();
+                try {
+                    tasks = await api(`${tasksUrl()}?from=${range.from}&to=${range.to}`);
+                    if (!Array.isArray(tasks)) tasks = [];
+                    renderAll();
+                } catch (err) {
+                    tasks = []; renderAll();
+                    $("taskList").innerHTML = `<div class="empty"><div class="empty-icon">☁️</div><h3>Could not load your planner</h3><p>${escapeHtml(err.message)}</p><button class="btn btn-soft" id="retryLoad">Try again</button></div>`;
+                    $("retryLoad")?.addEventListener("click", loadTasks);
+                    showMessage(err.message, "error");
+                } finally { isLoading = false; }
+            }
+            async function loadProgress() {
+                if (!token() || !studentId()) return;
+                const range = rangeForView();
+                try {
+                    const p = await api(`/api/study-planner/student/${encodeURIComponent(studentId())}/progress?from=${range.from}&to=${range.to}`);
+                    const total = Number(p.totalTasks) || 0, completed = Number(p.completedTasks) || 0, pending = Number(p.pendingTasks) || 0;
+                    const planned = Number(p.plannedMinutes) || 0, done = Number(p.completedMinutes) || 0, rate = Number(p.completionPercentage) || 0;
+                    $("statTotal").textContent = total; $("statCompleted").textContent = completed;
+                    $("statMinutes").textContent = durationLabel(planned); $("statRate").textContent = `${Math.round(rate)}%`;
+                    $("ringPercent").textContent = `${Math.round(rate)}%`;
+                    $("progressRing").style.background = `conic-gradient(var(--primary) ${Math.max(0, Math.min(100, rate)) * 3.6}deg,#F9E7DF 0deg)`;
+                    $("progressTitle").textContent = total === 0 ? "Ready when you are" : rate === 100 ? "Fantastic work!" : `${pending} task${pending === 1 ? "" : "s"} to go`;
+                    $("progressDescription").textContent = total === 0 ? "Add a study task to start tracking your learning." : `${completed} of ${total} tasks completed in this ${view === "day" ? "day" : "week"}.`;
+                    $("completedLabel").textContent = `${completed} / ${total}`;
+                    $("completedBar").style.width = `${total ? completed / total * 100 : 0}%`;
+                    $("timeLabel").textContent = `${durationLabel(done)} / ${durationLabel(planned)}`;
+                    $("timeBar").style.width = `${planned ? done / planned * 100 : 0}%`;
+                } catch (err) { $("statTotal").textContent = "—"; $("statCompleted").textContent = "—"; $("statMinutes").textContent = "—"; $("statRate").textContent = "—"; }
+            }
+            function renderWeekStrip() {
+                const weekStart = startOfWeek(selectedDate);
+                $("weekStrip").innerHTML = Array.from({ length: 7 }, (_, i) => {
+                    const date = addDays(weekStart, i), key = localISODate(date), count = tasks.filter(t => String(t.studyDate || "").slice(0, 10) === key).length;
+                    const active = key === localISODate(selectedDate), today = key === localISODate(new Date());
+                    return `<button type="button" class="day-chip ${active ? "active" : ""} ${today ? "today" : ""}" data-date="${key}" aria-pressed="${active}"><div class="day-name">${date.toLocaleDateString(undefined, { weekday: "short" })}</div><div class="day-num">${date.getDate()}</div><div class="day-count">${count ? `${count} task${count === 1 ? "" : "s"}` : "—"}</div></button>`;
+                }).join("");
+                $("weekStrip").querySelectorAll("[data-date]").forEach(btn => btn.addEventListener("click", () => { selectedDate = parseDate(btn.dataset.date); $("selectedDate").value = localISODate(selectedDate); renderAll(); if (view === "day") loadTasks(); else loadProgress(); }));
+                $("weekStrip").style.display = view === "week" ? "grid" : "grid";
+            }
+            function taskMarkup(task) {
+                const date = String(task.studyDate || "").slice(0, 10);
+                return `<article class="task-row ${task.isCompleted ? "completed" : ""}">
+          <button class="check-task ${task.isCompleted ? "checked" : ""}" data-complete="${task.id}" aria-label="${task.isCompleted ? "Mark pending" : "Mark completed"}" title="${task.isCompleted ? "Mark pending" : "Mark completed"}">${task.isCompleted ? "✓" : ""}</button>
+          <div><div class="task-title">${escapeHtml(task.title)}</div><div class="task-meta"><span class="subject-tag">${escapeHtml(task.subject || "General")}</span><span>◷ ${escapeHtml(timeLabel(task.startTime))}</span><span>⌛ ${escapeHtml(durationLabel(Number(task.durationMinutes) || 0))}</span>${view === "week" ? `<span>▦ ${escapeHtml(parseDate(date).toLocaleDateString(undefined, { month: "short", day: "numeric" }))}</span>` : ""}</div>${task.description ? `<div class="task-meta">${escapeHtml(task.description)}</div>` : ""}</div>
+          <div class="task-actions"><button class="icon-btn" data-edit="${task.id}" title="Edit task" aria-label="Edit task">✎</button><button class="icon-btn" data-delete="${task.id}" title="Delete task" aria-label="Delete task">⌫</button></div>
+        </article>`;
+            }
+            function renderTaskList() {
+                const shown = [...tasks].sort((a, b) => String(a.studyDate).localeCompare(String(b.studyDate)) || String(a.startTime || "").localeCompare(String(b.startTime || "")) || Number(a.id) - Number(b.id));
+                const todayKey = localISODate(selectedDate);
+                $("taskDateHeading").textContent = view === "day" ? `Tasks for ${selectedDate.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}` : `Week of ${startOfWeek(selectedDate).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
+                $("taskCount").textContent = `${shown.length} task${shown.length === 1 ? "" : "s"}`;
+                if (!shown.length) {
+                    $("taskList").innerHTML = `<div class="empty"><div class="empty-icon">📚</div><h3>${view === "day" ? "A fresh page for today" : "A new week to plan"}</h3><p>No study tasks here yet. Add one to get started.</p><button type="button" class="btn btn-primary" id="emptyAddTask">＋ Add a study task</button></div>`;
+                    $("emptyAddTask").addEventListener("click", () => openModal()); return;
+                }
+                $("taskList").innerHTML = shown.map(taskMarkup).join("");
+                $("taskList").querySelectorAll("[data-complete]").forEach(b => b.addEventListener("click", () => toggleTask(b.dataset.complete)));
+                $("taskList").querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => openModal(tasks.find(t => String(t.id) === b.dataset.edit))));
+                $("taskList").querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", () => deleteTask(b.dataset.delete)));
+            }
+            function renderFocus() {
+                const next = [...tasks].filter(t => !t.isCompleted).sort((a, b) => String(a.studyDate).localeCompare(String(b.studyDate)) || String(a.startTime || "").localeCompare(String(b.startTime || "")))[0];
+                if (!next) { $("focusContent").innerHTML = `<div class="focus-card"><div class="focus-label">All caught up</div><h3>${tasks.length ? "Nice work!" : "Your focus starts here"}</h3><p>${tasks.length ? "You have no pending tasks in this view. Take a short break or plan your next session." : "Add a task to give your next study session a clear goal."}</p><div class="focus-foot"><span>${tasks.length ? "✓ Nothing pending" : "＋ Build your plan"}</span></div></div>`; return; }
+                const date = String(next.studyDate || "").slice(0, 10);
+                $("focusContent").innerHTML = `<div class="focus-card"><div class="focus-label">Up next · ${date === localISODate(new Date()) ? "Today" : escapeHtml(parseDate(date).toLocaleDateString(undefined, { month: "short", day: "numeric" }))}</div><h3>${escapeHtml(next.title)}</h3><p>${escapeHtml(next.subject || "General study")} · ${escapeHtml(next.description || "Focus on this session, one step at a time.")}</p><div class="focus-foot"><span>◷ ${escapeHtml(timeLabel(next.startTime))}</span><span>${escapeHtml(durationLabel(Number(next.durationMinutes) || 0))}</span></div></div>`;
+            }
+            function renderAll() { renderWeekStrip(); renderTaskList(); renderFocus(); loadProgress(); }
+            function openModal(task = null) {
+                editingId = task ? task.id : null;
+                $("modalTitle").textContent = task ? "Edit study task" : "Add study task";
+                $("saveTaskButton").textContent = task ? "Save changes" : "Save task";
+                $("taskTitle").value = task?.title || ""; $("taskSubject").value = task?.subject || "";
+                $("taskDate").value = String(task?.studyDate || localISODate(selectedDate)).slice(0, 10);
+                $("taskTime").value = task?.startTime ? String(task.startTime).slice(0, 5) : "";
+                $("taskDuration").value = task?.durationMinutes || 30; $("taskReminder").value = task?.reminderAt ? String(task.reminderAt).slice(0, 16) : "";
+                $("taskDescription").value = task?.description || "";
+                $("taskModal").classList.add("open"); document.body.style.overflow = "hidden"; window.setTimeout(() => $("taskTitle").focus(), 50);
+            }
+            function closeModal() { $("taskModal").classList.remove("open"); document.body.style.overflow = ""; }
+            async function saveTask(event) {
+                event.preventDefault(); const btn = $("saveTaskButton"); btn.disabled = true; btn.textContent = "Saving…";
+                const date = $("taskDate").value, time = $("taskTime").value;
+                const body = { title: $("taskTitle").value.trim(), subject: $("taskSubject").value.trim(), description: $("taskDescription").value.trim() || null, studyDate: `${date}T00:00:00`, startTime: time ? `${time}:00` : null, durationMinutes: Number($("taskDuration").value), reminderAt: $("taskReminder").value ? new Date($("taskReminder").value).toISOString() : null };
+                try {
+                    if (!body.title || !body.subject || !date || !Number.isFinite(body.durationMinutes) || body.durationMinutes < 1 || body.durationMinutes > 1440) throw new Error("Please fill in the required fields and use a duration from 1 to 1440 minutes.");
+                    if (editingId) await api(`${tasksUrl()}/${editingId}`, { method: "PUT", body: JSON.stringify(body) });
+                    else await api(tasksUrl(), { method: "POST", body: JSON.stringify(body) });
+                    closeModal(); selectedDate = parseDate(date); $("selectedDate").value = date; showMessage(editingId ? "Study task updated." : "Study task added."); await loadTasks();
+                } catch (err) { showMessage(err.message, "error"); }
+                finally { btn.disabled = false; btn.textContent = editingId ? "Save changes" : "Save task"; }
+            }
+            async function toggleTask(id) {
+                const task = tasks.find(t => String(t.id) === String(id)); if (!task) return;
+                try { await api(`${tasksUrl()}/${id}/complete`, { method: "PATCH", body: JSON.stringify({ isCompleted: !task.isCompleted }) }); showMessage(task.isCompleted ? "Task marked as pending." : "Great job! Task completed."); await loadTasks(); }
+                catch (err) { showMessage(err.message, "error"); }
+            }
+            async function deleteTask(id) {
+                const task = tasks.find(t => String(t.id) === String(id)); if (!task) return;
+                if (!window.confirm(`Delete "${task.title}" from your study plan?`)) return;
+                try { await api(`${tasksUrl()}/${id}`, { method: "DELETE" }); showMessage("Study task deleted."); await loadTasks(); }
+                catch (err) { showMessage(err.message, "error"); }
+            }
+            document.querySelectorAll("[data-view]").forEach(btn => btn.addEventListener("click", () => { view = btn.dataset.view; document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b === btn)); loadTasks(); }));
+            $("selectedDate").addEventListener("change", () => { if ($("selectedDate").value) { selectedDate = parseDate($("selectedDate").value); loadTasks(); } });
+            $("prevPeriod").addEventListener("click", () => { selectedDate = addDays(selectedDate, view === "day" ? -1 : -7); $("selectedDate").value = localISODate(selectedDate); loadTasks(); });
+            $("nextPeriod").addEventListener("click", () => { selectedDate = addDays(selectedDate, view === "day" ? 1 : 7); $("selectedDate").value = localISODate(selectedDate); loadTasks(); });
+            $("todayButton").addEventListener("click", () => { selectedDate = new Date(); selectedDate.setHours(0, 0, 0, 0); $("selectedDate").value = localISODate(selectedDate); loadTasks(); });
+            $("addTaskTop").addEventListener("click", () => openModal());
+            $("addTaskInline").addEventListener("click", () => openModal());
+            $("closeModal").addEventListener("click", closeModal); $("cancelModal").addEventListener("click", closeModal);
+            $("taskModal").addEventListener("click", e => { if (e.target === $("taskModal")) closeModal(); });
+            document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+            $("taskForm").addEventListener("submit", saveTask);
+            const logoutButton = $("logoutButton"); if (logoutButton) logoutButton.addEventListener("click", () => { if (window.confirm("Log out of AIEdutrack?")) { ["accessToken", "studentId", "studentName", "studentEmail"].forEach(k => localStorage.removeItem(k)); window.location.assign("student-login.html"); } });
+            if (requireSession()) loadTasks();
+        })();
+    </script>
+</body>
+</html>

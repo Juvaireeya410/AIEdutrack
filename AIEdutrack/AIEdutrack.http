@@ -1,0 +1,11 @@
+@AIEdutrack_HostAddress = https://localhost:7116
+
+POST {{AIEdutrack_HostAddress}}/api/TestGeneration/generate
+Content-Type: application/json
+
+{
+  "subject": "Science",
+  "topic": "Photosynthesis",
+  "difficulty": "Medium",
+  "questionCount": 5
+}

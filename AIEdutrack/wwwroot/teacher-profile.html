@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Profile - AIEdutrack</title>
+
+    <style>
+        :root {
+            --primary: #F97360;
+            --primary-dark: #D94F40;
+            --primary-light: #FFF0E9;
+            --text: #452A25;
+            --muted: #8B6D64;
+            --border: #F0DCD3;
+            --background: #FFF8F4;
+            --card: #FFFFFF;
+            --input: #FFFCF9;
+            --shadow: 0 12px 35px rgba(69,42,37,.08);
+        }
+
+        [data-theme="dark"] {
+            --text: #FFF3EA;
+            --muted: #D0B7AA;
+            --border: #58443D;
+            --background: #1F1B1A;
+            --card: #2B2422;
+            --input: #352C29;
+            --primary-light: #49302A;
+            --shadow: 0 12px 35px rgba(0,0,0,.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 35px 18px;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+            .back-link:hover {
+                text-decoration: underline;
+            }
+
+        .page-title {
+            margin-bottom: 7px;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .profile-card {
+            padding: 30px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: var(--card);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .avatar {
+            width: 76px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 22px;
+            color: white;
+            background: linear-gradient(135deg,#FFAA91,#F97360);
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .profile-name {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            color: var(--muted);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 23px;
+            line-height: 1.6;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        input {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            outline: none;
+            color: var(--text);
+            background: var(--input);
+            font-size: 14px;
+        }
+
+            input:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(249,115,96,.13);
+            }
+
+            input:disabled {
+                opacity: .7;
+                cursor: not-allowed;
+            }
+
+        .btn {
+            min-height: 45px;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 11px;
+            color: white;
+            background: var(--primary);
+            font-size: 14px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+            .btn:hover:not(:disabled) {
+                background: var(--primary-dark);
+                transform: translateY(-1px);
+            }
+
+            .btn:disabled {
+                opacity: .65;
+                cursor: not-allowed;
+            }
+
+        .message {
+            display: none;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+            .message.success {
+                display: block;
+                color: #16713D;
+                background: #E7F8EE;
+                border: 1px solid #B8E8CA;
+            }
+
+            .message.error {
+                display: block;
+                color: #B42318;
+                background: #FEE4E2;
+                border: 1px solid #FECACA;
+            }
+
+        .logout-btn {
+            color: var(--primary-dark);
+            background: var(--primary-light);
+        }
+
+            .logout-btn:hover {
+                color: white;
+            }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 22px 13px;
+            }
+
+            .profile-card {
+                padding: 22px 18px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="topbar">
+            <div>
+                <h1 class="page-title">My Profile</h1>
+                <p class="page-subtitle">Manage your teacher account</p>
+            </div>
+
+            <a href="teacher-dashboard.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+                <div class="avatar" id="avatar">T</div>
+
+                <div>
+                    <h2 class="profile-name" id="displayName">Loading...</h2>
+                    <p class="profile-email" id="displayEmail"></p>
+                </div>
+            </div>
+
+            <h3 class="section-title">Personal Information</h3>
+            <p class="section-description">
+                Update your teacher account information.
+            </p>
+
+            <div id="profileMessage" class="message"></div>
+
+            <form id="profileForm">
+
+                <div class="field">
+                    <label for="name">Full Name</label>
+                    <input type="text"
+                           id="name"
+                           placeholder="Enter your name"
+                           required
+                           maxlength="100">
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input type="email"
+                           id="email"
+                           disabled>
+                </div>
+
+                <button type="submit" class="btn" id="saveProfileBtn">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="profile-card">
+
+            <h3 class="section-title">Change Password</h3>
+            <p class="section-description">
+                Keep your account secure by using a strong password.
+            </p>
+
+            <div id="passwordMessage" class="message"></div>
+
+            <form id="passwordForm">
+
+                <div class="field">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password"
+                           id="currentPassword"
+                           required
+                           autocomplete="current-password">
+                </div>
+
+                <div class="field">
+                    <label for="newPassword">New Password</label>
+                    <input type="password"
+                           id="newPassword"
+                           minlength="6"
+                           required
+                           autocomplete="new-password">
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password"
+                           id="confirmPassword"
+                           minlength="6"
+                           required
+                           autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn" id="changePasswordBtn">
+                    Update Password
+                </button>
+
+            </form>
+
+        </div>
+
+        <div style="text-align:center;margin-top:25px;">
+            <button class="btn logout-btn" onclick="logoutTeacher()">
+                Logout
+            </button>
+        </div>
+
+    </div>
+
+    <script>const API_BASE = `${window.AIEDUTRACK_API_BASE}/api/Teacher`;
+
+    const token = localStorage.getItem("accessToken");
+
+    if (!token || !localStorage.getItem("teacherId")) {
+        window.location.href = "teacher-login.html";
+    }
+
+    function getHeaders() {
+        return {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        };
+    }
+
+    function showMessage(elementId, text, type) {
+
+        const element = document.getElementById(elementId);
+
+        element.innerText = text;
+        element.className = "message " + type;
+    }
+
+    function hideMessage(elementId) {
+
+        const element = document.getElementById(elementId);
+
+        element.innerText = "";
+        element.className = "message";
+    }
+
+    async function loadProfile() {
+
+        try {
+
+            const response = await fetch(
+                API_BASE + "/profile",
+                {
+                    method: "GET",
+                    headers: getHeaders()
+                }
+            );
+
+            if (response.status === 401 || response.status === 403) {
+                logoutTeacher();
+                return;
+            }
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to load profile.");
+            }
+
+            const teacher = data.teacher || data;
+
+            document.getElementById("name").value = teacher.name || "";
+            document.getElementById("email").value = teacher.email || "";
+
+            document.getElementById("displayName").innerText =
+                teacher.name || "Teacher";
+
+            document.getElementById("displayEmail").innerText =
+                teacher.email || "";
+
+            document.getElementById("avatar").innerText =
+                (teacher.name || "T").charAt(0).toUpperCase();
+
+            localStorage.setItem("teacherName", teacher.name || "");
+            localStorage.setItem("teacherEmail", teacher.email || "");
+
+        }
+        catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                "profileMessage",
+                error.message || "Unable to connect with server.",
+                "error"
+            );
+        }
+    }
+
+    document.getElementById("profileForm").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const button = document.getElementById("saveProfileBtn");
+
+            if (!name) {
+                showMessage("profileMessage", "Name is required.", "error");
+                return;
+            }
+
+            button.disabled = true;
+            button.innerText = "Saving...";
+
+            hideMessage("profileMessage");
+
+            try {
+
+                const response = await fetch(
+                    API_BASE + "/profile",
+                    {
+                        method: "PUT",
+                        headers: getHeaders(),
+                        body: JSON.stringify({
+                            name: name
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.status === 401 || response.status === 403) {
+                    logoutTeacher();
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Profile update failed.");
+                }
+
+                document.getElementById("displayName").innerText = name;
+                document.getElementById("avatar").innerText =
+                    name.charAt(0).toUpperCase();
+
+                localStorage.setItem("teacherName", name);
+
+                showMessage(
+                    "profileMessage",
+                    data.message || "Profile updated successfully!",
+                    "success"
+                );
+
+            }
+            catch (error) {
+
+                showMessage(
+                    "profileMessage",
+                    error.message || "Unable to update profile.",
+                    "error"
+                );
+            }
+            finally {
+
+                button.disabled = false;
+                button.innerText = "Save Changes";
+            }
+        }
+    );
+
+    document.getElementById("passwordForm").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const currentPassword =
+                document.getElementById("currentPassword").value;
+
+            const newPassword =
+                document.getElementById("newPassword").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            const button =
+                document.getElementById("changePasswordBtn");
+
+            hideMessage("passwordMessage");
+
+            if (newPassword.length < 6) {
+                showMessage(
+                    "passwordMessage",
+                    "New password must contain at least 6 characters.",
+                    "error"
+                );
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showMessage(
+                    "passwordMessage",
+                    "New password and confirm password do not match.",
+                    "error"
+                );
+                return;
+            }
+
+            if (currentPassword === newPassword) {
+                showMessage(
+                    "passwordMessage",
+                    "New password must be different from current password.",
+                    "error"
+                );
+                return;
+            }
+
+            button.disabled = true;
+            button.innerText = "Updating...";
+
+            try {
+
+                const response = await fetch(
+                    API_BASE + "/change-password",
+                    {
+                        method: "POST",
+                        headers: getHeaders(),
+                        body: JSON.stringify({
+                            currentPassword: currentPassword,
+                            newPassword: newPassword
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.status === 401 || response.status === 403) {
+                    logoutTeacher();
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Password update failed.");
+                }
+
+                document.getElementById("passwordForm").reset();
+
+                showMessage(
+                    "passwordMessage",
+                    data.message || "Password changed successfully!",
+                    "success"
+                );
+
+            }
+            catch (error) {
+
+                showMessage(
+                    "passwordMessage",
+                    error.message || "Unable to change password.",
+                    "error"
+                );
+            }
+            finally {
+
+                button.disabled = false;
+                button.innerText = "Update Password";
+            }
+        }
+    );
+
+    function logoutTeacher() {
+
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("teacherId");
+        localStorage.removeItem("teacherName");
+        localStorage.removeItem("teacherEmail");
+
+        window.location.href = "teacher-login.html";
+    }
+
+    if (token && localStorage.getItem("teacherId")) {
+        loadProfile();
+    }</script>
+
+</body>
+</html>

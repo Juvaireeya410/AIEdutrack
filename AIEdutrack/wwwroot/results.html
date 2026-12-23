@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIEdutrack - My Results</title>
+
+    <style>
+        :root {
+            --bg: #fff7f3;
+            --surface: #ffffff;
+            --surface-soft: #fff0e9;
+            --primary: #e87962;
+            --primary-dark: #c95743;
+            --accent: #f6b49f;
+            --text: #49332f;
+            --muted: #927d77;
+            --border: #f0ded7;
+            --shadow: 0 15px 40px rgba(116, 66, 49, 0.10);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 8% 8%, #ffd9c755, transparent 30%), radial-gradient(circle at 92% 90%, #f6b49f44, transparent 30%), var(--bg);
+            color: var(--text);
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .topbar {
+            min-height: 72px;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 5%;
+            box-shadow: 0 5px 25px #573b3010;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 5px 12px #c9574330;
+        }
+
+        .back-btn {
+            border: 1px solid #f0d3c9;
+            background: var(--surface-soft);
+            color: var(--primary-dark);
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+            .back-btn:hover {
+                background: #ffe2d7;
+                transform: translateY(-1px);
+            }
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 40px 20px 60px;
+        }
+
+        .page-header {
+            color: var(--text);
+            margin-bottom: 27px;
+        }
+
+            .page-header h1 {
+                font-size: clamp(26px, 4vw, 34px);
+                margin-bottom: 9px;
+                letter-spacing: -0.7px;
+            }
+
+            .page-header p {
+                color: var(--muted);
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
+            min-width: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 20px 45px rgba(116, 66, 49, 0.14);
+            }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 14px;
+            background: var(--surface-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: clamp(23px, 3vw, 30px);
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            line-height: 1.5;
+        }
+
+        .results-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 23px;
+        }
+
+            .results-header h2 {
+                color: var(--text);
+                font-size: 23px;
+            }
+
+            .results-header span {
+                color: var(--muted);
+                font-size: 13px;
+                background: var(--surface-soft);
+                padding: 9px 13px;
+                border-radius: 10px;
+                overflow-wrap: anywhere;
+            }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            background: #fff5f0;
+            color: #8e7169;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 16px 15px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 15px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            color: #66504a;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+            tbody tr:hover {
+                background: #fffaf7;
+            }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .quiz-name {
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .topic {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .score {
+            font-weight: 800;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .percentage {
+            font-weight: 800;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .excellent {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .good {
+            background: #fef3c7;
+            color: #a16207;
+        }
+
+        .average {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .needs-work {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .loading,
+        .empty,
+        .error {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .loading {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .empty-icon {
+            font-size: 46px;
+            margin-bottom: 16px;
+        }
+
+        .empty h3 {
+            color: var(--text);
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        .error {
+            color: #b42318;
+        }
+
+        .action-btn {
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 7px 16px #c9574325;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .action-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px #c9574335;
+            }
+
+        button:focus-visible {
+            outline: 3px solid #e8796270;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 850px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .container {
+                padding-top: 32px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 12px 16px;
+            }
+
+            .brand {
+                font-size: 18px;
+                gap: 8px;
+            }
+
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+            }
+
+            .back-btn {
+                padding: 10px 12px;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            .container {
+                padding: 28px 13px 40px;
+            }
+
+            .page-header {
+                margin-bottom: 22px;
+            }
+
+                .page-header h1 {
+                    font-size: 26px;
+                }
+
+                .page-header p {
+                    font-size: 14px;
+                }
+
+            .stats {
+                gap: 11px;
+                margin-bottom: 20px;
+            }
+
+            .stat-card {
+                padding: 16px;
+                border-radius: 17px;
+            }
+
+            .stat-icon {
+                width: 38px;
+                height: 38px;
+                margin-bottom: 12px;
+            }
+
+            .stat-value {
+                font-size: 24px;
+            }
+
+            .stat-label {
+                font-size: 10px;
+            }
+
+            .results-card {
+                padding: 17px 13px;
+                border-radius: 19px;
+            }
+
+            .results-header {
+                display: flex;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+                margin-bottom: 17px;
+            }
+
+                .results-header h2 {
+                    font-size: 21px;
+                }
+
+                .results-header span {
+                    max-width: 100%;
+                }
+
+            .empty,
+            .loading,
+            .error {
+                padding: 35px 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">⚡</div>
+            AIEdutrack
+        </div>
+
+        <button class="back-btn" onclick="goDashboard()">
+            ← Dashboard
+        </button>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>My Results 📊</h1>
+            <p>Track your quiz performance and learning progress.</p>
+        </div>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div id="totalTests" class="stat-value">0</div>
+                <div class="stat-label">QUIZZES ATTEMPTED</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div id="average" class="stat-value">0%</div>
+                <div class="stat-label">AVERAGE SCORE</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div id="best" class="stat-value">0%</div>
+                <div class="stat-label">BEST SCORE</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div id="points" class="stat-value">0</div>
+                <div class="stat-label">TOTAL CORRECT</div>
+            </div>
+        </section>
+
+        <section class="results-card">
+            <div class="results-header">
+                <h2>Quiz History</h2>
+                <span id="studentName">Loading student...</span>
+            </div>
+
+            <div id="content">
+                <div class="loading">Loading your results...</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* API */
+        const API_BASE = window.AIEDUTRACK_API_BASE;
+
+        /* STUDENT */
+        const studentId = parseInt(
+            localStorage.getItem("studentId")
+        );
+
+        /* START */
+        if (!studentId) {
+            document.getElementById("content").innerHTML = `
+                    <div class="error">
+                        ⚠️ Student login not found.
+                        <br><br>
+                        Please login again.
+                        <br><br>
+                        <button class="action-btn" onclick="goLogin()">
+                            GO TO LOGIN
+                        </button>
+                    </div>
+                `;
+        } else {
+            loadResults();
+        }
+
+        /* LOAD RESULTS */
+        async function loadResults() {
+            try {
+                const response = await fetch(
+                    API_BASE + "/api/Progress/student/" + studentId
+                );
+
+                let data = {};
+
+                try {
+                    data = await response.json();
+                } catch {
+                    data = {};
+                }
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to load results."
+                    );
+                }
+
+                console.log("RESULTS:", data);
+
+                /* STUDENT */
+                if (data.student && data.student.name) {
+                    document.getElementById("studentName").innerText =
+                        data.student.name;
+                }
+
+                /* OVERALL */
+                const overall = data.overallProgress || {};
+
+                document.getElementById("totalTests").innerText =
+                    overall.attemptedTests || 0;
+
+                document.getElementById("average").innerText =
+                    (Number(overall.averagePercentage) || 0).toFixed(0) + "%";
+
+                document.getElementById("best").innerText =
+                    (Number(overall.bestPercentage) || 0).toFixed(0) + "%";
+
+                /* TEST PROGRESS */
+                const results = data.testProgress || [];
+                let totalCorrect = 0;
+
+                results.forEach(item => {
+                    totalCorrect += Number(item.score) || 0;
+                });
+
+                document.getElementById("points").innerText = totalCorrect;
+
+                /* EMPTY */
+                if (results.length === 0) {
+                    document.getElementById("content").innerHTML = `
+                            <div class="empty">
+                                <div class="empty-icon">📚</div>
+                                <h3>No quiz results yet</h3>
+                                <p>Complete a quiz to see your performance here.</p>
+                                <br>
+                                <button class="action-btn" onclick="goDashboard()">
+                                    FIND A QUIZ
+                                </button>
+                            </div>
+                        `;
+                    return;
+                }
+
+                /* TABLE */
+                let html = `
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>QUIZ</th>
+                                        <th>SCORE</th>
+                                        <th>PERCENTAGE</th>
+                                        <th>DIFFICULTY</th>
+                                        <th>DATE</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+
+                results.forEach(item => {
+                    const percentage = Number(item.percentage) || 0;
+
+                    let status = "Needs Work";
+                    let statusClass = "needs-work";
+
+                    if (percentage >= 90) {
+                        status = "Excellent";
+                        statusClass = "excellent";
+                    } else if (percentage >= 75) {
+                        status = "Good";
+                        statusClass = "good";
+                    } else if (percentage >= 50) {
+                        status = "Average";
+                        statusClass = "average";
+                    }
+
+                    const date = item.attemptedAt
+                        ? new Date(item.attemptedAt).toLocaleDateString(
+                            "en-IN",
+                            {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric"
+                            }
+                        )
+                        : "-";
+
+                    html += `
+                            <tr>
+                                <td>
+                                    <div class="quiz-name">
+                                        ${escapeHtml(item.testName || "Quiz")}
+                                    </div>
+                                    <div class="topic">
+                                        ${escapeHtml(item.topic || "")}
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="score">
+                                        ${item.score || 0}/${item.totalQuestions || 0}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="percentage">
+                                        ${percentage.toFixed(0)}%
+                                    </span>
+                                </td>
+                                <td>
+                                    ${escapeHtml(item.difficulty || "Medium")}
+                                </td>
+                                <td>${date}</td>
+                                <td>
+                                    <span class="badge ${statusClass}">
+                                        ${status}
+                                    </span>
+                                </td>
+                            </tr>
+                        `;
+                });
+
+                html += `
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+
+                document.getElementById("content").innerHTML = html;
+            } catch (error) {
+                console.error("RESULTS ERROR:", error);
+
+                document.getElementById("content").innerHTML = `
+                        <div class="error">
+                            ⚠️ Unable to load your results.
+                            <br><br>
+                            ${escapeHtml(error.message)}
+                            <br><br>
+                            <button class="action-btn" onclick="loadResults()">
+                                TRY AGAIN
+                            </button>
+                        </div>
+                    `;
+            }
+        }
+
+        /* ESCAPE HTML */
+        function escapeHtml(value) {
+            return String(value)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        /* NAVIGATION */
+        function goDashboard() {
+            window.location.href = "student-dashboard.html";
+        }
+
+        function goLogin() {
+            window.location.href = "student-login.html";
+        }
+    </script>
+</body>
+</html>

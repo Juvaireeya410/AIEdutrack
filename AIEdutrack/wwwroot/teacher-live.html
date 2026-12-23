@@ -1,0 +1,1074 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFF7EB">
+    <title>AIEdutrack - Teacher Live Quiz</title>
+
+    <style>
+        :root {
+            --peach: #F8D6C5;
+            --coral: #F07868;
+            --coral-dark: #D96550;
+            --coral-light: #FFF0E9;
+            --cream: #FFF7EB;
+            --text: #633E34;
+            --muted: #92766B;
+            --border: #F0D9C9;
+            --white: #FFFFFF;
+            --green: #27866B;
+            --yellow: #B98223;
+            --red: #C84B4B;
+            --shadow: 0 12px 32px rgba(99, 62, 52, .08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, rgba(248,214,197,.38), transparent 32%), var(--cream);
+            color: var(--text);
+        }
+
+        button, select, a {
+            font: inherit;
+        }
+
+            button:focus-visible,
+            select:focus-visible,
+            a:focus-visible {
+                outline: 3px solid rgba(240,120,104,.35);
+                outline-offset: 3px;
+            }
+
+        /* HEADER */
+        header {
+            min-height: 80px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 14px 5%;
+            box-shadow: 0 4px 18px rgba(99,62,52,.04);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 auto;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            box-shadow: 0 8px 20px rgba(217,101,80,.2);
+        }
+
+        .brand h1 {
+            color: var(--text);
+            font-size: 22px;
+            letter-spacing: -.5px;
+        }
+
+        .brand span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .back-btn {
+            flex: 0 0 auto;
+            text-decoration: none;
+            background: var(--coral-light);
+            color: var(--coral-dark);
+            border: 1px solid var(--border);
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+            .back-btn:hover {
+                background: var(--peach);
+                transform: translateY(-1px);
+            }
+
+        /* MAIN */
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+            padding: 36px 0 75px;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(125deg, #D96550, #F07868 58%, #F6A58E);
+            color: var(--white);
+            border-radius: 27px;
+            padding: clamp(26px, 4vw, 42px);
+            margin-bottom: 25px;
+            box-shadow: 0 20px 45px rgba(217,101,80,.19);
+        }
+
+            .hero::after {
+                content: "";
+                position: absolute;
+                width: 260px;
+                height: 260px;
+                right: -80px;
+                top: -125px;
+                border-radius: 50%;
+                border: 35px solid rgba(255,255,255,.10);
+                pointer-events: none;
+            }
+
+        .live-badge {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(120,38,31,.28);
+            border: 1px solid rgba(255,255,255,.22);
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: .8px;
+            font-weight: 800;
+            margin-bottom: 19px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #FFF1C7;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(255,241,199,.15);
+        }
+
+        .hero h2 {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(27px, 4vw, 36px);
+            letter-spacing: -.8px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            line-height: 1.7;
+            color: rgba(255,255,255,.92);
+            font-size: 15px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 22px;
+        }
+
+        /* CARDS */
+        .card {
+            min-width: 0;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: clamp(20px, 3vw, 28px);
+            box-shadow: var(--shadow);
+        }
+
+            .card h2 {
+                font-size: 21px;
+                letter-spacing: -.35px;
+                margin-bottom: 7px;
+            }
+
+        .card-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        /* SELECT */
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #FFFCF9;
+            color: var(--text);
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+            select:focus {
+                border-color: var(--coral);
+                box-shadow: 0 0 0 3px rgba(240,120,104,.12);
+            }
+
+        /* BUTTONS */
+        .start-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(120deg, var(--coral), var(--coral-dark));
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(217,101,80,.2);
+            transition: .2s ease;
+        }
+
+            .start-btn:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 25px rgba(217,101,80,.28);
+            }
+
+            .start-btn:disabled {
+                opacity: .55;
+                cursor: not-allowed;
+                box-shadow: none;
+            }
+
+        /* PIN */
+        .pin-card {
+            text-align: center;
+            background: linear-gradient(180deg, #FFFFFF, #FFFCF9);
+        }
+
+        .pin-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-top: 17px;
+            margin-bottom: 11px;
+        }
+
+        .pin {
+            font-size: clamp(30px, 5vw, 43px);
+            letter-spacing: clamp(4px, 1.1vw, 10px);
+            color: var(--coral-dark);
+            font-weight: 900;
+            min-height: 60px;
+            overflow-wrap: anywhere;
+        }
+
+        .pin-message {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .copy-btn {
+            margin-top: 18px;
+            padding: 11px 18px;
+            border-radius: 11px;
+            border: 1px solid #F0C4B5;
+            background: var(--coral-light);
+            color: var(--coral-dark);
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+            transition: .2s ease;
+        }
+
+            .copy-btn:hover {
+                background: var(--peach);
+            }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+            margin-top: 22px;
+        }
+
+        .stat {
+            min-width: 0;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            box-shadow: 0 7px 20px rgba(99,62,52,.04);
+        }
+
+        .stat-icon {
+            width: 47px;
+            height: 47px;
+            flex: 0 0 auto;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .icon-purple {
+            background: var(--coral-light);
+        }
+
+        .icon-green {
+            background: #E3F4E9;
+        }
+
+        .icon-yellow {
+            background: #FFF1D5;
+        }
+
+        .stat span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
+        .stat strong {
+            font-size: clamp(21px, 2.5vw, 26px);
+            overflow-wrap: anywhere;
+        }
+
+        /* LEADERBOARD */
+        .leaderboard-card {
+            margin-top: 22px;
+        }
+
+        .leaderboard {
+            margin-top: 17px;
+        }
+
+        .leader-row {
+            display: grid;
+            grid-template-columns: 55px minmax(0, 1fr) 105px 85px;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 13px;
+            border-bottom: 1px solid #F5E9E1;
+            transition: background .2s ease;
+        }
+
+            .leader-row:first-child {
+                background: #FFF8F1;
+                border-radius: 12px 12px 0 0;
+            }
+
+            .leader-row:last-child {
+                border-bottom: none;
+            }
+
+        .rank {
+            font-weight: 900;
+            color: var(--coral-dark);
+        }
+
+        .student {
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .score {
+            text-align: right;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .percentage {
+            text-align: right;
+            color: var(--green);
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .leaderboard-empty {
+            padding: 20px;
+            border: 1px dashed var(--border);
+            border-radius: 13px;
+            background: #FFFCF9;
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* END BUTTON */
+        .end-btn {
+            margin-top: 22px;
+            padding: 12px 18px;
+            border-radius: 11px;
+            border: 1px solid #F0C4BD;
+            background: #FFF0ED;
+            color: #B94D43;
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+            transition: .2s ease;
+        }
+
+            .end-btn:hover {
+                background: #FBE0DA;
+            }
+
+        /* MESSAGES */
+        .message {
+            margin-top: 15px;
+            padding: 12px 14px;
+            border-radius: 11px;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            display: none;
+        }
+
+        .success {
+            background: #E3F4E9;
+            color: #246B50;
+            border: 1px solid #C6E8D3;
+        }
+
+        .error {
+            background: #FFF0ED;
+            color: #A83F38;
+            border: 1px solid #F4D0C9;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat strong {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 13px 16px;
+                min-height: 72px;
+                gap: 10px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .logo {
+                width: 41px;
+                height: 41px;
+                border-radius: 13px;
+                font-size: 21px;
+            }
+
+            .brand h1 {
+                font-size: 17px;
+            }
+
+            .brand span {
+                display: none;
+            }
+
+            .back-btn {
+                padding: 9px 11px;
+                font-size: 11px;
+                text-align: center;
+            }
+
+            .container {
+                width: 94%;
+                padding-top: 22px;
+                padding-bottom: 45px;
+            }
+
+            .hero {
+                padding: 25px 21px;
+                border-radius: 21px;
+            }
+
+                .hero h2 {
+                    font-size: 27px;
+                }
+
+                .hero p {
+                    font-size: 14px;
+                }
+
+            .card {
+                padding: 20px 17px;
+                border-radius: 18px;
+            }
+
+            .pin {
+                font-size: 32px;
+                letter-spacing: 5px;
+            }
+
+            .stats {
+                gap: 12px;
+            }
+
+            .stat {
+                padding: 16px;
+                border-radius: 15px;
+            }
+
+            .leader-row {
+                grid-template-columns: 38px minmax(0, 1fr) 76px;
+                gap: 8px;
+                padding: 13px 8px;
+            }
+
+            .percentage {
+                display: none;
+            }
+
+            .score {
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="logo">⚡</div>
+            <div>
+                <h1>AIEdutrack</h1>
+                <span>Teacher Live Quiz Control Room</span>
+            </div>
+        </div>
+
+        <a href="teacher-dashboard.html" class="back-btn">
+            ← Teacher Dashboard
+        </a>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                LIVE QUIZ CONTROL
+            </div>
+
+            <h2>Run your quiz live 🎮</h2>
+
+            <p>
+                Start a quiz, share the Game PIN with your students
+                and watch the leaderboard update as they compete.
+            </p>
+        </section>
+
+        <section class="grid">
+
+            <div class="card">
+                <h2>🚀 Start Live Quiz</h2>
+
+                <p class="card-subtitle">
+                    Select one of your quizzes to create a live session.
+                </p>
+
+                <select id="quizSelect" aria-label="Select a quiz">
+                    <option value="">Loading quizzes...</option>
+                </select>
+
+                <button id="startBtn"
+                        class="start-btn"
+                        type="button"
+                        onclick="startLiveQuiz()"
+                        disabled>
+                    🚀 Start Live Quiz
+                </button>
+
+                <div id="message" class="message" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="card pin-card">
+                <h2>🎯 Game PIN</h2>
+
+                <p class="card-subtitle">
+                    Students can use this code to join your quiz.
+                </p>
+
+                <div class="pin-label">JOIN CODE</div>
+
+                <div id="gamePin" class="pin">------</div>
+
+                <div id="pinMessage" class="pin-message">
+                    Start a live quiz to generate a Game PIN.
+                </div>
+
+                <button id="copyBtn"
+                        class="copy-btn"
+                        type="button"
+                        onclick="copyPin()">
+                    📋 Copy Game PIN
+                </button>
+            </div>
+
+        </section>
+
+        <section class="stats">
+
+            <div class="stat">
+                <div class="stat-icon icon-purple">👥</div>
+                <div>
+                    <span>Participants</span>
+                    <strong id="participants">0</strong>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon icon-green">🏆</div>
+                <div>
+                    <span>Leaderboard Entries</span>
+                    <strong id="leaderboardCount">0</strong>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon icon-yellow">⏱️</div>
+                <div>
+                    <span>Session Status</span>
+                    <strong id="status">Ready</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="card leaderboard-card">
+            <h2>🏆 Live Leaderboard</h2>
+
+            <p class="card-subtitle">
+                Student scores will appear here after they submit the quiz.
+            </p>
+
+            <div id="leaderboard" class="leaderboard">
+                <div class="leaderboard-empty">No submissions yet.</div>
+            </div>
+
+            <button id="endBtn"
+                    class="end-btn"
+                    type="button"
+                    onclick="endLiveQuiz()">
+                ⏹ End Live Quiz
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        const API_BASE = window.AIEDUTRACK_API_BASE;
+
+        const teacherId = Number(localStorage.getItem("teacherId"));
+
+        let sessionId = null;
+        let currentPin = "";
+        let leaderboardTimer = null;
+
+        const quizSelect = document.getElementById("quizSelect");
+        const startBtn = document.getElementById("startBtn");
+
+        if (!teacherId) {
+            alert("Teacher login required.");
+            window.location.href = "teacher-login.html";
+        }
+
+        // LOAD TEACHER QUIZZES
+        async function loadQuizzes() {
+            try {
+                const response = await fetch(
+                    API_BASE + "/api/Test/teacher/" + teacherId
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load quizzes.");
+                }
+
+                const quizzes = await response.json();
+
+                quizSelect.innerHTML =
+                    '<option value="">Select a quiz</option>';
+
+                if (!Array.isArray(quizzes) || quizzes.length === 0) {
+                    quizSelect.innerHTML =
+                        '<option value="">No quizzes available</option>';
+
+                    startBtn.disabled = true;
+                    return;
+                }
+
+                quizzes.forEach(function (quiz) {
+                    const option = document.createElement("option");
+
+                    option.value = quiz.id;
+
+                    option.textContent =
+                        (quiz.subject || "General") +
+                        " • " +
+                        (quiz.topic || "Quiz") +
+                        " • " +
+                        (quiz.questionCount || 0) +
+                        " Questions";
+
+                    quizSelect.appendChild(option);
+                });
+
+                startBtn.disabled = !quizSelect.value;
+
+            } catch (error) {
+                console.error(error);
+
+                quizSelect.innerHTML =
+                    '<option value="">Unable to load quizzes</option>';
+
+                startBtn.disabled = true;
+
+                showMessage(
+                    "Unable to load teacher quizzes. Please check the API connection.",
+                    false
+                );
+            }
+        }
+
+        quizSelect.addEventListener("change", function () {
+            startBtn.disabled = !this.value || Boolean(sessionId);
+        });
+
+        // START LIVE QUIZ
+        async function startLiveQuiz() {
+            const testId = Number(quizSelect.value);
+
+            if (!testId) {
+                showMessage("Please select a quiz first.", false);
+                return;
+            }
+
+            if (!teacherId) {
+                showMessage("Teacher login required.", false);
+                return;
+            }
+
+            startBtn.disabled = true;
+            startBtn.innerText = "Starting Live Quiz...";
+
+            try {
+                const response = await fetch(
+                    API_BASE + "/api/LiveQuiz/start",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            teacherId: teacherId,
+                            testId: testId
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to start live quiz."
+                    );
+                }
+
+                sessionId = data.sessionId;
+                currentPin = data.gamePin;
+
+                if (!sessionId || !currentPin) {
+                    throw new Error(
+                        "The server response did not include a session ID or Game PIN."
+                    );
+                }
+
+                localStorage.setItem("liveSessionId", sessionId);
+                localStorage.setItem("liveGamePin", currentPin);
+
+                document.getElementById("gamePin").innerText = currentPin;
+
+                document.getElementById("pinMessage").innerText =
+                    "Share this Game PIN with your students.";
+
+                document.getElementById("copyBtn").style.display =
+                    "inline-block";
+
+                document.getElementById("status").innerText = "LIVE";
+                document.getElementById("endBtn").style.display =
+                    "inline-block";
+
+                quizSelect.disabled = true;
+
+                startBtn.innerText = "✓ Live Quiz Running";
+
+                showMessage(
+                    "Live quiz started successfully! Game PIN: " + currentPin,
+                    true
+                );
+
+                startLeaderboardPolling();
+
+            } catch (error) {
+                console.error(error);
+
+                showMessage(
+                    error.message || "Unable to start live quiz.",
+                    false
+                );
+
+                startBtn.disabled = !quizSelect.value;
+                startBtn.innerText = "🚀 Start Live Quiz";
+            }
+        }
+
+        // LOAD SESSION DETAILS
+        async function loadSession() {
+            if (!sessionId) return;
+
+            try {
+                const response = await fetch(
+                    API_BASE + "/api/LiveQuiz/active/" + sessionId
+                );
+
+                if (!response.ok) return;
+
+                const data = await response.json();
+
+                document.getElementById("participants").innerText =
+                    data.participantCount ?? 0;
+
+                document.getElementById("leaderboardCount").innerText =
+                    data.leaderboardCount ?? 0;
+
+                document.getElementById("status").innerText =
+                    data.isActive ? "LIVE" : "Ended";
+
+                if (data.isActive === false) {
+                    stopLeaderboardPolling();
+
+                    document.getElementById("endBtn").style.display = "none";
+                    document.getElementById("status").innerText = "Ended";
+                    startBtn.innerText = "✓ Quiz Ended";
+                }
+
+            } catch (error) {
+                console.error("Session error:", error);
+            }
+        }
+
+        // LOAD LEADERBOARD
+        async function loadLeaderboard() {
+            if (!sessionId) return;
+
+            try {
+                const response = await fetch(
+                    API_BASE + "/api/LiveQuiz/leaderboard/" + sessionId
+                );
+
+                if (!response.ok) return;
+
+                const data = await response.json();
+                const leaderboard = Array.isArray(data.leaderboard)
+                    ? data.leaderboard
+                    : [];
+
+                document.getElementById("leaderboardCount").innerText =
+                    leaderboard.length;
+
+                const container = document.getElementById("leaderboard");
+
+                if (leaderboard.length === 0) {
+                    container.innerHTML =
+                        '<div class="leaderboard-empty">No submissions yet. Scores will appear here.</div>';
+                    return;
+                }
+
+                container.innerHTML = "";
+
+                leaderboard.forEach(function (item) {
+                    const row = document.createElement("div");
+                    row.className = "leader-row";
+
+                    const rank = document.createElement("div");
+                    rank.className = "rank";
+                    rank.textContent = "#" + (item.rank ?? "-");
+
+                    const student = document.createElement("div");
+                    student.className = "student";
+                    student.textContent = item.studentName || "Student";
+
+                    const score = document.createElement("div");
+                    score.className = "score";
+                    score.textContent =
+                        (item.score ?? 0) + "/" + (item.totalQuestions ?? 0);
+
+                    const percentage = document.createElement("div");
+                    percentage.className = "percentage";
+                    percentage.textContent = (item.percentage ?? 0) + "%";
+
+                    row.append(rank, student, score, percentage);
+                    container.appendChild(row);
+                });
+
+            } catch (error) {
+                console.error("Leaderboard error:", error);
+            }
+        }
+
+        // POLLING
+        function startLeaderboardPolling() {
+            stopLeaderboardPolling();
+
+            loadSession();
+            loadLeaderboard();
+
+            leaderboardTimer = setInterval(function () {
+                loadSession();
+                loadLeaderboard();
+            }, 3000);
+        }
+
+        function stopLeaderboardPolling() {
+            if (leaderboardTimer) {
+                clearInterval(leaderboardTimer);
+                leaderboardTimer = null;
+            }
+        }
+
+        // END LIVE QUIZ
+        async function endLiveQuiz() {
+            if (!sessionId) return;
+
+            if (!confirm("Are you sure you want to end this live quiz?")) {
+                return;
+            }
+
+            const endBtn = document.getElementById("endBtn");
+            endBtn.disabled = true;
+            endBtn.innerText = "Ending Quiz...";
+
+            try {
+                const response = await fetch(
+                    API_BASE + "/api/LiveQuiz/end/" + sessionId,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to end quiz."
+                    );
+                }
+
+                document.getElementById("status").innerText = "Ended";
+                document.getElementById("endBtn").style.display = "none";
+
+                stopLeaderboardPolling();
+
+                startBtn.innerText = "✓ Quiz Ended";
+
+                showMessage("Live quiz ended successfully.", true);
+
+            } catch (error) {
+                console.error(error);
+
+                showMessage(
+                    error.message || "Unable to end live quiz.",
+                    false
+                );
+
+                endBtn.disabled = false;
+                endBtn.innerText = "⏹ End Live Quiz";
+            }
+        }
+
+        // COPY PIN
+        async function copyPin() {
+            if (!currentPin) return;
+
+            try {
+                await navigator.clipboard.writeText(String(currentPin));
+
+                const copyBtn = document.getElementById("copyBtn");
+                copyBtn.innerText = "✓ Copied!";
+
+                setTimeout(function () {
+                    copyBtn.innerText = "📋 Copy Game PIN";
+                }, 1500);
+
+            } catch (error) {
+                alert("Game PIN: " + currentPin);
+            }
+        }
+
+        // MESSAGE
+        function showMessage(message, success) {
+            const element = document.getElementById("message");
+
+            element.innerText = message;
+            element.className = "message " + (success ? "success" : "error");
+            element.style.display = "block";
+        }
+
+        // INITIALIZE
+        if (teacherId) {
+            loadQuizzes();
+        }
+    </script>
+</body>
+</html>
+```

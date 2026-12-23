@@ -1,0 +1,332 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Register - AIEdutrack</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --peach: #F8D6C5;
+            --coral: #F07868;
+            --coral-dark: #D96550;
+            --cream: #FFF7EB;
+            --brown: #633E34;
+            --muted: #92766B;
+            --border: #F0D9C9;
+            --white: #FFFFFF;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #F8D6C5 0, transparent 35%), linear-gradient(135deg, #FFF7EB, #FFF1E5);
+            color: var(--brown);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(255, 247, 235, 0.92);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 8%;
+            box-shadow: 0 4px 18px rgba(99, 62, 52, 0.05);
+        }
+
+            header h2 {
+                margin: 0;
+                color: var(--coral-dark);
+                font-size: 26px;
+                font-weight: 800;
+                letter-spacing: 0.3px;
+            }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 36px 18px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: var(--white);
+            padding: 38px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 18px 45px rgba(99, 62, 52, 0.10);
+        }
+
+        .icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            background: var(--peach);
+            color: var(--coral-dark);
+            font-size: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0 0 10px;
+            font-size: 29px;
+            color: var(--brown);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin: 0 0 30px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--brown);
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #FFFCF8;
+            color: var(--brown);
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+            input::placeholder {
+                color: #B39B90;
+            }
+
+            input:focus {
+                border-color: var(--coral);
+                box-shadow: 0 0 0 4px rgba(240, 120, 104, 0.14);
+                background: var(--white);
+            }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 3px;
+            border: none;
+            border-radius: 11px;
+            background: var(--coral);
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 16px rgba(240, 120, 104, 0.22);
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+            button:hover {
+                background: var(--coral-dark);
+                transform: translateY(-1px);
+                box-shadow: 0 10px 20px rgba(217, 101, 80, 0.25);
+            }
+
+            button:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+        .login {
+            display: block;
+            text-align: center;
+            margin-top: 24px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+            .login a {
+                color: var(--coral-dark);
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+                .login a:hover {
+                    text-decoration: underline;
+                }
+
+        .message {
+            display: none;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+            .message.error {
+                display: block;
+                background: #FFF0ED;
+                border: 1px solid #F3C2B8;
+                color: #A63F32;
+            }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 17px 6%;
+            }
+
+            .container {
+                padding: 28px 22px;
+                border-radius: 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h2>AIEdutrack</h2>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="icon" aria-hidden="true">🎓</div>
+
+            <h1>Teacher Register</h1>
+
+            <p class="subtitle">
+                Create your teacher account and start your learning journey.
+            </p>
+
+            <div id="message" class="message" role="alert"></div>
+
+            <form id="registerForm" onsubmit="registerTeacher(event)">
+
+                <label for="name">Full Name</label>
+                <input type="text"
+                       id="name"
+                       name="name"
+                       placeholder="Enter your full name"
+                       autocomplete="name"
+                       required>
+
+                <label for="email">Email Address</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Create a password"
+                       autocomplete="new-password"
+                       required>
+
+                <button type="submit" id="registerButton">
+                    Create Teacher Account
+                </button>
+
+            </form>
+
+            <div class="login">
+                Already have an account?
+                <a href="teacher-login.html">Login here</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        async function registerTeacher(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            const button = document.getElementById("registerButton");
+            const message = document.getElementById("message");
+
+            message.textContent = "";
+            message.className = "message";
+
+            if (!name || !email || !password) {
+                message.textContent = "Please fill in all fields.";
+                message.className = "message error";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Creating Account...";
+
+            try {
+                const response = await fetch(
+                    `${window.AIEDUTRACK_API_BASE}/api/Teacher/register`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    message.textContent =
+                        data.message || "Registration failed. Please try again.";
+                    message.className = "message error";
+                    return;
+                }
+
+                alert("Teacher registered successfully!");
+                window.location.href = "teacher-login.html";
+            }
+            catch (error) {
+                console.error("Teacher registration error:", error);
+
+                message.textContent =
+                    "Unable to connect with the server. Please check that the server is running and try again.";
+                message.className = "message error";
+            }
+            finally {
+                button.disabled = false;
+                button.textContent = "Create Teacher Account";
+            }
+        }
+    </script>
+
+</body>
+</html>
+```

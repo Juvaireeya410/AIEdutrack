@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | AIEduTrack</title>
+
+    <style>
+        :root {
+            --bg: #fff7f2;
+            --card: #ffffff;
+            --text: #49352e;
+            --muted: #89776f;
+            --accent: #e88b68;
+            --accent-hover: #d97755;
+            --sidebar: #49352e;
+            --sidebar-text: #ffffff;
+            --border: #f0ded5;
+            --input: #fffaf7;
+            --danger: #d9534f;
+            --shadow: 0 5px 20px rgba(73, 53, 46, 0.07);
+        }
+
+        [data-theme="dark"] {
+            --bg: #211d1b;
+            --card: #302824;
+            --text: #f8eee8;
+            --muted: #c0aaa0;
+            --accent: #e88b68;
+            --accent-hover: #f09a78;
+            --sidebar: #181413;
+            --sidebar-text: #ffffff;
+            --border: #493a33;
+            --input: #28211e;
+            --danger: #ff7772;
+            --shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: 0.3s;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--sidebar);
+            color: var(--sidebar-text);
+            padding: 28px 18px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 38px;
+            padding-left: 10px;
+        }
+
+            .brand span {
+                color: #f4a17f;
+            }
+
+        .nav a {
+            display: block;
+            color: #e9dcd6;
+            text-decoration: none;
+            padding: 14px 15px;
+            border-radius: 9px;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+            .nav a:hover,
+            .nav a.active {
+                background: #765548;
+                color: white;
+            }
+
+        .main {
+            margin-left: 245px;
+            padding: 28px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+            .topbar h1 {
+                font-size: 27px;
+            }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-btn {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .welcome {
+            color: var(--muted);
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        .profile-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 27px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 22px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            background: #f4b183;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 40px;
+            font-weight: bold;
+            color: #49352e;
+            border: 4px solid var(--border);
+        }
+
+            .avatar img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .profile-info h2 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .profile-info p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .picture-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background: var(--accent-hover);
+            }
+
+        .btn-secondary {
+            background: var(--input);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+            .field label {
+                display: block;
+                font-size: 14px;
+                font-weight: 600;
+                margin-bottom: 9px;
+            }
+
+            .field input {
+                width: 100%;
+                padding: 13px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                background: var(--input);
+                color: var(--text);
+                outline: none;
+            }
+
+                .field input:focus {
+                    border-color: var(--accent);
+                }
+
+                .field input:disabled {
+                    opacity: 0.75;
+                    cursor: not-allowed;
+                }
+
+        .hint {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .success {
+            color: #23945c;
+        }
+
+        .error {
+            color: var(--danger);
+        }
+
+        .logout-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+            .logout-area p {
+                color: var(--muted);
+                font-size: 14px;
+                margin-top: 6px;
+            }
+
+        .hidden {
+            display: none;
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 17px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+                .nav a {
+                    padding: 10px;
+                    margin: 0;
+                    font-size: 13px;
+                }
+
+            .main {
+                margin-left: 0;
+                padding: 22px 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">AI<span>EduTrack</span></div>
+
+        <nav class="nav">
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="student-dashboard.html">My Progress</a>
+            <a href="student-dashboard.html">Flashcards</a>
+            <a href="student-profile.html" class="active">My Profile</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>My Profile</h1>
+                <p class="welcome">Manage your account and personal settings.</p>
+            </div>
+
+            <div class="top-actions">
+                <button class="theme-btn" onclick="toggleTheme()"
+                        id="themeButton">
+                    🌙 Dark
+                </button>
+            </div>
+        </header>
+
+        <!-- PROFILE PICTURE -->
+        <section class="profile-card">
+            <h2 class="section-title">Profile Picture</h2>
+
+            <div class="profile-header">
+                <div class="avatar" id="avatar">S</div>
+
+                <div class="profile-info">
+                    <h2 id="displayName">Student</h2>
+                    <p id="displayEmail">Loading email...</p>
+
+                    <div class="picture-actions">
+                        <input type="file" id="pictureInput"
+                               accept=".jpg,.jpeg,.png,.webp"
+                               class="hidden">
+
+                        <button class="btn btn-primary"
+                                onclick="document.getElementById('pictureInput').click()">
+                            Choose Picture
+                        </button>
+
+                        <button class="btn btn-secondary"
+                                onclick="uploadPicture()">
+                            Save Picture
+                        </button>
+
+                        <button class="btn btn-secondary"
+                                onclick="removePicture()">
+                            Remove
+                        </button>
+                    </div>
+
+                    <p class="hint">JPG, PNG or WEBP. Maximum size: 5 MB.</p>
+                    <p id="pictureMessage" class="message"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="profile-card">
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" id="name" disabled>
+                </div>
+
+                <div class="field">
+                    <label>Registered Email</label>
+                    <input type="email" id="email" disabled>
+                    <p class="hint">Your registered email cannot be changed here.</p>
+                </div>
+            </div>
+
+            <p id="profileMessage" class="message"></p>
+        </section>
+
+        <!-- CHANGE PASSWORD -->
+        <section class="profile-card">
+            <h2 class="section-title">Change Password</h2>
+
+            <form id="passwordForm">
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Current Password</label>
+                        <input type="password" id="currentPassword"
+                               autocomplete="current-password" required>
+                    </div>
+
+                    <div class="field">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword"
+                               minlength="8" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="confirmPassword"
+                               minlength="8" autocomplete="new-password" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                        id="passwordButton">
+                    Update Password
+                </button>
+
+                <p id="passwordMessage" class="message"></p>
+            </form>
+        </section>
+
+        <!-- LOGOUT -->
+        <section class="profile-card">
+            <div class="logout-area">
+                <div>
+                    <h2 class="section-title" style="margin-bottom:0">
+                        Logout
+                    </h2>
+                    <p>Sign out of your AIEduTrack student account.</p>
+                </div>
+
+                <button class="btn btn-danger" onclick="logout()">
+                    Logout
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>const API_BASE = window.AIEDUTRACK_API_BASE;
+
+        const token = localStorage.getItem("accessToken");
+        const studentId = localStorage.getItem("studentId");
+
+        let selectedPicture = null;
+        let currentPicturePath = null;
+
+        // LOGIN CHECK
+        if (!token || !studentId) {
+            window.location.href = "student-login.html";
+        }
+
+        // API HEADERS
+        function getHeaders() {
+            return {
+                "Authorization": `Bearer ${token}`
+            };
+        }
+
+        // SHOW MESSAGE
+        function showMessage(elementId, message, isSuccess) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = "message " +
+                (isSuccess ? "success" : "error");
+        }
+
+        // LOAD PROFILE
+        async function loadProfile() {
+            try {
+                const response = await fetch(
+                    `${API_BASE}/api/Student/profile`,
+                    {
+                        method: "GET",
+                        headers: getHeaders()
+                    }
+                );
+
+                if (response.status === 401 ||
+                    response.status === 403) {
+                    logout(false);
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load profile.");
+                }
+
+                document.getElementById("name").value = data.name || "";
+                document.getElementById("email").value = data.email || "";
+
+                document.getElementById("displayName").textContent =
+                    data.name || "Student";
+
+                document.getElementById("displayEmail").textContent =
+                    data.email || "";
+
+                document.getElementById("avatar").textContent =
+                    (data.name || "S").charAt(0).toUpperCase();
+
+                currentPicturePath = data.profilePicture;
+                updateAvatar();
+
+                localStorage.setItem("studentName", data.name || "Student");
+                localStorage.setItem("studentEmail", data.email || "");
+
+            } catch (error) {
+                showMessage("profileMessage", error.message, false);
+            }
+        }
+
+        // UPDATE AVATAR
+        function updateAvatar() {
+            const avatar = document.getElementById("avatar");
+
+            if (currentPicturePath) {
+                const image = document.createElement("img");
+
+                image.src = API_BASE + currentPicturePath;
+                image.alt = "Student Profile Picture";
+
+                image.onerror = function () {
+                    avatar.textContent =
+                        (localStorage.getItem("studentName") || "S")
+                        .charAt(0).toUpperCase();
+                };
+
+                avatar.replaceChildren(image);
+            } else {
+                avatar.textContent =
+                    (localStorage.getItem("studentName") || "S")
+                    .charAt(0).toUpperCase();
+            }
+        }
+
+        // SELECT PICTURE
+        document.getElementById("pictureInput")
+            .addEventListener("change", function (event) {
+
+                const file = event.target.files[0];
+
+                if (!file) return;
+
+                const allowedTypes = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+                    showMessage(
+                        "pictureMessage",
+                        "Please select a JPG, PNG or WEBP image.",
+                        false
+                    );
+                    this.value = "";
+                    selectedPicture = null;
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    showMessage(
+                        "pictureMessage",
+                        "Image size must be 5 MB or less.",
+                        false
+                    );
+                    this.value = "";
+                    selectedPicture = null;
+                    return;
+                }
+
+                selectedPicture = file;
+
+                const previewUrl = URL.createObjectURL(file);
+                const avatar = document.getElementById("avatar");
+                const image = document.createElement("img");
+
+                image.src = previewUrl;
+                image.alt = "Selected profile picture";
+
+                avatar.replaceChildren(image);
+
+                showMessage(
+                    "pictureMessage",
+                    "Picture selected. Click Save Picture.",
+                    true
+                );
+            });
+
+        // UPLOAD PICTURE
+        async function uploadPicture() {
+            if (!selectedPicture) {
+                showMessage(
+                    "pictureMessage",
+                    "Please choose a picture first.",
+                    false
+                );
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", selectedPicture);
+
+            try {
+                const response = await fetch(
+                    `${API_BASE}/api/Student/profile-picture`,
+                    {
+                        method: "POST",
+                        headers: getHeaders(),
+                        body: formData
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Picture upload failed.");
+                }
+
+                currentPicturePath = data.profilePicture;
+                selectedPicture = null;
+
+                document.getElementById("pictureInput").value = "";
+
+                updateAvatar();
+
+                showMessage(
+                    "pictureMessage",
+                    data.message,
+                    true
+                );
+
+            } catch (error) {
+                showMessage("pictureMessage", error.message, false);
+            }
+        }
+
+        // REMOVE PICTURE
+        async function removePicture() {
+            if (!confirm("Are you sure you want to remove your profile picture?")) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `${API_BASE}/api/Student/profile-picture`,
+                    {
+                        method: "DELETE",
+                        headers: getHeaders()
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to remove picture.");
+                }
+
+                currentPicturePath = null;
+                selectedPicture = null;
+
+                document.getElementById("pictureInput").value = "";
+
+                updateAvatar();
+
+                showMessage("pictureMessage", data.message, true);
+
+            } catch (error) {
+                showMessage("pictureMessage", error.message, false);
+            }
+        }
+
+        // CHANGE PASSWORD
+        document.getElementById("passwordForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const currentPassword =
+                    document.getElementById("currentPassword").value;
+
+                const newPassword =
+                    document.getElementById("newPassword").value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+                if (newPassword.length < 8) {
+                    showMessage(
+                        "passwordMessage",
+                        "New password must be at least 8 characters.",
+                        false
+                    );
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    showMessage(
+                        "passwordMessage",
+                        "New password and confirm password do not match.",
+                        false
+                    );
+                    return;
+                }
+
+                const button = document.getElementById("passwordButton");
+                button.disabled = true;
+                button.textContent = "Updating...";
+
+                try {
+                    const response = await fetch(
+                        `${API_BASE}/api/Student/change-password`,
+                        {
+                            method: "POST",
+                            headers: {
+                                ...getHeaders(),
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                currentPassword,
+                                newPassword,
+                                confirmPassword
+                            })
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.message || "Password update failed.");
+                    }
+
+                    showMessage("passwordMessage", data.message, true);
+
+                    document.getElementById("passwordForm").reset();
+
+                    setTimeout(() => logout(false), 1500);
+
+                } catch (error) {
+                    showMessage("passwordMessage", error.message, false);
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Update Password";
+                }
+            });
+
+        // LOGOUT
+        function logout(showConfirmation = true) {
+            if (showConfirmation &&
+                !confirm("Are you sure you want to logout?")) {
+                return;
+            }
+
+            localStorage.removeItem("studentId");
+            localStorage.removeItem("studentName");
+            localStorage.removeItem("studentEmail");
+            localStorage.removeItem("accessToken");
+
+            window.location.href = "student-login.html";
+        }
+
+        // THEME
+        function applyTheme() {
+            const theme = localStorage.getItem("theme") || "light";
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            document.getElementById("themeButton").textContent =
+                theme === "dark" ? "☀️ Light" : "🌙 Dark";
+        }
+
+        function toggleTheme() {
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            localStorage.setItem("theme", newTheme);
+            applyTheme();
+        }
+
+        // INITIALIZE
+        applyTheme();
+        loadProfile();</script>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Login - AIEdutrack</title>
+
+    <style>
+        :root {
+            color-scheme: light;
+            --page-bg: #FFF8F1;
+            --card-bg: #FFFFFF;
+            --text-main: #9A3412;
+            --text-muted: #946B5C;
+            --accent-peach: #FDBA9B;
+            --accent-coral: #F97360;
+            --accent-hover: #EA5B49;
+            --input-bg: #FFFCF9;
+            --input-border: #F2D6C8;
+            --shadow: 0 24px 70px rgba(154, 52, 18, .12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --page-bg: #1F1B1A;
+            --card-bg: #2B2422;
+            --text-main: #FFF3EA;
+            --text-muted: #D0B7AA;
+            --accent-peach: #FDBA9B;
+            --accent-coral: #F97360;
+            --accent-hover: #FF8A76;
+            --input-bg: #352C29;
+            --input-border: #58443D;
+            --shadow: 0 24px 70px rgba(0, 0, 0, .3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+            color: var(--text-main);
+            background: radial-gradient(ellipse at 10% 10%, rgba(253,186,155,.38), transparent 35%), radial-gradient(ellipse at 90% 90%, rgba(249,115,96,.16), transparent 35%), var(--page-bg);
+            transition: background .25s, color .25s;
+        }
+
+        .login-box {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 36px;
+            overflow: hidden;
+            border: 1px solid var(--input-border);
+            border-radius: 26px;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            animation: loginAppear .45s ease both;
+        }
+
+            .login-box::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 6px;
+                background: linear-gradient(90deg, var(--accent-peach), var(--accent-coral));
+            }
+
+        h1 {
+            margin-bottom: 10px;
+            color: var(--text-main);
+            text-align: center;
+            font-size: clamp(25px, 5vw, 31px);
+            line-height: 1.3;
+            letter-spacing: -.8px;
+        }
+
+        .subtitle {
+            margin-bottom: 30px;
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            min-height: 49px;
+            margin-bottom: 20px;
+            padding: 13px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            outline: none;
+            color: var(--text-main);
+            background: var(--input-bg);
+            font-size: 14px;
+            transition: border-color .2s, box-shadow .2s, background .2s;
+        }
+
+            input::placeholder {
+                color: var(--text-muted);
+                opacity: .8;
+            }
+
+            input:focus {
+                border-color: var(--accent-coral);
+                box-shadow: 0 0 0 4px rgba(249,115,96,.15);
+            }
+
+        button {
+            display: block;
+            width: 100%;
+            min-height: 49px;
+            padding: 13px 16px;
+            border: 0;
+            border-radius: 12px;
+            color: #FFFFFF;
+            background: var(--accent-coral);
+            box-shadow: 0 8px 18px rgba(249,115,96,.24);
+            font-size: 15px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: transform .2s, background .2s, box-shadow .2s;
+        }
+
+            button:hover:not(:disabled) {
+                transform: translateY(-2px);
+                background: var(--accent-hover);
+                box-shadow: 0 12px 24px rgba(249,115,96,.3);
+            }
+
+            button:focus-visible,
+            a:focus-visible {
+                outline: 3px solid var(--accent-peach);
+                outline-offset: 4px;
+            }
+
+            button:disabled {
+                opacity: .7;
+                cursor: not-allowed;
+                box-shadow: none;
+            }
+
+        .register-link {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid var(--input-border);
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 13px;
+        }
+
+            .register-link a,
+            .back {
+                color: var(--accent-coral);
+                font-weight: 750;
+                text-decoration: none;
+                transition: color .2s;
+            }
+
+                .register-link a:hover,
+                .back:hover {
+                    color: var(--accent-hover);
+                    text-decoration: underline;
+                }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @keyframes loginAppear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 34px 23px;
+                border-radius: 22px;
+            }
+
+            .subtitle {
+                margin-bottom: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>👩‍🏫 Teacher Login</h1>
+
+        <p class="subtitle">
+            Welcome to AIEdutrack
+        </p>
+
+        <div id="message" class="message"></div>
+
+        <form onsubmit="loginTeacher(event)">
+
+            <label for="email">Email</label>
+
+            <input type="email"
+                   id="email"
+                   placeholder="Enter your email"
+                   autocomplete="username"
+                   required>
+
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            New teacher?
+            <a href="teacher-register.html">
+                Create an account
+            </a>
+        </div>
+
+        <a href="index.html" class="back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+
+    <script>
+        async function loginTeacher(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const loginButton = document.getElementById("loginButton");
+            const message = document.getElementById("message");
+
+            message.style.display = "none";
+            loginButton.disabled = true;
+            loginButton.innerText = "Logging in...";
+
+            try {
+                const response = await fetch(
+                    `${window.AIEDUTRACK_API_BASE}/api/Teacher/login`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ email, password })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Invalid email or password.");
+                }
+
+                if (!data.token) {
+                    throw new Error(
+                        "Server ne JWT token return nahi kiya. TeacherController check karna hoga."
+                    );
+                }
+
+                // Clear previous student session
+                localStorage.removeItem("studentId");
+                localStorage.removeItem("studentName");
+                localStorage.removeItem("studentEmail");
+
+                // Save teacher session
+                localStorage.setItem("accessToken", data.token);
+                localStorage.setItem("teacherId", data.teacherId);
+                localStorage.setItem("teacherName", data.name);
+                localStorage.setItem("teacherEmail", data.email);
+
+                window.location.href = "teacher-dashboard.html";
+            }
+            catch (error) {
+                console.error(error);
+
+                message.innerText = error.message;
+                message.style.display = "block";
+                message.style.color = "#b42318";
+                message.style.background = "#fee4e2";
+
+                loginButton.disabled = false;
+                loginButton.innerText = "Login";
+            }
+        }
+    </script>
+
+
+</body>
+</html>

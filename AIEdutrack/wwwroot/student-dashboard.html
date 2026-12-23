@@ -1,0 +1,3336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - AIEdutrack</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        :root {
+            --primary: #5b4bdb;
+            --primary-dark: #4032ad;
+            --purple-light: #eeeaff;
+            --blue: #4f7cff;
+            --yellow: #ffc857;
+            --green: #16a34a;
+            --red: #ef4444;
+            --text: #20204a;
+            --muted: #777793;
+            --border: #ebeaf4;
+            --bg: #f7f7fc;
+            --white: #ffffff;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ==============================
+           LAYOUT
+        ============================== */
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+        /* ==============================
+           SIDEBAR
+        ============================== */
+
+        .sidebar {
+            width: 245px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 25px 16px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 100;
+        }
+
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 10px;
+            margin-bottom: 35px;
+        }
+
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient( 135deg, #5b4bdb, #7668ee );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 8px 20px #5b4bdb30;
+        }
+
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 800;
+            color: #38327e;
+        }
+
+
+            .brand-name span {
+                color: var(--primary);
+            }
+
+
+        .menu-title {
+            color: #aaa8bd;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 12px;
+            margin-bottom: 10px;
+        }
+
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+
+            .nav a {
+                text-decoration: none;
+                color: #68677f;
+                padding: 13px 14px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 14px;
+                font-weight: 600;
+                transition: 0.2s;
+            }
+
+
+                .nav a:hover {
+                    background: #f3f1ff;
+                    color: var(--primary);
+                }
+
+
+                .nav a.active {
+                    background: linear-gradient( 135deg, #6252df, #5142ca );
+                    color: white;
+                    box-shadow: 0 8px 18px #5b4bdb30;
+                }
+
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+
+        .sidebar-bottom {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 20px;
+        }
+
+
+        .logout-btn {
+            width: 100%;
+            border: none;
+            background: #fff1f2;
+            color: #dc2626;
+            padding: 12px;
+            border-radius: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+
+        /* ==============================
+           MAIN
+        ============================== */
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 25px 35px 45px;
+        }
+
+
+        /* ==============================
+           TOPBAR
+        ============================== */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+
+        .page-title h2 {
+            font-size: 24px;
+            color: var(--text);
+        }
+
+
+        .page-title p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: white;
+            padding: 8px 13px 8px 8px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient( 135deg, #6252df, #8b7cf2 );
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+
+        .profile-role {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .hero {
+            background: radial-gradient( circle at 85% 20%, #8e83ff50, transparent 28% ), linear-gradient( 135deg, #5143c7, #6a5ce7 );
+            color: white;
+            border-radius: 22px;
+            padding: 32px;
+            min-height: 190px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+
+        .hero p {
+            color: #e4e1ff;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 520px;
+        }
+
+
+        .hero-badge {
+            display: inline-block;
+            background: #ffffff20;
+            border: 1px solid #ffffff30;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 13px;
+        }
+
+
+        .hero-shape {
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            right: 70px;
+            top: -70px;
+            border: 25px solid #ffffff12;
+        }
+
+
+        .hero-shape2 {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            right: -30px;
+            bottom: -45px;
+            background: #ffffff10;
+        }
+
+
+        /* ==============================
+           STATS
+        ============================== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+
+        .purple-icon {
+            background: #eeeaff;
+        }
+
+
+        .blue-icon {
+            background: #e8f0ff;
+        }
+
+
+        .green-icon {
+            background: #e7f8ed;
+        }
+
+
+        .yellow-icon {
+            background: #fff5d9;
+        }
+
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+
+        .stat-number {
+            font-size: 26px;
+            font-weight: 800;
+            margin-top: 5px;
+            color: var(--text);
+        }
+
+
+        /* ==============================
+           GRID
+        ============================== */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 23px;
+        }
+
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+
+        .card-subtitle {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+
+        .view-link {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+
+        /* ==============================
+           QUICK ACTIONS
+        ============================== */
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+
+        .action {
+            border: 1px solid var(--border);
+            background: #fafaff;
+            padding: 17px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+
+            .action:hover {
+                transform: translateY(-2px);
+                border-color: #d4cffb;
+                box-shadow: 0 7px 18px #4338ca12;
+            }
+
+
+        .action-icon {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+
+        .action-title {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+
+        .action-desc {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+
+        /* ==============================
+           LIVE QUIZ
+        ============================== */
+
+        .live-card {
+            background: linear-gradient( 135deg, #fffaf0, #fff );
+            border: 1px solid #f3dfaa;
+        }
+
+
+        .pin-input {
+            width: 100%;
+            border: 1px solid #ddd7c6;
+            background: white;
+            padding: 14px;
+            border-radius: 11px;
+            font-size: 19px;
+            text-align: center;
+            letter-spacing: 5px;
+            outline: none;
+            margin: 12px 0;
+        }
+
+
+            .pin-input:focus {
+                border-color: var(--primary);
+            }
+
+
+        .join-btn {
+            width: 100%;
+            border: none;
+            padding: 13px;
+            border-radius: 11px;
+            background: linear-gradient( 135deg, #6252df, #4e3dc4 );
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+
+            .join-btn:hover {
+                opacity: .92;
+            }
+
+
+        /* ==============================
+           QUIZZES
+        ============================== */
+
+        .quiz-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+
+        .quiz-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 14px;
+            background: #fff;
+        }
+
+
+        .quiz-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .quiz-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: var(--purple-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+
+        .quiz-name {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+
+        .quiz-meta {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+
+        .quiz-btn {
+            border: none;
+            background: #eeeaff;
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+
+        /* ==============================
+           PROGRESS
+        ============================== */
+
+        .progress-box {
+            margin-top: 8px;
+        }
+
+
+        .progress-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 12px;
+        }
+
+
+        .progress-name {
+            font-weight: 700;
+        }
+
+
+        .progress-value {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 20px;
+            background: #eeeef5;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient( 90deg, #6252df, #7b6ff0 );
+        }
+
+
+        /* ==============================
+           EMPTY / LOADING
+        ============================== */
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        .error {
+            color: #dc2626;
+            background: #fff1f2;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+
+        /* ==============================
+           MOBILE NAV
+        ============================== */
+
+        .mobile-nav {
+            display: none;
+        }
+
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 1050px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 18px 15px 90px;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+                .hero h1 {
+                    font-size: 24px;
+                }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 22px;
+            }
+
+            .topbar {
+                margin-bottom: 18px;
+            }
+
+            .profile {
+                padding: 6px;
+            }
+
+                .profile > div:not(.avatar) {
+                    display: none;
+                }
+
+            .mobile-nav {
+                position: fixed;
+                display: flex;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                border-top: 1px solid var(--border);
+                height: 68px;
+                z-index: 200;
+                justify-content: space-around;
+                align-items: center;
+            }
+
+                .mobile-nav a {
+                    text-decoration: none;
+                    color: var(--muted);
+                    font-size: 10px;
+                    text-align: center;
+                    font-weight: 700;
+                }
+
+                    .mobile-nav a.active {
+                        color: var(--primary);
+                    }
+
+                .mobile-nav span {
+                    display: block;
+                    font-size: 20px;
+                    margin-bottom: 2px;
+                }
+        }
+
+
+        @media (max-width: 450px) {
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-shape {
+                right: -70px;
+            }
+        }
+
+
+        /* ==============================
+           AIEdutrack warm peach-coral theme
+           Styling-only overrides; original behaviour preserved
+        ============================== */
+        :root {
+            --primary: #F97360;
+            --primary-dark: #D94F40;
+            --purple-light: #FFF0E9;
+            --blue: #E88772;
+            --yellow: #F4C66A;
+            --green: #438A68;
+            --red: #D94F40;
+            --text: #452A25;
+            --muted: #8B6D64;
+            --border: #F0DCD3;
+            --bg: #FFF8F4;
+            --white: #FFFFFF;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #4A2D29 0%, #38211F 100%);
+            border-right-color: #5A3933;
+            box-shadow: 8px 0 28px #4A2D290D;
+        }
+
+        .brand-name {
+            color: #FFF8F4;
+        }
+
+            .brand-name span {
+                color: #FFB09F;
+            }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #F97360, #E45D4D);
+            box-shadow: 0 8px 20px #F9736038;
+        }
+
+        .menu-title {
+            color: #C6A69D;
+        }
+
+        .nav a {
+            color: #E8D5CF;
+        }
+
+            .nav a:hover {
+                background: #FFFFFF12;
+                color: #FFB09F;
+            }
+
+            .nav a.active {
+                background: linear-gradient(135deg, #F97360, #D94F40);
+                color: #fff;
+                box-shadow: 0 8px 18px #F9736038;
+            }
+
+        .logout-btn {
+            background: #FFF0E9;
+            color: #C74639;
+            transition: .2s ease;
+        }
+
+            .logout-btn:hover {
+                background: #FFE1D7;
+                transform: translateY(-1px);
+            }
+
+        .main {
+            background: var(--bg);
+        }
+
+        .page-title h2 {
+            color: var(--text);
+            letter-spacing: -.45px;
+        }
+
+        .profile {
+            background: #fff;
+            border-color: var(--border);
+            box-shadow: 0 5px 18px #6C3E3010;
+        }
+
+        .avatar {
+            background: linear-gradient(135deg, #F97360, #D94F40);
+            box-shadow: 0 5px 14px #F9736030;
+        }
+
+        .hero {
+            background: radial-gradient(circle at 86% 18%, #FFFFFF30, transparent 29%), linear-gradient(125deg, #F97360 0%, #E96552 52%, #C94D40 100%);
+            box-shadow: 0 14px 32px #D95B4A25;
+        }
+
+            .hero p {
+                color: #FFF0EA;
+            }
+
+        .hero-badge {
+            background: #FFFFFF20;
+            border-color: #FFFFFF45;
+        }
+
+        .stat-card, .card {
+            background: #fff;
+            border-color: var(--border);
+            box-shadow: 0 7px 24px #6C3E300A;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+
+            .stat-card:hover, .card:hover {
+                border-color: #EBC3B6;
+                box-shadow: 0 12px 28px #6C3E3012;
+            }
+
+        .stat-icon.purple-icon {
+            background: #FFF0E9;
+        }
+
+        .stat-icon.blue-icon {
+            background: #FCEBE5;
+        }
+
+        .stat-icon.green-icon {
+            background: #E8F4EC;
+        }
+
+        .stat-icon.yellow-icon {
+            background: #FFF4D9;
+        }
+
+        .stat-label, .card-subtitle, .profile-role {
+            color: var(--muted);
+        }
+
+        .stat-number {
+            color: var(--text);
+        }
+
+        .action {
+            background: #FFFAF7;
+            border-color: var(--border);
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+
+            .action:hover {
+                background: #FFF4EE;
+                border-color: #E9B9AA;
+                box-shadow: 0 8px 20px #D95B4A16;
+            }
+
+        .action-title, .quiz-name, .card-title {
+            color: var(--text);
+        }
+
+        .live-card {
+            background: linear-gradient(135deg, #FFF3EA, #FFFFFF);
+            border-color: #F0CDBF;
+        }
+
+        .pin-input {
+            border-color: #E9CFC4;
+            color: var(--text);
+            background: #fff;
+        }
+
+            .pin-input:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 4px #F973601A;
+            }
+
+        .join-btn {
+            background: linear-gradient(135deg, #F97360, #D94F40);
+            box-shadow: 0 7px 16px #F9736026;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+            .join-btn:hover {
+                opacity: 1;
+                transform: translateY(-1px);
+                box-shadow: 0 10px 20px #F9736035;
+            }
+
+        .view-link, .progress-value {
+            color: var(--primary-dark);
+        }
+
+        .quiz-item {
+            background: #FFFCFA;
+            border-color: var(--border);
+            transition: border-color .2s ease, transform .2s ease;
+        }
+
+            .quiz-item:hover {
+                border-color: #E9B9AA;
+                transform: translateY(-1px);
+            }
+
+        .quiz-icon {
+            background: #FFF0E9;
+        }
+
+        .quiz-btn {
+            background: #FFF0E9;
+            color: #C94D40;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+            .quiz-btn:hover {
+                background: #FFE1D7;
+                transform: translateY(-1px);
+            }
+
+        .progress-track {
+            background: #F5E8E2;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #F97360, #D94F40);
+        }
+
+        .empty {
+            color: var(--muted);
+        }
+
+        .error {
+            color: #B42318;
+            background: #FFF0EE;
+            border: 1px solid #F7C8C1;
+        }
+
+        .mobile-nav {
+            background: #FFFCFA;
+            border-top-color: var(--border);
+            box-shadow: 0 -5px 20px #6C3E300A;
+        }
+
+            .mobile-nav a.active {
+                color: var(--primary-dark);
+            }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+
+
+        /* Pending and attempted quiz sections */
+        .quiz-section {
+            margin-top: 18px;
+        }
+
+        .quiz-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+            .quiz-section-header h3 {
+                font-size: 14px;
+                font-weight: 800;
+                color: var(--text);
+            }
+
+        .quiz-count {
+            min-width: 28px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #FFF0E9;
+            color: #C94D40;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .quiz-section .quiz-item {
+            gap: 12px;
+        }
+
+        .quiz-section .quiz-info {
+            min-width: 0;
+        }
+
+        .quiz-section .quiz-name {
+            overflow-wrap: anywhere;
+        }
+
+        .quiz-section .quiz-btn {
+            flex-shrink: 0;
+        }
+
+        .quiz-status {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 4px 7px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+            .quiz-status.pending {
+                background: #FFF0E9;
+                color: #C94D40;
+            }
+
+            .quiz-status.attempted {
+                background: #E8F4EC;
+                color: #287449;
+            }
+
+        /* NOTIFICATION UI */
+        .notification-area {
+            position: relative;
+            margin-right: 5px
+        }
+
+        .notification-bell {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 19px;
+            position: relative;
+            color: var(--text)
+        }
+
+        .notification-count {
+            display: none;
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 4px;
+            border: 2px solid #fff;
+            border-radius: 20px;
+            background: #D94F40;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            align-items: center;
+            justify-content: center
+        }
+
+            .notification-count.show {
+                display: flex
+            }
+
+        .notification-panel {
+            display: none;
+            position: absolute;
+            right: -8px;
+            top: 49px;
+            width: min(380px,calc(100vw - 30px));
+            max-height: 460px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 18px 45px #452A2526;
+            z-index: 600
+        }
+
+            .notification-panel.open {
+                display: block
+            }
+
+        .notification-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 16px;
+            border-bottom: 1px solid var(--border)
+        }
+
+            .notification-head strong {
+                font-size: 14px
+            }
+
+            .notification-head button {
+                border: 0;
+                background: transparent;
+                color: var(--primary-dark);
+                font-size: 11px;
+                font-weight: 800;
+                cursor: pointer
+            }
+
+        .notification-list {
+            max-height: 390px;
+            overflow-y: auto
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 10px;
+            padding: 13px 15px;
+            border-bottom: 1px solid #F5EAE5;
+            cursor: pointer;
+            background: #fff
+        }
+
+            .notification-item:hover {
+                background: #FFFAF7
+            }
+
+            .notification-item.unread {
+                background: #FFF5F0
+            }
+
+        .notification-symbol {
+            flex: 0 0 35px;
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: #FFF0E9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px
+        }
+
+        .notification-copy {
+            min-width: 0;
+            flex: 1
+        }
+
+        .notification-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 4px
+        }
+
+        .notification-message {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.5;
+            overflow-wrap: anywhere
+        }
+
+        .notification-time {
+            font-size: 10px;
+            color: #A18A82;
+            margin-top: 6px
+        }
+
+        .notification-empty {
+            padding: 26px 16px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        @media(max-width:750px) {
+            .notification-panel {
+                right: -54px
+            }
+        }
+    </style>
+
+
+    <style>
+
+
+        .profile-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 15px;
+            background: white;
+            border: 1px solid #eadbd3;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #49352e;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .profile-link:hover {
+                box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+                transform: translateY(-2px);
+            }
+
+        .profile-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #e96755;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .profile-details {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .profile > .notification-area {
+            display: block;
+        }
+
+        @media (max-width: 750px) {
+            .profile {
+                gap: 8px;
+                padding: 5px;
+            }
+
+            .profile-link {
+                padding: 4px;
+                border: 0;
+                background: transparent;
+                box-shadow: none;
+            }
+
+            .profile-details {
+                display: none;
+            }
+        }
+
+
+        .profile-details span {
+            font-size: 12px;
+            color: #89776f;
+        }
+
+
+        /* Student classrooms: Google Classroom-inspired browse -> open-class flow. */
+        .aie-classroom-panel {
+            width: 100%;
+            box-sizing: border-box;
+            margin: 28px 0 8px;
+            padding: 26px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: #fff;
+            color: var(--text);
+            box-shadow: 0 8px 24px rgba(90,45,30,.04)
+        }
+
+            .aie-classroom-panel h2 {
+                margin: 0 0 7px;
+                font-size: 1.6rem;
+                font-weight: 800;
+                letter-spacing: -.35px
+            }
+
+        .aie-classroom-intro {
+            margin: 0 0 20px;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        .aie-join-box {
+            max-width: 760px;
+            padding: 18px 20px;
+            margin: 0 0 25px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #fffaf7
+        }
+
+        .aie-join-title {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 12px
+        }
+
+        .aie-join-form {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px
+        }
+
+        .aie-join-field {
+            display: block;
+            flex: 1;
+            min-width: 0;
+            font-size: .88rem;
+            font-weight: 700;
+            color: var(--text)
+        }
+
+            .aie-join-field input {
+                display: block;
+                width: 100%;
+                height: 48px;
+                margin-top: 7px;
+                padding: 0 15px;
+                border: 1.5px solid #e8cfc5;
+                border-radius: 11px;
+                background: #fff;
+                color: var(--text);
+                font: 600 .95rem Inter,Arial,sans-serif;
+                letter-spacing: 1.1px;
+                text-transform: uppercase;
+                outline: none;
+                transition: border-color .18s,box-shadow .18s
+            }
+
+                .aie-join-field input::placeholder {
+                    color: #a9958e;
+                    letter-spacing: .35px;
+                    text-transform: none;
+                    font-weight: 500
+                }
+
+                .aie-join-field input:focus {
+                    border-color: var(--primary);
+                    box-shadow: 0 0 0 3px rgba(249,115,96,.14)
+                }
+
+        .aie-join-btn {
+            height: 48px;
+            padding: 0 23px;
+            border: 0;
+            border-radius: 11px;
+            background: linear-gradient(135deg,#f97360,#d94f40);
+            color: #fff;
+            font-size: .92rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 6px 15px rgba(217,79,64,.2);
+            transition: transform .18s,box-shadow .18s,opacity .18s
+        }
+
+            .aie-join-btn:hover:not(:disabled) {
+                transform: translateY(-1px);
+                box-shadow: 0 9px 19px rgba(217,79,64,.27)
+            }
+
+            .aie-join-btn:disabled {
+                opacity: .42;
+                cursor: not-allowed;
+                box-shadow: none
+            }
+
+        .aie-join-message {
+            min-height: 1.2em;
+            margin: 10px 0 0;
+            color: var(--primary-dark);
+            font-size: .88rem
+        }
+
+            .aie-join-message:empty {
+                display: none
+            }
+
+        .aie-classroom-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 0 13px
+        }
+
+            .aie-classroom-section-head h3 {
+                margin: 0;
+                font-size: 1.17rem
+            }
+
+        .aie-class-count {
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #fff0e9;
+            color: #c94d40;
+            font-size: .78rem;
+            font-weight: 800
+        }
+
+        .aie-classroom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(min(100%,265px),1fr));
+            gap: 16px
+        }
+
+        .aie-classroom-card {
+            display: block;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            text-align: left;
+            border: 1px solid #eadbd5;
+            border-radius: 15px;
+            background: #fff;
+            color: var(--text);
+            cursor: pointer;
+            transition: transform .18s,box-shadow .18s,border-color .18s
+        }
+
+            .aie-classroom-card:hover {
+                transform: translateY(-3px);
+                border-color: #e8b8aa;
+                box-shadow: 0 12px 25px rgba(87,48,38,.12)
+            }
+
+            .aie-classroom-card:focus-visible, .aie-back-btn:focus-visible, .aie-doc-action:focus-visible {
+                outline: 3px solid rgba(249,115,96,.35);
+                outline-offset: 3px
+            }
+
+        .aie-classroom-cover {
+            position: relative;
+            display: flex;
+            min-height: 142px;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            padding: 19px 20px;
+            color: #fff;
+            background: linear-gradient(125deg,#146c9e,#1187be)
+        }
+
+            .aie-classroom-cover:before {
+                content: "";
+                position: absolute;
+                width: 180px;
+                height: 180px;
+                right: -50px;
+                top: -62px;
+                border: 1px solid #ffffff30;
+                border-radius: 38px;
+                transform: rotate(35deg);
+                background: #ffffff12
+            }
+
+            .aie-classroom-cover:after {
+                content: "";
+                position: absolute;
+                width: 105px;
+                height: 105px;
+                right: 24px;
+                bottom: -58px;
+                border-radius: 25px;
+                transform: rotate(35deg);
+                background: #ffffff20
+            }
+
+        .aie-classroom-cover-art {
+            position: absolute;
+            right: 19px;
+            bottom: 10px;
+            font-size: 56px;
+            opacity: .83;
+            filter: drop-shadow(0 5px 5px #16344a33);
+            transform: rotate(-10deg)
+        }
+
+        .aie-classroom-name {
+            position: relative;
+            z-index: 1;
+            max-width: 80%;
+            font-size: 1.28rem;
+            font-weight: 700;
+            line-height: 1.25;
+            overflow-wrap: anywhere
+        }
+
+        .aie-classroom-subject {
+            position: relative;
+            z-index: 1;
+            max-width: 78%;
+            font-size: .84rem;
+            color: #ffffffed
+        }
+
+        .aie-classroom-card:nth-child(4n + 2) .aie-classroom-cover {
+            background: linear-gradient(125deg,#253f78,#397fe0)
+        }
+
+        .aie-classroom-card:nth-child(4n + 3) .aie-classroom-cover {
+            background: linear-gradient(125deg,#344b51,#657a80)
+        }
+
+        .aie-classroom-card:nth-child(4n + 4) .aie-classroom-cover {
+            background: linear-gradient(125deg,#205a47,#319d73)
+        }
+
+        .aie-classroom-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 16px;
+            font-size: .83rem
+        }
+
+            .aie-classroom-card-footer span:first-child {
+                color: var(--muted)
+            }
+
+        .aie-open-label {
+            color: var(--primary-dark);
+            font-weight: 800;
+            white-space: nowrap
+        }
+
+        .aie-classroom-empty {
+            padding: 23px;
+            border: 1px dashed #e8cfc5;
+            border-radius: 14px;
+            color: var(--muted);
+            background: #fffaf7
+        }
+
+        .aie-classroom-detail[hidden], .aie-classroom-browse[hidden] {
+            display: none !important
+        }
+
+        .aie-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 16px;
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--text);
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .aie-detail-banner {
+            position: relative;
+            min-height: 145px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+            padding: 22px;
+            border-radius: 15px;
+            color: #fff;
+            background: linear-gradient(125deg,#146c9e,#1187be)
+        }
+
+            .aie-detail-banner:after {
+                content: "📚";
+                position: absolute;
+                right: 25px;
+                bottom: 2px;
+                font-size: 70px;
+                opacity: .24;
+                transform: rotate(-12deg)
+            }
+
+            .aie-detail-banner h3 {
+                position: relative;
+                z-index: 1;
+                margin: 0 0 6px;
+                font-size: 1.45rem;
+                overflow-wrap: anywhere
+            }
+
+            .aie-detail-banner p {
+                position: relative;
+                z-index: 1;
+                margin: 0;
+                color: #ffffffed
+            }
+
+        .aie-assignments-wrap {
+            margin-top: 21px
+        }
+
+        .aie-assignment-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 11px
+        }
+
+        .aie-assignment-card {
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #fffdfc;
+            overflow-wrap: anywhere
+        }
+
+        .aie-assignment-title {
+            margin: 0 0 6px;
+            color: var(--primary-dark);
+            font-size: 1rem;
+            font-weight: 800
+        }
+
+        .aie-assignment-description {
+            margin: 0 0 9px;
+            color: var(--text);
+            font-size: .9rem;
+            line-height: 1.45;
+            white-space: pre-wrap
+        }
+
+        .aie-assignment-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px 13px;
+            color: var(--muted);
+            font-size: .8rem
+        }
+
+        .aie-assignment-status {
+            padding: 18px;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            background: #fffaf7
+        }
+
+        .aie-announcements-wrap {
+            margin-top: 21px
+        }
+
+        .aie-announcement-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 11px
+        }
+
+        .aie-announcement-card {
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #fffdfc;
+            overflow-wrap: anywhere
+        }
+
+        .aie-announcement-title {
+            margin: 0 0 7px;
+            color: var(--primary-dark);
+            font-size: 1rem;
+            font-weight: 800
+        }
+
+        .aie-announcement-message {
+            margin: 0 0 9px;
+            color: var(--text);
+            font-size: .92rem;
+            line-height: 1.5;
+            white-space: pre-wrap
+        }
+
+        .aie-announcement-meta {
+            color: var(--muted);
+            font-size: .8rem
+        }
+
+        .aie-announcement-status {
+            padding: 18px;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            background: #fffaf7
+        }
+
+        .aie-materials-wrap {
+            margin-top: 21px
+        }
+
+        .aie-materials-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px
+        }
+
+            .aie-materials-heading h4 {
+                font-size: 1.08rem;
+                margin: 0
+            }
+
+        .aie-material-count {
+            font-size: .8rem;
+            color: var(--muted)
+        }
+
+        .aie-material-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 11px
+        }
+
+        .aie-material-card {
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #fffdfc;
+            overflow-wrap: anywhere
+        }
+
+        .aie-material-title {
+            margin: 0 0 5px;
+            color: var(--primary-dark);
+            font-size: 1rem;
+            font-weight: 800
+        }
+
+        .aie-material-description {
+            margin: 0 0 9px;
+            color: var(--muted);
+            font-size: .9rem;
+            line-height: 1.45
+        }
+
+        .aie-material-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px 13px;
+            color: var(--muted);
+            font-size: .8rem
+        }
+
+        .aie-material-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .aie-doc-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            padding: 0 13px;
+            border: 1px solid #f0c9bd;
+            border-radius: 9px;
+            background: #fff0e9;
+            color: #bd4b3d;
+            text-decoration: none;
+            font-size: .84rem;
+            font-weight: 800;
+            cursor: pointer
+        }
+
+            .aie-doc-action.primary {
+                border-color: transparent;
+                background: linear-gradient(135deg,#f97360,#d94f40);
+                color: #fff
+            }
+
+        .aie-note-status {
+            padding: 18px;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            background: #fffaf7
+        }
+
+        @media(max-width:620px) {
+            .aie-classroom-panel {
+                padding: 18px;
+                margin-top: 20px
+            }
+
+            .aie-join-box {
+                padding: 15px
+            }
+
+            .aie-join-form {
+                display: grid;
+                grid-template-columns: 1fr
+            }
+
+            .aie-join-btn {
+                width: 100%
+            }
+
+            .aie-classroom-cover {
+                min-height: 128px
+            }
+
+            .aie-classroom-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+
+    <script src="config.js"></script>
+</head>
+
+
+<body>
+
+    <div class="app">
+
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    ⚡
+                </div>
+
+                <div class="brand-name">
+                    AI<span>Edutrack</span>
+                </div>
+
+            </div>
+
+
+            <div class="menu-title">
+                Main Menu
+            </div>
+
+
+            <nav class="nav">
+
+                <a href="student-dashboard.html"
+                   class="active">
+
+                    <span class="nav-icon">🏠</span>
+
+                    Dashboard
+
+                </a>
+
+
+                <a href="quick-test.html">
+
+                    <span class="nav-icon">📝</span>
+
+                    Quick Test
+
+                </a>
+
+
+                <a href="results.html">
+
+                    <span class="nav-icon">📊</span>
+
+                    My Results
+
+                </a>
+
+
+                <a href="flashcards.html">
+
+                    <span class="nav-icon">🧠</span>
+
+                    Flashcards
+
+                </a>
+
+                <a href="study-planner.html">
+
+                    <span class="nav-icon">📅</span>
+
+                    Study Planner
+
+                </a>
+
+
+                <a href="#studentClassrooms" onclick="document.getElementById('studentClassrooms').scrollIntoView({behavior:'smooth'});return false;">
+                    <span class="nav-icon">🏫</span>
+                    Classrooms
+                </a>
+
+                <a href="join-quiz.html">
+
+                    <span class="nav-icon">🎮</span>
+
+                    Join Live Quiz
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <button class="logout-btn"
+                        onclick="logout()">
+
+                    🚪 Logout
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN
+        ====================================== -->
+
+        <main class="main">
+
+
+            <!-- TOPBAR -->
+
+            <div class="topbar">
+
+                <div class="page-title">
+
+                    <h2>
+                        Student Dashboard
+                    </h2>
+
+                    <p>
+                        Learn, practice and track your progress.
+                    </p>
+
+                </div>
+
+
+                <div class="profile">
+
+                    <div class="notification-area">
+                        <button type="button" class="notification-bell" id="notificationBell" aria-label="Open notifications" aria-expanded="false" onclick="toggleNotifications()">
+                            🔔<span class="notification-count" id="notificationCount">0</span>
+                        </button>
+                        <section class="notification-panel" id="notificationPanel" aria-label="Notifications">
+                            <div class="notification-head"><strong>Notifications</strong><button type="button" onclick="markAllNotificationsRead()">Mark all as read</button></div>
+                            <div class="notification-list" id="notificationList"><div class="notification-empty">Loading notifications...</div></div>
+                        </section>
+                    </div>
+
+                    <a href="student-profile.html" class="profile-link" aria-label="Open student profile">
+                        <div class="profile-avatar" id="topProfileAvatar">S</div>
+                        <div class="profile-details">
+                            <strong id="topProfileName">Student</strong>
+                            <span>View profile</span>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 HERO
+            ====================================== -->
+
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        ✨ Keep learning, keep growing
+                    </div>
+
+                    <h1>
+                        Welcome back,
+                        <span id="studentName">
+                            Student
+                        </span>
+                        👋
+                    </h1>
+
+                    <p>
+                        Continue your learning journey,
+                        attempt quizzes, practice with flashcards
+                        and improve your performance.
+                    </p>
+
+                </div>
+
+
+                <div class="hero-shape"></div>
+
+                <div class="hero-shape2"></div>
+
+            </section>
+
+
+            <!-- =====================================
+                 STATS
+            ====================================== -->
+
+            <section class="stats">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon purple-icon">
+                            📝
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        Quizzes Attempted
+                    </div>
+
+                    <div class="stat-number"
+                         id="attemptedTests">
+                        0
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon blue-icon">
+                            📈
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        Average Score
+                    </div>
+
+                    <div class="stat-number">
+
+                        <span id="averageScore">
+                            0
+                        </span>%
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon green-icon">
+                            🏆
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        Best Score
+                    </div>
+
+                    <div class="stat-number">
+
+                        <span id="bestScore">
+                            0
+                        </span>%
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon yellow-icon">
+                            ✓
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        Correct Answers
+                    </div>
+
+                    <div class="stat-number"
+                         id="correctAnswers">
+                        0
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =====================================
+                 QUICK ACTIONS + LIVE QUIZ
+            ====================================== -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- QUICK ACTIONS -->
+
+                <section class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-title">
+                                Quick Actions
+                            </div>
+
+                            <div class="card-subtitle">
+                                Jump into your learning activities
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="actions">
+
+
+                        <div class="action"
+                             onclick="openQuickTest()">
+
+                            <div class="action-icon">
+                                ⚡
+                            </div>
+
+                            <div class="action-title">
+                                Quick Test
+                            </div>
+
+                            <div class="action-desc">
+                                Test your knowledge
+                            </div>
+
+                        </div>
+
+
+                        <div class="action"
+                             onclick="openResults()">
+
+                            <div class="action-icon">
+                                📊
+                            </div>
+
+                            <div class="action-title">
+                                My Results
+                            </div>
+
+                            <div class="action-desc">
+                                Check your performance
+                            </div>
+
+                        </div>
+
+
+                        <div class="action"
+                             onclick="openFlashcards()">
+
+                            <div class="action-icon">
+                                🧠
+                            </div>
+
+                            <div class="action-title">
+                                Flashcards
+                            </div>
+
+                            <div class="action-desc">
+                                Revise important topics
+                            </div>
+
+                        </div>
+
+
+                        <div class="action"
+                             onclick="openJoinQuiz()">
+
+                            <div class="action-icon">
+                                🎮
+                            </div>
+
+                            <div class="action-title">
+                                Live Quiz
+                            </div>
+
+                            <div class="action-desc">
+                                Join with Game PIN
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- LIVE QUIZ -->
+
+                <section class="card live-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-title">
+                                🎮 Join Live Quiz
+                            </div>
+
+                            <div class="card-subtitle">
+                                Enter the Game PIN shared by your teacher
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <input id="gamePin"
+                           class="pin-input"
+                           type="text"
+                           maxlength="6"
+                           inputmode="numeric"
+                           placeholder="••••••">
+
+
+                    <button class="join-btn"
+                            onclick="joinLiveQuiz()">
+
+                        JOIN QUIZ →
+
+                    </button>
+
+
+                    <div id="joinMessage"></div>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- =====================================
+                 AVAILABLE QUIZZES + PROGRESS
+            ====================================== -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- QUIZZES -->
+
+                <section class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-title">
+                                Available Quizzes
+                            </div>
+
+                            <div class="card-subtitle">
+                                Choose a quiz and start learning
+                            </div>
+
+                        </div>
+
+                        <a href="quick-test.html"
+                           class="view-link">
+                            View All
+                        </a>
+
+                    </div>
+
+
+                    <div class="quiz-section">
+                        <div class="quiz-section-header">
+                            <h3>⏳ Pending Quizzes</h3>
+                            <span id="pendingCount" class="quiz-count">0</span>
+                        </div>
+                        <div id="pendingQuizList" class="quiz-list">
+                            <div class="empty">Loading pending quizzes...</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-section">
+                        <div class="quiz-section-header">
+                            <h3>✅ Attempted Quizzes</h3>
+                            <span id="attemptedCount" class="quiz-count">0</span>
+                        </div>
+                        <div id="attemptedQuizList" class="quiz-list">
+                            <div class="empty">Loading attempted quizzes...</div>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- PROGRESS -->
+
+                <section class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-title">
+                                📈 Your Progress
+                            </div>
+
+                            <div class="card-subtitle">
+                                Latest quiz performance
+                            </div>
+
+                        </div>
+
+                        <a href="results.html"
+                           class="view-link">
+                            Details
+                        </a>
+
+                    </div>
+
+
+                    <div id="progressList">
+
+                        <div class="empty">
+                            Loading progress...
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+
+
+            <section id="studentClassrooms" class="aie-classroom-panel">
+                <h2>🏫 Classrooms</h2>
+                <p class="aie-classroom-intro">Join a classroom with the code shared by your teacher, or open a class to see its study materials.</p>
+
+                <div class="aie-join-box">
+                    <div class="aie-join-title">Join a classroom</div>
+                    <form id="aieJoinClassForm" class="aie-join-form">
+                        <label class="aie-join-field" for="aieJoinCode">
+                            Class code
+                            <input id="aieJoinCode" name="classCode" type="text" required minlength="6" maxlength="8" pattern="[A-Za-z0-9]{6,8}" placeholder="Enter 6–8 letters or numbers" autocomplete="off" spellcheck="false">
+                        </label>
+                        <button id="aieJoinClassBtn" class="aie-join-btn" type="submit" disabled>Join classroom</button>
+                    </form>
+                    <p id="aieJoinMessage" class="aie-join-message" role="status" aria-live="polite"></p>
+                </div>
+
+                <div id="aieClassroomBrowse" class="aie-classroom-browse">
+                    <div class="aie-classroom-section-head">
+                        <h3>My classrooms</h3>
+                        <span id="aieClassroomCount" class="aie-class-count">0 classes</span>
+                    </div>
+                    <div id="aieStudentClassList" class="aie-classroom-grid">
+                        <div class="aie-classroom-empty">Loading classrooms...</div>
+                    </div>
+                </div>
+
+                <div id="aieClassroomDetail" class="aie-classroom-detail" hidden>
+                    <button id="aieBackToClassrooms" class="aie-back-btn" type="button">← Back to classrooms</button>
+                    <div id="aieClassroomBanner" class="aie-detail-banner">
+                        <h3 id="aieDetailClassName">Classroom</h3>
+                        <p id="aieDetailSubject"></p>
+                    </div>
+                    <div class="aie-assignments-wrap">
+                        <div class="aie-materials-heading">
+                            <h4>📝 Assignments</h4>
+                            <span id="aieAssignmentCount" class="aie-material-count"></span>
+                        </div>
+                        <div id="aieStudentAssignments" class="aie-assignment-list">
+                            <div class="aie-assignment-status">Select a classroom to view assignments.</div>
+                        </div>
+                    </div>
+                    <div class="aie-announcements-wrap">
+                        <div class="aie-materials-heading">
+                            <h4>📢 Teacher Announcements</h4>
+                            <span id="aieAnnouncementCount" class="aie-material-count"></span>
+                        </div>
+                        <div id="aieStudentAnnouncements" class="aie-announcement-list">
+                            <div class="aie-announcement-status">Select a classroom to view announcements.</div>
+                        </div>
+                    </div>
+                    <div class="aie-materials-wrap">
+                        <div class="aie-materials-heading">
+                            <h4>📚 Study Material</h4>
+                            <span id="aieMaterialCount" class="aie-material-count"></span>
+                        </div>
+                        <div id="aieStudentNotes" class="aie-material-list">
+                            <div class="aie-note-status">Select a classroom to view its materials.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <script>
+                (() => {
+                    const root = window.AIEDUTRACK_API_BASE;
+                    const list = document.getElementById('aieStudentClassList');
+                    const msg = document.getElementById('aieJoinMessage');
+                    const codeInput = document.getElementById('aieJoinCode');
+                    const joinButton = document.getElementById('aieJoinClassBtn');
+                    const browse = document.getElementById('aieClassroomBrowse');
+                    const detail = document.getElementById('aieClassroomDetail');
+                    const notesBox = document.getElementById('aieStudentNotes');
+                    const announcementsBox = document.getElementById('aieStudentAnnouncements');
+                    const announcementCount = document.getElementById('aieAnnouncementCount');
+                    const assignmentsBox = document.getElementById('aieStudentAssignments');
+                    const assignmentCount = document.getElementById('aieAssignmentCount');
+                    const classCount = document.getElementById('aieClassroomCount');
+                    const materialCount = document.getElementById('aieMaterialCount');
+                    const classroomsById = new Map();
+                    const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+                    const studentId = () => Number(localStorage.getItem('studentId'));
+                    const safeClassId = c => Number(c?.id) || 0;
+                    const validCode = value => /^[A-Za-z0-9]{6,8}$/.test(value.trim());
+
+                    codeInput.addEventListener('input', () => {
+                        const normalized = codeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+                        if (codeInput.value !== normalized) codeInput.value = normalized;
+                        joinButton.disabled = !validCode(normalized);
+                    });
+
+                    function showBrowse() {
+                        detail.hidden = true;
+                        browse.hidden = false;
+                        msg.textContent = '';
+                    }
+
+                    async function loadAssignments(classroom) {
+                        const id = studentId();
+                        const classroomId = safeClassId(classroom);
+                        assignmentsBox.innerHTML = '<div class="aie-assignment-status">Loading assignments...</div>';
+                        assignmentCount.textContent = '';
+                        try {
+                            const response = await fetch(`${root}/api/classroom-content/classrooms/${classroomId}/assignments?studentId=${id}`);
+                            const data = await response.json();
+                            if (!response.ok) throw new Error(data.message || 'Could not load assignments.');
+                            if (!Array.isArray(data) || data.length === 0) {
+                                assignmentsBox.innerHTML = '<div class="aie-assignment-status">Your teacher has not shared any assignments yet.</div>';
+                                assignmentCount.textContent = '0 assignments';
+                                return;
+                            }
+
+                            assignmentCount.textContent = `${data.length} ${data.length === 1 ? 'assignment' : 'assignments'}`;
+                            assignmentsBox.innerHTML = data.map(item => {
+                                const assignmentId = Number(item.id) || 0;
+                                const title = item.title || 'Classroom assignment';
+                                const description = item.description || '';
+                                const filename = item.originalFileName || 'PDF document';
+                                const dueDate = item.dueDate ? new Date(item.dueDate) : null;
+                                const createdAt = item.createdAt ? new Date(item.createdAt) : null;
+                                const dueText = dueDate && !Number.isNaN(dueDate.getTime()) ? dueDate.toLocaleString() : '';
+                                const createdText = createdAt && !Number.isNaN(createdAt.getTime()) ? createdAt.toLocaleDateString() : '';
+                                return `<article class="aie-assignment-card">
+                                                                                                                                    <h5 class="aie-assignment-title">${esc(title)}</h5>
+                                                                                                                                    ${description ? `<p class="aie-assignment-description">${esc(description)}</p>` : ''}
+                                                                                                                                    <div class="aie-assignment-meta">
+                                                                                                                                        <span>📄 ${esc(filename)}</span>
+                                                                                                                                        ${dueText ? `<span>⏰ Due: ${esc(dueText)}</span>` : '<span>No deadline specified</span>'}
+                                                                                                                                        ${createdText ? `<span>Posted: ${esc(createdText)}</span>` : ''}
+                                                                                                                                    </div>
+                                                                                                                                    <div class="aie-material-actions">
+                                                                                                                                        <button type="button" class="aie-doc-action primary" data-view-assignment="${assignmentId}">View PDF</button>
+                                                                                                                                        <a class="aie-doc-action" href="${root}/api/classroom-content/assignments/${assignmentId}/download?studentId=${id}" target="_blank" rel="noopener">Download</a>
+                                                                                                                                    </div>
+                                                                                                                                </article>`;
+                            }).join('');
+
+                            assignmentsBox.querySelectorAll('[data-view-assignment]').forEach(button => {
+                                button.addEventListener('click', async () => {
+                                    const assignmentId = Number(button.dataset.viewAssignment);
+                                    const originalText = button.textContent;
+                                    let pdfTab = null;
+                                    try {
+                                        pdfTab = window.open('about:blank', '_blank');
+                                        button.disabled = true;
+                                        button.textContent = 'Opening...';
+                                        const response = await fetch(`${root}/api/classroom-content/assignments/${assignmentId}/download?studentId=${id}`);
+                                        if (!response.ok) throw new Error('Unable to open this assignment PDF.');
+                                        const blob = await response.blob();
+                                        const objectUrl = URL.createObjectURL(blob);
+                                        if (pdfTab) {
+                                            pdfTab.location.href = objectUrl;
+                                        } else {
+                                            const link = document.createElement('a');
+                                            link.href = objectUrl;
+                                            link.target = '_blank';
+                                            link.rel = 'noopener';
+                                            link.click();
+                                        }
+                                        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+                                    } catch (error) {
+                                        if (pdfTab) pdfTab.close();
+                                        assignmentsBox.insertAdjacentHTML('afterbegin', `<div class="aie-assignment-status">${esc(error.message || 'Unable to open this assignment PDF.')}</div>`);
+                                    } finally {
+                                        button.disabled = false;
+                                        button.textContent = originalText;
+                                    }
+                                });
+                            });
+                        } catch (error) {
+                            assignmentsBox.innerHTML = `<div class="aie-assignment-status">${esc(error.message || 'Could not load assignments.')}</div>`;
+                            assignmentCount.textContent = '';
+                        }
+                    }
+
+                    async function loadAnnouncements(classroom) {
+                        const id = studentId();
+                        const classroomId = safeClassId(classroom);
+                        announcementsBox.innerHTML = '<div class="aie-announcement-status">Loading announcements...</div>';
+                        announcementCount.textContent = '';
+                        try {
+                            const response = await fetch(`${root}/api/classroom-content/classrooms/${classroomId}/announcements?studentId=${id}`);
+                            const data = await response.json();
+                            if (!response.ok) throw new Error(data.message || 'Could not load announcements.');
+                            if (!Array.isArray(data) || data.length === 0) {
+                                announcementsBox.innerHTML = '<div class="aie-announcement-status">Your teacher has not posted any announcements yet.</div>';
+                                announcementCount.textContent = '0 announcements';
+                                return;
+                            }
+
+                            announcementCount.textContent = `${data.length} ${data.length === 1 ? 'announcement' : 'announcements'}`;
+                            announcementsBox.innerHTML = data.map(item => {
+                                const title = item.title || 'Classroom announcement';
+                                const message = item.message || '';
+                                const createdAt = item.createdAt ? new Date(item.createdAt) : null;
+                                const date = createdAt && !Number.isNaN(createdAt.getTime())
+                                    ? createdAt.toLocaleString()
+                                    : '';
+                                return `<article class="aie-announcement-card">
+                                                                                                                                    <h5 class="aie-announcement-title">${esc(title)}</h5>
+                                                                                                                                    <p class="aie-announcement-message">${esc(message)}</p>
+                                                                                                                                    ${date ? `<div class="aie-announcement-meta">📢 ${esc(date)}</div>` : ''}
+                                                                                                                                </article>`;
+                            }).join('');
+                        } catch (error) {
+                            announcementsBox.innerHTML = `<div class="aie-announcement-status">${esc(error.message || 'Could not load announcements.')}</div>`;
+                            announcementCount.textContent = '';
+                        }
+                    }
+
+                    async function loadNotes(classroom) {
+                        const id = studentId();
+                        const classroomId = safeClassId(classroom);
+                        notesBox.innerHTML = '<div class="aie-note-status">Loading study material...</div>';
+                        materialCount.textContent = '';
+                        try {
+                            const response = await fetch(`${root}/api/classroom-content/classrooms/${classroomId}/notes?studentId=${id}`);
+                            const data = await response.json();
+                            if (!response.ok) throw new Error(data.message || 'Could not load classroom content.');
+                            if (!Array.isArray(data) || data.length === 0) {
+                                notesBox.innerHTML = '<div class="aie-note-status">No study material has been shared by your teacher yet.</div>';
+                                materialCount.textContent = '0 files';
+                                return;
+                            }
+                            materialCount.textContent = `${data.length} ${data.length === 1 ? 'file' : 'files'}`;
+                            notesBox.innerHTML = data.map(note => {
+                                const noteId = Number(note.id) || 0;
+                                const date = note.uploadedAt ? new Date(note.uploadedAt).toLocaleDateString() : '';
+                                const filename = note.originalFileName || 'PDF document';
+                                return `<article class="aie-material-card">
+                                                                                                                                <h5 class="aie-material-title">${esc(note.title || filename)}</h5>
+                                                                                                                                ${note.description ? `<p class="aie-material-description">${esc(note.description)}</p>` : ''}
+                                                                                                                                <div class="aie-material-meta"><span>📄 ${esc(filename)}</span>${date ? `<span>Uploaded ${esc(date)}</span>` : ''}</div>
+                                                                                                                                <div class="aie-material-actions">
+                                                                                                                                    <button type="button" class="aie-doc-action primary" data-view-note="${noteId}">View PDF</button>
+                                                                                                                                    <a class="aie-doc-action" href="${root}/api/classroom-content/notes/${noteId}/download?studentId=${id}" target="_blank" rel="noopener">Download</a>
+                                                                                                                                </div>
+                                                                                                                            </article>`;
+                            }).join('');
+
+                            notesBox.querySelectorAll('[data-view-note]').forEach(button => {
+                                button.addEventListener('click', async () => {
+                                    const noteId = Number(button.dataset.viewNote);
+                                    const originalText = button.textContent;
+                                    let pdfTab = null;
+                                    try {
+                                        // Open the tab directly from the click to avoid popup blocking after fetch.
+                                        pdfTab = window.open('about:blank', '_blank');
+                                        button.disabled = true;
+                                        button.textContent = 'Opening...';
+                                        const response = await fetch(`${root}/api/classroom-content/notes/${noteId}/download?studentId=${id}`);
+                                        if (!response.ok) throw new Error('Unable to open this PDF.');
+                                        const blob = await response.blob();
+                                        const objectUrl = URL.createObjectURL(blob);
+                                        if (pdfTab) { pdfTab.location.href = objectUrl; } else {
+                                            const link = document.createElement('a'); link.href = objectUrl; link.target = '_blank'; link.rel = 'noopener'; link.click();
+                                        }
+                                        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+                                    } catch (error) {
+                                        if (pdfTab) pdfTab.close();
+                                        notesBox.insertAdjacentHTML('afterbegin', `<div class="aie-note-status">${esc(error.message || 'Unable to open this PDF.')}</div>`);
+                                    } finally {
+                                        button.disabled = false;
+                                        button.textContent = originalText;
+                                    }
+                                });
+                            });
+                        } catch (error) {
+                            notesBox.innerHTML = `<div class="aie-note-status">${esc(error.message || 'Could not load study material.')}</div>`;
+                            materialCount.textContent = '';
+                        }
+                    }
+
+                    function openClassroom(classroom) {
+                        document.getElementById('aieDetailClassName').textContent = classroom.name || 'Classroom';
+                        document.getElementById('aieDetailSubject').textContent = classroom.subject ? `Subject: ${classroom.subject}` : '';
+                        browse.hidden = true;
+                        detail.hidden = false;
+                        msg.textContent = '';
+                        loadAnnouncements(classroom);
+                        loadAssignments(classroom);
+                        loadNotes(classroom);
+                        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+
+                    async function loadClassrooms() {
+                        const id = studentId();
+                        if (!id) { list.innerHTML = '<div class="aie-classroom-empty">Please log in as a student to view your classrooms.</div>'; classCount.textContent = '0 classes'; return; }
+                        list.innerHTML = '<div class="aie-classroom-empty">Loading classrooms...</div>';
+                        try {
+                            const response = await fetch(`${root}/api/Classroom/student/${id}`);
+                            const data = await response.json();
+                            if (!response.ok) throw new Error(data.message || 'Could not load classrooms.');
+                            if (!Array.isArray(data) || data.length === 0) {
+                                classCount.textContent = '0 classes';
+                                list.innerHTML = '<div class="aie-classroom-empty">You have not joined any classrooms yet. Enter the class code above to join one.</div>';
+                                return;
+                            }
+                            classroomsById.clear();
+                            data.forEach(classroom => classroomsById.set(safeClassId(classroom), classroom));
+                            classCount.textContent = `${data.length} ${data.length === 1 ? 'class' : 'classes'}`;
+                            list.innerHTML = data.map((classroom, index) => {
+                                const classroomId = safeClassId(classroom);
+                                const name = classroom.name || 'Classroom';
+                                const subject = classroom.subject || 'Classroom';
+                                const art = ['📘', '🎓', '📚', '✏️'][index % 4];
+                                return `<button type="button" class="aie-classroom-card" data-open-class="${classroomId}" aria-label="Open ${esc(name)} classroom">
+                                                                                                                                <span class="aie-classroom-cover">
+                                                                                                                                    <span class="aie-classroom-name">${esc(name)}</span>
+                                                                                                                                    <span class="aie-classroom-subject">${esc(subject)}</span>
+                                                                                                                                    <span class="aie-classroom-cover-art" aria-hidden="true">${art}</span>
+                                                                                                                                </span>
+                                                                                                                                <span class="aie-classroom-card-footer"><span>🏫 Classroom</span><span class="aie-open-label">Open classroom →</span></span>
+                                                                                                                            </button>`;
+                            }).join('');
+                            list.querySelectorAll('[data-open-class]').forEach(button => {
+                                button.addEventListener('click', () => {
+                                    const classroom = classroomsById.get(Number(button.dataset.openClass));
+                                    if (classroom) openClassroom(classroom);
+                                });
+                            });
+                        } catch (error) {
+                            list.innerHTML = `<div class="aie-classroom-empty">${esc(error.message || 'Could not load classrooms.')} (Check that the API is running.)</div>`;
+                            classCount.textContent = '';
+                        }
+                    }
+
+                    document.getElementById('aieBackToClassrooms').addEventListener('click', showBrowse);
+                    document.getElementById('aieJoinClassForm').addEventListener('submit', async event => {
+                        event.preventDefault();
+                        const id = studentId();
+                        const classCode = codeInput.value.trim().toUpperCase();
+                        if (!id) { msg.textContent = 'Please log in as a student.'; return; }
+                        if (!validCode(classCode)) { msg.textContent = 'Enter a valid class code with 6–8 letters or numbers.'; return; }
+                        msg.textContent = 'Joining classroom...';
+                        joinButton.disabled = true;
+                        try {
+                            const response = await fetch(`${root}/api/Classroom/join`, {
+                                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ studentId: id, classCode })
+                            });
+                            const data = await response.json();
+                            if (!response.ok) throw new Error(data.message || 'Could not join classroom.');
+                            msg.textContent = data.message || 'You have joined the classroom successfully.';
+                            event.target.reset();
+                            await loadClassrooms();
+                        } catch (error) {
+                            msg.textContent = error.message || 'Could not join classroom. Please check the class code.';
+                        } finally {
+                            joinButton.disabled = !validCode(codeInput.value);
+                        }
+                    });
+
+                    loadClassrooms();
+                })();
+            </script>
+
+        </main>
+
+
+    </div>
+
+
+    <!-- =====================================
+         MOBILE NAV
+    ====================================== -->
+
+    <nav class="mobile-nav">
+
+        <a href="student-dashboard.html"
+           class="active">
+
+            <span>🏠</span>
+            Home
+
+        </a>
+
+
+        <a href="quick-test.html">
+
+            <span>📝</span>
+            Test
+
+        </a>
+
+
+        <a href="results.html">
+
+            <span>📊</span>
+            Results
+
+        </a>
+
+
+        <a href="flashcards.html">
+
+            <span>🧠</span>
+            Cards
+
+        </a>
+
+
+        <a href="join-quiz.html">
+
+            <span>🎮</span>
+            Live
+
+        </a>
+
+    </nav>
+
+
+    <script>
+
+        const API_BASE =
+            window.AIEDUTRACK_API_BASE;
+
+
+        /* =====================================
+           STUDENT DATA
+        ====================================== */
+
+        const studentId =
+            parseInt(
+                localStorage.getItem("studentId")
+            );
+
+
+        const storedName =
+            localStorage.getItem("studentName")
+            || "Student";
+
+
+        document.getElementById(
+            "studentName"
+        ).innerText = storedName;
+
+
+        // Update only elements that exist in this dashboard version.
+        // Older profile element IDs are not present in the current HTML.
+        const studentInitial = storedName.trim().charAt(0).toUpperCase() || "S";
+        const studentNameElement = document.getElementById("studentName");
+        const topProfileAvatarElement = document.getElementById("topProfileAvatar");
+        const topProfileNameElement = document.getElementById("topProfileName");
+
+        if (studentNameElement) studentNameElement.innerText = storedName;
+        if (topProfileAvatarElement) topProfileAvatarElement.innerText = studentInitial;
+        if (topProfileNameElement) topProfileNameElement.innerText = storedName;
+
+
+        /* =====================================
+           LOGIN CHECK
+        ====================================== */
+
+        if (!studentId) {
+
+            window.location.href =
+                "/student-login.html";
+
+        }
+
+
+        /* =====================================
+           QUICK ACTIONS
+        ====================================== */
+
+        function openQuickTest() {
+
+            window.location.href =
+                "/quick-test.html";
+
+        }
+
+
+        function openResults() {
+
+            window.location.href =
+                "/results.html";
+
+        }
+
+
+        function openFlashcards() {
+
+            window.location.href =
+                "/flashcards.html";
+
+        }
+
+
+        function openJoinQuiz() {
+
+            window.location.href =
+                "/join-quiz.html";
+
+        }
+
+
+        /* =====================================
+           JOIN LIVE QUIZ
+        ====================================== */
+
+        function joinLiveQuiz() {
+
+            const pin =
+                document
+                    .getElementById("gamePin")
+                    .value
+                    .trim();
+
+
+            const message =
+                document.getElementById(
+                    "joinMessage"
+                );
+
+
+            if (!/^\d{6}$/.test(pin)) {
+
+                message.className =
+                    "error";
+
+                message.innerText =
+                    "Please enter a valid 6-digit Game PIN.";
+
+                return;
+
+            }
+
+
+            window.location.href =
+                "/join-quiz.html?pin=" +
+                encodeURIComponent(pin);
+
+        }
+
+
+        /* =====================================
+           LOAD PROGRESS
+        ====================================== */
+
+        async function loadProgress() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        API_BASE +
+                        "/api/Progress/student/" +
+                        studentId
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to load progress."
+                    );
+
+                }
+
+
+                const overall =
+                    data.overallProgress;
+
+
+                document.getElementById(
+                    "attemptedTests"
+                ).innerText =
+                    overall.attemptedTests || 0;
+
+
+                document.getElementById(
+                    "averageScore"
+                ).innerText =
+                    overall.averagePercentage || 0;
+
+
+                document.getElementById(
+                    "bestScore"
+                ).innerText =
+                    overall.bestPercentage || 0;
+
+
+                // Use the total supplied by ProgressController.
+                const correct = Number(overall.correctAnswers || 0);
+                const correctAnswersElement = document.getElementById("correctAnswers");
+                if (correctAnswersElement) {
+                    correctAnswersElement.innerText = correct;
+                }
+
+
+                renderProgress(
+                    data.testProgress || []
+                );
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                document.getElementById(
+                    "progressList"
+                ).innerHTML =
+
+                    `<div class="empty">
+                                                                    Unable to load progress.
+                                                                </div>`;
+
+            }
+
+        }
+
+
+        /* =====================================
+           RENDER PROGRESS
+        ====================================== */
+
+        function renderProgress(items) {
+
+            const container =
+                document.getElementById(
+                    "progressList"
+                );
+
+
+            if (!items.length) {
+
+                container.innerHTML =
+
+                    `<div class="empty">
+                                                                    No quiz attempts yet.<br>
+                                                                    Start your first quiz!
+                                                                </div>`;
+
+                return;
+
+            }
+
+
+            const latest =
+                items.slice(0, 4);
+
+
+            container.innerHTML =
+                latest.map(item => {
+
+                    const percentage =
+                        Number(
+                            item.percentage || 0
+                        );
+
+
+                    return `
+
+                                                                    <div class="progress-box">
+
+                                                                        <div class="progress-row">
+
+                                                                            <span class="progress-name">
+                                                                                ${escapeHtml(
+                        item.testName
+                        || "Quiz"
+                    )}
+                                                                            </span>
+
+                                                                            <span class="progress-value">
+                                                                                ${percentage}%
+                                                                            </span>
+
+                                                                        </div>
+
+
+                                                                        <div class="progress-track">
+
+                                                                            <div
+                                                                                class="progress-fill"
+                                                                                style="width:${Math.min(
+                        percentage,
+                        100
+                    )}%">
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                    </div>
+
+                                                                `;
+
+                }).join("");
+
+        }
+
+
+        /* =====================================
+           LOAD QUIZZES
+        ====================================== */
+
+        async function loadQuizzes() {
+            const pendingContainer = document.getElementById("pendingQuizList");
+            const attemptedContainer = document.getElementById("attemptedQuizList");
+
+            pendingContainer.innerHTML =
+                '<div class="empty">Loading pending quizzes...</div>';
+            attemptedContainer.innerHTML =
+                '<div class="empty">Loading attempted quizzes...</div>';
+
+            try {
+                const [testsResponse, progressResponse] = await Promise.all([
+                    fetch(`${API_BASE}/api/Test`),
+                    fetch(`${API_BASE}/api/Progress/student/${studentId}`)
+                ]);
+
+                const tests = await testsResponse.json().catch(() => []);
+                const progressData = await progressResponse.json().catch(() => ({}));
+
+                if (!testsResponse.ok) {
+                    throw new Error("Unable to load quizzes.");
+                }
+
+                if (!Array.isArray(tests)) {
+                    throw new Error("Quiz API returned an unexpected response.");
+                }
+
+                if (!progressResponse.ok) {
+                    throw new Error("Unable to load quiz attempts. Please try again.");
+                }
+
+                const progressItems = Array.isArray(progressData.testProgress)
+                    ? progressData.testProgress
+                    : [];
+
+                const attemptedIds = new Set();
+                const attemptedNames = new Set();
+
+                progressItems.forEach(item => {
+                    const rawId = item.testId ?? item.testID ?? item.TestId ??
+                        item.test?.id ?? item.test?.testId ?? item.id;
+                    const id = Number(rawId);
+
+                    if (rawId !== null && rawId !== undefined &&
+                        Number.isInteger(id) && id > 0) {
+                        attemptedIds.add(id);
+                    } else {
+                        const name = String(item.testName ?? item.subject ?? "")
+                            .trim().toLowerCase();
+                        if (name) attemptedNames.add(name);
+                    }
+                });
+
+                const pending = [];
+                const attempted = [];
+
+                tests.forEach(test => {
+                    const id = Number(test.id ?? test.testId ?? test.testID);
+                    const subject = String(test.subject || test.testName || "Quiz");
+                    const isAttempted =
+                        (Number.isInteger(id) && attemptedIds.has(id)) ||
+                        attemptedNames.has(subject.trim().toLowerCase());
+
+                    (isAttempted ? attempted : pending).push(test);
+                });
+
+                document.getElementById("pendingCount").textContent = pending.length;
+                document.getElementById("attemptedCount").textContent = attempted.length;
+
+                renderDashboardQuizList(pendingContainer, pending, "pending");
+                renderDashboardQuizList(attemptedContainer, attempted, "attempted");
+            } catch (error) {
+                console.error("Load quizzes error:", error);
+
+                pendingContainer.innerHTML =
+                    '<div class="empty">Unable to load quizzes. Please refresh the page.</div>';
+                attemptedContainer.innerHTML =
+                    '<div class="empty">Unable to load attempt status. Please refresh the page.</div>';
+
+                document.getElementById("pendingCount").textContent = "—";
+                document.getElementById("attemptedCount").textContent = "—";
+            }
+        }
+
+        function renderDashboardQuizList(container, quizzes, status) {
+            if (!quizzes.length) {
+                container.innerHTML = status === "pending"
+                    ? '<div class="empty">🎉 No pending quizzes right now!</div>'
+                    : '<div class="empty">No quizzes attempted yet.</div>';
+                return;
+            }
+
+            container.innerHTML = quizzes.map(test => {
+                const id = Number(test.id ?? test.testId ?? test.testID);
+                const subject = test.subject || test.testName || "Quiz";
+                const topic = test.topic || "General";
+                const difficulty = test.difficulty || "Medium";
+                const questionCount = Number(test.questionCount || 0);
+                const safeId = Number.isInteger(id) && id > 0 ? id : 0;
+
+                const action = status === "pending"
+                    ? `<button class="quiz-btn" ${safeId ? `onclick="startQuiz(${safeId})"` : "disabled"}>START</button>`
+                    : `<a class="quiz-btn" href="results.html" style="text-decoration:none;display:inline-block">VIEW RESULT</a>`;
+
+                return `
+                                                            <div class="quiz-item">
+                                                                <div class="quiz-info">
+                                                                    <div class="quiz-icon">📝</div>
+                                                                    <div>
+                                                                        <div class="quiz-name">${escapeHtml(subject)}</div>
+                                                                        <div class="quiz-meta">
+                                                                            ${escapeHtml(topic)} · ${escapeHtml(difficulty)} · ${questionCount} Questions
+                                                                        </div>
+                                                                        <span class="quiz-status ${status}">
+                                                                            ${status === "pending" ? "Pending" : "Attempted"}
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                                ${action}
+                                                            </div>
+                                                        `;
+            }).join("");
+        }
+
+
+        /* =====================================
+           START QUIZ
+        ====================================== */
+
+        function startQuiz(testId) {
+
+            window.location.href =
+                "/quick-test.html?testId=" +
+                encodeURIComponent(testId);
+
+        }
+
+
+        /* =====================================
+           LOGOUT
+        ====================================== */
+
+        function logout() {
+
+            const confirmed = confirm("Are you sure you want to log out?");
+            if (!confirmed) return;
+
+            localStorage.removeItem("studentId");
+            localStorage.removeItem("studentName");
+            localStorage.removeItem("studentEmail");
+            localStorage.removeItem("accessToken");
+
+            window.location.href = "student-login.html";
+
+        }
+
+
+        /* =====================================
+           HTML SAFETY
+        ====================================== */
+
+        function escapeHtml(value) {
+
+            return String(value || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        /* STUDENT NOTIFICATIONS */
+        let studentNotifications = [];
+        function notificationHeaders() { const h = { "Content-Type": "application/json" }; const t = localStorage.getItem("accessToken"); if (t) h.Authorization = `Bearer ${t}`; return h; }
+        function toggleNotifications() {
+            const p = document.getElementById("notificationPanel"); const open = p.classList.toggle("open"); document.getElementById("notificationBell").setAttribute("aria-expanded", String(open)); if (open)
+                loadStudentNotifications();
+        }
+        function notificationIcon(type) { const t = String(type || "").toLowerCase(); if (t.includes("quiz")) return "📝"; if (t.includes("assignment")) return "📚"; if (t.includes("material") || t.includes("note")) return "📄"; if (t.includes("announcement")) return "📢"; return "🔔"; }
+        function notificationDate(value) { if (!value) return ""; const d = new Date(value); return Number.isNaN(d.getTime()) ? "" : d.toLocaleString([], { dateStyle: "medium", timeStyle: "short" }); }
+        async function loadStudentNotifications() { const list = document.getElementById("notificationList"); list.innerHTML = '<div class="notification-empty">Loading notifications...</div>'; try { const r = await fetch(`${API_BASE}/api/Notification`, { headers: notificationHeaders() }); if (!r.ok) throw new Error(`HTTP ${r.status}`); const data = await r.json(); studentNotifications = Array.isArray(data) ? data : (data.notifications || []); renderStudentNotifications(); } catch (e) { console.error("Notification load failed:", e); list.innerHTML = '<div class="notification-empty">Unable to load notifications. Please try again.</div>'; } }
+        function renderStudentNotifications() { const list = document.getElementById("notificationList"); const unread = studentNotifications.filter(n => !(n.isRead ?? n.IsRead)).length; const badge = document.getElementById("notificationCount"); badge.textContent = unread > 99 ? "99+" : String(unread); badge.classList.toggle("show", unread > 0); if (!studentNotifications.length) { list.innerHTML = '<div class="notification-empty">✨ You are all caught up!<br>No notifications yet.</div>'; return; } list.innerHTML = studentNotifications.map(n => { const id = Number(n.id ?? n.Id); const read = Boolean(n.isRead ?? n.IsRead); const title = n.title ?? n.Title ?? "Notification"; const message = n.message ?? n.Message ?? ""; const type = n.type ?? n.Type ?? ""; const created = n.createdAt ?? n.CreatedAt; return `<article class="notification-item ${read ? "" : "unread"}" role="button" tabindex="0" onclick="openStudentNotification(${id || 0})"><div class="notification-symbol">${notificationIcon(type)}</div><div class="notification-copy"><div class="notification-title">${escapeHtml(title)}</div><div class="notification-message">${escapeHtml(message)}</div><div class="notification-time">${escapeHtml(notificationDate(created))}</div></div>${read ? "" : '<span style="color:#D94F40;font-size:17px">•</span>'}</article>`; }).join(""); }
+        async function openStudentNotification(id) { const n = studentNotifications.find(x => Number(x.id ?? x.Id) === id); if (!n) return; if (!(n.isRead ?? n.IsRead) && id > 0) { try { const r = await fetch(`${API_BASE}/api/Notification/${id}/read`, { method: "PUT", headers: notificationHeaders() }); if (!r.ok) throw new Error(`HTTP ${r.status}`); n.isRead = true; } catch (e) { console.error("Mark read failed:", e); } } renderStudentNotifications(); const link = n.link ?? n.Link; if (link) { window.location.href = link; return; } const type = String(n.type ?? n.Type ?? "").toLowerCase(); const related = Number(n.relatedId ?? n.RelatedId); if (type.includes("quiz") && related > 0) window.location.href = `quick-test.html?testId=${encodeURIComponent(related)}`; }
+        async function markAllNotificationsRead() { try { const r = await fetch(`${API_BASE}/api/Notification/read-all`, { method: "PUT", headers: notificationHeaders() }); if (!r.ok) throw new Error(`HTTP ${r.status}`); studentNotifications.forEach(n => n.isRead = true); renderStudentNotifications(); } catch (e) { console.error(e); alert("Unable to mark notifications as read. Please try again."); } }
+        loadStudentNotifications();
+        document.addEventListener("click", event => { const area = document.querySelector(".notification-area"); if (area && !area.contains(event.target)) { document.getElementById("notificationPanel").classList.remove("open"); document.getElementById("notificationBell").setAttribute("aria-expanded", "false"); } });
+
+
+        loadProgress();
+
+        loadQuizzes();
+
+    </script>
+</body>
+
+</html>

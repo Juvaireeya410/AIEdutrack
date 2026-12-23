@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - AIEdutrack</title>
+
+    <style>
+        :root {
+            color-scheme: light;
+            --page-bg: #FFF8F1;
+            --card-bg: #FFFFFF;
+            --text-main: #9A3412;
+            --text-muted: #946B5C;
+            --accent-peach: #FDBA9B;
+            --accent-coral: #F97360;
+            --accent-hover: #EA5B49;
+            --input-bg: #FFFCF9;
+            --input-border: #F2D6C8;
+            --shadow: 0 24px 70px rgba(154, 52, 18, .12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --page-bg: #1F1B1A;
+            --card-bg: #2B2422;
+            --text-main: #FFF3EA;
+            --text-muted: #D0B7AA;
+            --accent-peach: #FDBA9B;
+            --accent-coral: #F97360;
+            --accent-hover: #FF8A76;
+            --input-bg: #352C29;
+            --input-border: #58443D;
+            --shadow: 0 24px 70px rgba(0, 0, 0, .3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-main);
+            background: radial-gradient(ellipse at 10% 10%, rgba(253,186,155,.38), transparent 35%), radial-gradient(ellipse at 90% 90%, rgba(249,115,96,.16), transparent 35%), var(--page-bg);
+            transition: background .25s, color .25s;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 7%;
+            border-bottom: 1px solid var(--input-border);
+            background: var(--card-bg);
+        }
+
+        .brand {
+            color: var(--text-main);
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+            .brand span {
+                color: var(--accent-coral);
+            }
+
+        .theme-toggle {
+            width: auto;
+            min-height: 40px;
+            padding: 9px 13px;
+            border: 1px solid var(--input-border);
+            border-radius: 11px;
+            color: var(--text-main);
+            background: var(--input-bg);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 16px;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 36px;
+            overflow: hidden;
+            border: 1px solid var(--input-border);
+            border-radius: 26px;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            animation: loginAppear .45s ease both;
+        }
+
+            .container::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 6px;
+                background: linear-gradient(90deg, var(--accent-peach), var(--accent-coral));
+            }
+
+        .icon {
+            display: grid;
+            place-items: center;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            background: rgba(249,115,96,.12);
+            font-size: 30px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: clamp(25px, 5vw, 31px);
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            margin-bottom: 30px;
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            min-height: 49px;
+            margin-bottom: 20px;
+            padding: 13px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            outline: none;
+            color: var(--text-main);
+            background: var(--input-bg);
+            font-size: 14px;
+        }
+
+            input:focus {
+                border-color: var(--accent-coral);
+                box-shadow: 0 0 0 4px rgba(249,115,96,.15);
+            }
+
+        button[type="submit"] {
+            display: block;
+            width: 100%;
+            min-height: 49px;
+            padding: 13px 16px;
+            border: 0;
+            border-radius: 12px;
+            color: #FFFFFF;
+            background: var(--accent-coral);
+            font-size: 15px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+        }
+
+        .register-link {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid var(--input-border);
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        a {
+            color: var(--accent-coral);
+            font-weight: 750;
+            text-decoration: none;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            background: var(--input-bg);
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            padding: 18px;
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @keyframes loginAppear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .container {
+                padding: 36px 23px;
+                border-radius: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="brand">AI<span>Edutrack</span></div>
+        <button class="theme-toggle" type="button" id="themeToggle">
+            🌙 Dark mode
+        </button>
+    </header>
+
+    <main>
+        <section class="container">
+            <div class="icon" aria-hidden="true">🎓</div>
+            <h1>Student Login</h1>
+            <p class="subtitle">Welcome back! Continue your learning journey.</p>
+
+            <div id="loginMessage" class="message" role="alert"></div>
+
+            <form id="loginForm">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email"
+                       autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" required>
+
+                <button type="submit" id="loginButton">Login to Learn</button>
+            </form>
+
+            <div class="register-link">
+                New student?
+                <a href="student-register.html">Create an account</a>
+            </div>
+
+            <a class="back" href="index.html">← Back to Home</a>
+        </section>
+    </main>
+
+    <footer>
+        © <span id="year"></span> AIEdutrack. Keep learning, keep growing.
+    </footer>
+
+    <script>
+        const API_BASE = window.AIEDUTRACK_API_BASE;
+
+        const savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.dataset.theme = savedTheme;
+
+        const themeToggle = document.getElementById("themeToggle");
+        const loginForm = document.getElementById("loginForm");
+        const loginButton = document.getElementById("loginButton");
+
+        function updateThemeButton() {
+            const isDark = document.documentElement.dataset.theme === "dark";
+            themeToggle.textContent = isDark ? "☀️ Light mode" : "🌙 Dark mode";
+        }
+
+        updateThemeButton();
+
+        themeToggle.addEventListener("click", () => {
+            const isDark = document.documentElement.dataset.theme === "dark";
+            const newTheme = isDark ? "light" : "dark";
+            document.documentElement.dataset.theme = newTheme;
+            localStorage.setItem("theme", newTheme);
+            updateThemeButton();
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        function showMessage(message) {
+            const messageBox = document.getElementById("loginMessage");
+            messageBox.textContent = message;
+            messageBox.style.display = "block";
+        }
+
+        loginForm.addEventListener("submit", loginStudent);
+
+        async function loginStudent(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in…";
+
+            try {
+                const response = await fetch(`${API_BASE}/api/Student/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showMessage(data.message || "Login failed. Please check your details.");
+                    return;
+                }
+
+                if (typeof data.token !== "string" || !data.token.trim()) {
+                    showMessage("The server login response did not contain a token.");
+                    console.error("Login response did not contain a token field.");
+                    return;
+                }
+
+                try {
+                    localStorage.setItem("accessToken", data.token);
+                    localStorage.setItem("studentId", String(data.studentId));
+                    localStorage.setItem("studentName", data.name || "");
+                    localStorage.setItem("studentEmail", data.email || "");
+
+                    const tokenSaved =
+                        localStorage.getItem("accessToken") === data.token;
+
+                    console.log("Token saved successfully:", tokenSaved);
+
+                    if (!tokenSaved) {
+                        showMessage("Login succeeded, but the token could not be saved in browser storage.");
+                        return;
+                    }
+                } catch (storageError) {
+                    console.error("Browser storage error:", storageError);
+                    showMessage("Browser storage is unavailable. Enable site storage and try again.");
+                    return;
+                }
+
+                // Navigate only after confirming the token was saved.
+                window.location.assign("student-dashboard.html");
+            } catch (error) {
+                console.error("Login request failed:", error);
+                showMessage("Unable to connect to the server. Please try again.");
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = "Login to Learn";
+            }
+        }
+    </script>
+</body>
+</html>

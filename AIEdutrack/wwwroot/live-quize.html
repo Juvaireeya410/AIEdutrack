@@ -1,0 +1,1804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live Quiz</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f1f5f9;
+            color: #172033;
+            font-family: Arial, sans-serif;
+        }
+
+        .wrap {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .panel, header {
+            background: white;
+            padding: 22px;
+            margin: 0 0 18px;
+            border-radius: 16px;
+            box-shadow: 0 5px 22px #0001;
+        }
+
+        header, .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+        }
+
+        p {
+            line-height: 1.5;
+        }
+
+        .muted {
+            color: #64748b;
+        }
+
+        .pin {
+            background: #eef2ff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .timer {
+            background: #dcfce7;
+            color: #166534;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+            .timer.warning {
+                background: #fee2e2;
+                color: #b91c1c;
+            }
+
+        .track {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        #progress {
+            height: 100%;
+            background: #4f46e5;
+            width: 0;
+        }
+
+        #questionText {
+            font-size: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+            .option.selected {
+                border-color: #4f46e5;
+                background: #eef2ff;
+            }
+
+        .letter {
+            font-weight: bold;
+            background: #e2e8f0;
+            padding: 9px 12px;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #4f46e5;
+            color: white;
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            button:disabled {
+                opacity: .45;
+                cursor: not-allowed;
+            }
+
+        .actions {
+            text-align: right;
+            margin-top: 18px;
+        }
+
+        .error {
+            color: #9f1239;
+            background: #fff1f2;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .leaderboard-name {
+            flex: 1;
+            font-weight: bold;
+        }
+
+        .leaderboard-percent {
+            font-weight: normal;
+            color: #64748b;
+            font-size: .9rem;
+        }
+
+        #resultCard {
+            text-align: center;
+        }
+
+        .review-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .review-stat {
+            padding: 14px 8px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+            .review-stat strong {
+                display: block;
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+            }
+
+            .review-stat.correct strong {
+                color: #15803d;
+            }
+
+            .review-stat.wrong strong {
+                color: #dc2626;
+            }
+
+            .review-stat.unattempted strong {
+                color: #64748b;
+            }
+
+        #answerReview {
+            margin-top: 24px;
+            text-align: left;
+        }
+
+        .review-question {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            background: #fff;
+        }
+
+            .review-question.correct {
+                border-left: 5px solid #16a34a;
+            }
+
+            .review-question.wrong {
+                border-left: 5px solid #dc2626;
+            }
+
+            .review-question.unattempted {
+                border-left: 5px solid #94a3b8;
+            }
+
+        .review-status {
+            display: inline-block;
+            font-size: .85rem;
+            font-weight: bold;
+            padding: 5px 9px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+            .review-status.correct {
+                color: #166534;
+                background: #dcfce7;
+            }
+
+            .review-status.wrong {
+                color: #991b1b;
+                background: #fee2e2;
+            }
+
+            .review-status.unattempted {
+                color: #475569;
+                background: #e2e8f0;
+            }
+
+        .review-answer {
+            margin: 7px 0 0;
+            line-height: 1.5;
+        }
+
+            .review-answer strong {
+                color: #334155;
+            }
+
+        @media(max-width: 500px) {
+            .review-summary {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .review-stat {
+                padding: 11px 4px;
+                font-size: .85rem;
+            }
+
+                .review-stat strong {
+                    font-size: 1.25rem;
+                }
+
+            .review-question {
+                padding: 12px;
+            }
+        }
+
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 16px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width:500px) {
+            body {
+                padding: 10px;
+            }
+
+            .panel, header {
+                padding: 16px;
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+
+    <div class="wrap">
+
+        <header>
+            <div>
+                <h1 id="quizTitle">Live Quiz</h1>
+                <div id="quizTopic" class="muted">
+                    Loading quiz details…
+                </div>
+            </div>
+
+            <div>
+                PIN
+                <div id="gamePin" class="pin">------</div>
+            </div>
+        </header>
+
+        <section id="loading" class="panel">
+            <h2>Joining live quiz…</h2>
+            <p class="muted">
+                Please wait while questions load.
+            </p>
+        </section>
+
+        <section id="quizArea" class="panel" style="display:none">
+
+            <div class="row">
+                <strong id="questionNumber">QUESTION 1</strong>
+
+                <div id="timerBox" class="timer">
+                    <span id="timer">00:20</span>
+                </div>
+            </div>
+
+            <div class="track">
+                <div id="progress"></div>
+            </div>
+
+            <p id="questionCount" class="muted">
+                Question 1 of 1
+            </p>
+
+            <h2 id="questionText">Question</h2>
+
+            <div id="options"></div>
+
+            <div class="actions">
+                <button id="nextButton"
+                        type="button"
+                        onclick="nextQuestion()"
+                        disabled>
+                    NEXT →
+                </button>
+            </div>
+
+        </section>
+
+        <section id="errorBox"
+                 class="panel error"
+                 style="display:none"
+                 role="alert">
+
+            <h2>Quiz couldn't load</h2>
+
+            <p id="errorText"></p>
+
+            <button type="button" onclick="goDashboard()">
+                Back to dashboard
+            </button>
+
+        </section>
+
+        <section id="resultCard"
+                 class="panel"
+                 style="display:none">
+
+            <h2>Quiz completed</h2>
+
+            <p id="resultMessage">Great job!</p>
+
+            <div id="score" class="score">0 / 0</div>
+
+            <div id="answerReview"></div>
+
+            <div id="leaderboard" style="display:none">
+
+                <h2>Leaderboard</h2>
+
+                <div id="leaderboardList"></div>
+
+            </div>
+
+            <button type="button" onclick="goDashboard()">
+                Back to dashboard
+            </button>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        /* ==============================
+           API CONFIGURATION
+        ============================== */
+
+        const API_BASE = window.AIEDUTRACK_API_BASE;
+
+        /* ==============================
+           URL PARAMETERS
+        ============================== */
+
+        const params = new URLSearchParams(window.location.search);
+
+        let sessionId = params.get("sessionId");
+        const pin = params.get("pin");
+
+        /* ==============================
+           QUIZ VARIABLES
+        ============================== */
+
+        let actualTestId = null;
+
+        let questions = [];
+
+        let currentQuestion = 0;
+
+        let answers = {};
+
+        let studentId = null;
+
+        let shuffleStorageKey = null;
+
+        let shuffleMapping = null;
+
+        const QUESTION_DURATION_SECONDS = 20;
+
+        let remainingSeconds = QUESTION_DURATION_SECONDS;
+
+        let timerInterval = null;
+
+        let submitting = false;
+
+        document.getElementById("gamePin").innerText =
+            pin || "------";
+
+
+        /* ==============================
+           SHUFFLE FUNCTIONS
+        ============================== */
+
+        // Fisher-Yates shuffle algorithm
+
+        function shuffleArray(array) {
+
+            const shuffled = [...array];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [shuffled[i], shuffled[j]] =
+                    [shuffled[j], shuffled[i]];
+
+            }
+
+            return shuffled;
+        }
+
+
+        // Get available original option keys
+
+        function getAvailableOptionKeys(question) {
+
+            return ["A", "B", "C", "D"].filter(key => {
+
+                const value = question["option" + key];
+
+                return value !== null &&
+                    value !== undefined &&
+                    String(value).trim() !== "";
+
+            });
+
+        }
+
+
+        // Validate saved shuffle mapping
+
+        function isValidShuffleMapping(mapping, currentQuestions) {
+
+            if (
+                !mapping ||
+                !Array.isArray(mapping.questionIds) ||
+                !mapping.optionOrders
+            ) {
+                return false;
+            }
+
+            const currentIds = currentQuestions
+                .map(q => String(q.id))
+                .sort();
+
+            const savedIds = mapping.questionIds
+                .map(id => String(id))
+                .sort();
+
+            if (
+                JSON.stringify(currentIds) !==
+                JSON.stringify(savedIds)
+            ) {
+                return false;
+            }
+
+            for (const question of currentQuestions) {
+
+                const id = String(question.id);
+
+                const expectedKeys =
+                    getAvailableOptionKeys(question);
+
+                const savedKeys =
+                    mapping.optionOrders[id];
+
+                if (!Array.isArray(savedKeys)) {
+                    return false;
+                }
+
+                if (savedKeys.length !== expectedKeys.length) {
+                    return false;
+                }
+
+                if (new Set(savedKeys).size !== savedKeys.length) {
+                    return false;
+                }
+
+                if (
+                    !expectedKeys.every(key =>
+                        savedKeys.includes(key)
+                    )
+                ) {
+                    return false;
+                }
+
+            }
+
+            return true;
+        }
+
+
+        // Create or reuse shuffle mapping
+
+        function prepareShuffleMapping(originalQuestions) {
+
+            shuffleStorageKey =
+                "aiedutrack_live_shuffle_" +
+                sessionId +
+                "_" +
+                studentId;
+
+            let savedMapping = null;
+
+            try {
+
+                const saved =
+                    localStorage.getItem(shuffleStorageKey);
+
+                if (saved) {
+                    savedMapping = JSON.parse(saved);
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Could not read saved shuffle mapping:",
+                    error
+                );
+
+            }
+
+
+            // Reuse existing shuffle
+
+            if (
+                isValidShuffleMapping(
+                    savedMapping,
+                    originalQuestions
+                )
+            ) {
+
+                shuffleMapping = savedMapping;
+
+            } else {
+
+                // Create new shuffle
+
+                shuffleMapping = {
+
+                    questionIds: shuffleArray(
+                        originalQuestions.map(q => q.id)
+                    ),
+
+                    optionOrders: {}
+
+                };
+
+
+                originalQuestions.forEach(question => {
+
+                    const availableKeys =
+                        getAvailableOptionKeys(question);
+
+                    shuffleMapping.optionOrders[
+                        String(question.id)
+                    ] = shuffleArray(availableKeys);
+
+                });
+
+
+                try {
+
+                    localStorage.setItem(
+                        shuffleStorageKey,
+                        JSON.stringify(shuffleMapping)
+                    );
+
+                } catch (error) {
+
+                    console.warn(
+                        "Could not save shuffle mapping:",
+                        error
+                    );
+
+                }
+
+            }
+
+
+            // Apply saved question order
+
+            const questionMap = new Map(
+                originalQuestions.map(q => [
+                    String(q.id),
+                    q
+                ])
+            );
+
+            return shuffleMapping.questionIds
+                .map(id => questionMap.get(String(id)))
+                .filter(Boolean);
+
+        }
+
+
+        /* ==============================
+           LOAD QUIZ
+        ============================== */
+
+        loadQuiz();
+
+
+        async function loadQuiz() {
+
+            if (!pin) {
+
+                showError(
+                    "Game PIN missing. Please join the quiz again."
+                );
+
+                return;
+            }
+
+            try {
+
+                studentId = parseInt(
+                    localStorage.getItem("studentId"),
+                    10
+                );
+
+                if (!studentId) {
+
+                    throw new Error(
+                        "Student login not found. Please login again."
+                    );
+
+                }
+
+
+                // Join live quiz
+
+                const joinResponse = await fetch(
+                    API_BASE +
+                    "/api/LiveQuiz/join/" +
+                    encodeURIComponent(pin) +
+                    "?studentId=" +
+                    encodeURIComponent(studentId)
+                );
+
+                let joinData = {};
+
+                try {
+
+                    joinData = await joinResponse.json();
+
+                } catch {
+
+                    joinData = {};
+
+                }
+
+
+                if (!joinResponse.ok) {
+
+                    throw new Error(
+                        joinData.message ||
+                        "Game PIN is invalid or quiz has ended."
+                    );
+
+                }
+
+
+                sessionId = joinData.sessionId;
+
+                actualTestId = joinData.testId;
+
+
+                if (!sessionId) {
+
+                    throw new Error(
+                        "Live quiz session ID was not received."
+                    );
+
+                }
+
+
+                if (!actualTestId) {
+
+                    throw new Error(
+                        "Quiz Test ID was not received."
+                    );
+
+                }
+
+
+                // Load questions
+
+                const questionResponse = await fetch(
+                    API_BASE +
+                    "/api/Question/test/" +
+                    actualTestId
+                );
+
+                let questionData = {};
+
+                try {
+
+                    questionData = await questionResponse.json();
+
+                } catch {
+
+                    questionData = {};
+
+                }
+
+
+                if (!questionResponse.ok) {
+
+                    throw new Error(
+                        questionData.message ||
+                        "Unable to load quiz questions."
+                    );
+
+                }
+
+
+                const originalQuestions =
+                    questionData.questions || [];
+
+
+                if (originalQuestions.length === 0) {
+
+                    throw new Error(
+                        "This quiz has no questions. Please add questions first."
+                    );
+
+                }
+
+
+                // Apply student-specific shuffle
+
+                questions = prepareShuffleMapping(
+                    originalQuestions
+                );
+
+
+                document.getElementById("quizTitle").innerText =
+
+                    joinData.subject ||
+                    questionData.test?.subject ||
+                    "Live Quiz";
+
+
+                document.getElementById("quizTopic").innerText =
+
+                    (joinData.topic ||
+                        questionData.test?.topic ||
+                        "Live Competition") +
+
+                    " • " +
+
+                    (joinData.difficulty ||
+                        questionData.test?.difficulty ||
+                        "Medium") +
+
+                    " • 20 seconds per question";
+
+
+                document.getElementById("loading").style.display =
+                    "none";
+
+                document.getElementById("quizArea").style.display =
+                    "block";
+
+
+                showQuestion();
+
+
+            } catch (error) {
+
+                console.error("LIVE QUIZ ERROR:", error);
+
+                showError(
+                    error.message || "Unable to load live quiz."
+                );
+
+            }
+
+        }
+
+
+        /* ==============================
+           SHOW QUESTION
+        ============================== */
+
+        function showQuestion() {
+
+            if (currentQuestion >= questions.length) {
+
+                finishQuiz();
+
+                return;
+
+            }
+
+
+            const q = questions[currentQuestion];
+
+
+            document.getElementById("questionNumber").innerText =
+                "QUESTION " + (currentQuestion + 1);
+
+
+            document.getElementById("questionText").innerText =
+                q.questionText || "Question";
+
+
+            document.getElementById("questionCount").innerText =
+                "Question " +
+                (currentQuestion + 1) +
+                " of " +
+                questions.length;
+
+
+            const progress =
+                (currentQuestion / questions.length) * 100;
+
+
+            document.getElementById("progress").style.width =
+                progress + "%";
+
+
+            const optionsContainer =
+                document.getElementById("options");
+
+            optionsContainer.innerHTML = "";
+
+
+            // Original option keys in shuffled order
+
+            const optionOrder =
+                shuffleMapping.optionOrders[String(q.id)] ||
+                getAvailableOptionKeys(q);
+
+
+            optionOrder.forEach((originalKey, index) => {
+
+                const value = q["option" + originalKey];
+
+                if (
+                    value === null ||
+                    value === undefined ||
+                    String(value).trim() === ""
+                ) {
+                    return;
+                }
+
+
+                // Displayed option label
+
+                const displayKey =
+                    ["A", "B", "C", "D"][index];
+
+
+                const div = document.createElement("div");
+
+                div.className = "option";
+
+                div.tabIndex = 0;
+
+                div.setAttribute("role", "button");
+
+                div.setAttribute("aria-pressed", "false");
+
+
+                // Compare ORIGINAL answer key
+
+                if (answers[q.id] === originalKey) {
+
+                    div.classList.add("selected");
+
+                    div.setAttribute("aria-pressed", "true");
+
+                }
+
+
+                const letter = document.createElement("div");
+
+                letter.className = "letter";
+
+                letter.innerText = displayKey;
+
+
+                const text = document.createElement("div");
+
+                text.innerText = value;
+
+
+                div.appendChild(letter);
+
+                div.appendChild(text);
+
+
+                function chooseOption() {
+
+                    selectAnswer(
+                        q.id,
+                        originalKey,
+                        div
+                    );
+
+                }
+
+
+                div.onclick = chooseOption;
+
+
+                div.onkeydown = function (event) {
+
+                    if (
+                        event.key === "Enter" ||
+                        event.key === " "
+                    ) {
+
+                        event.preventDefault();
+
+                        chooseOption();
+
+                    }
+
+                };
+
+
+                optionsContainer.appendChild(div);
+
+            });
+
+
+            document.getElementById("nextButton").disabled =
+                !answers[q.id];
+
+
+            document.getElementById("nextButton").innerText =
+
+                currentQuestion === questions.length - 1
+
+                    ? "SUBMIT ✓"
+
+                    : "NEXT →";
+
+
+            startTimer();
+
+        }
+
+
+        /* ==============================
+           SELECT ANSWER
+        ============================== */
+
+        function selectAnswer(
+            questionId,
+            originalAnswerKey,
+            element
+        ) {
+
+            if (submitting) return;
+
+
+            // Store original A/B/C/D key
+
+            answers[questionId] = originalAnswerKey;
+
+
+            document.querySelectorAll(".option").forEach(option => {
+
+                option.classList.remove("selected");
+
+                option.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+            });
+
+
+            element.classList.add("selected");
+
+            element.setAttribute(
+                "aria-pressed",
+                "true"
+            );
+
+
+            document.getElementById("nextButton").disabled =
+                false;
+
+        }
+
+
+        /* ==============================
+           NEXT QUESTION
+        ============================== */
+
+        function nextQuestion(timeUp = false) {
+
+            if (submitting) return;
+
+
+            const q = questions[currentQuestion];
+
+
+            if (!timeUp && (!q || !answers[q.id])) {
+
+                return;
+
+            }
+
+
+            if (timerInterval) {
+
+                clearInterval(timerInterval);
+
+                timerInterval = null;
+
+            }
+
+
+            if (currentQuestion === questions.length - 1) {
+
+                finishQuiz(timeUp);
+
+                return;
+
+            }
+
+
+            currentQuestion++;
+
+            showQuestion();
+
+        }
+
+
+        /* ==============================
+           TIMER
+        ============================== */
+
+        function startTimer() {
+
+            if (timerInterval) {
+
+                clearInterval(timerInterval);
+
+                timerInterval = null;
+
+            }
+
+
+            remainingSeconds =
+                QUESTION_DURATION_SECONDS;
+
+
+            updateTimer();
+
+
+            timerInterval = setInterval(function () {
+
+                if (submitting) {
+
+                    clearInterval(timerInterval);
+
+                    timerInterval = null;
+
+                    return;
+
+                }
+
+
+                remainingSeconds = Math.max(
+                    0,
+                    remainingSeconds - 1
+                );
+
+
+                updateTimer();
+
+
+                if (remainingSeconds <= 0) {
+
+                    clearInterval(timerInterval);
+
+                    timerInterval = null;
+
+
+                    // Automatically move to next question
+
+                    nextQuestion(true);
+
+                }
+
+            }, 1000);
+
+        }
+
+
+        function updateTimer() {
+
+            const minutes =
+                Math.floor(remainingSeconds / 60);
+
+            const seconds =
+                remainingSeconds % 60;
+
+
+            document.getElementById("timer").innerText =
+
+                String(minutes).padStart(2, "0") +
+
+                ":" +
+
+                String(seconds).padStart(2, "0");
+
+
+            const timerBox =
+                document.getElementById("timerBox");
+
+
+            if (remainingSeconds <= 10) {
+
+                timerBox.classList.add("warning");
+
+            } else {
+
+                timerBox.classList.remove("warning");
+
+            }
+
+        }
+
+
+        /* ==============================
+           ANSWER REVIEW
+        ============================== */
+
+        // The API normally returns correctAnswer as A/B/C/D.
+        // These fallbacks support common alternative property names.
+        function getCorrectAnswerKey(question) {
+            const possibleValues = [
+                question.correctAnswer,
+                question.CorrectAnswer,
+                question.correctOption,
+                question.CorrectOption,
+                question.correctOptionKey,
+                question.answer,
+                question.Answer
+            ];
+
+            for (const value of possibleValues) {
+                if (value === null || value === undefined) continue;
+
+                const normalized = String(value).trim().toUpperCase();
+
+                if (["A", "B", "C", "D"].includes(normalized)) {
+                    return normalized;
+                }
+
+                // Also support an API that returns the correct option text.
+                const matchingKey = ["A", "B", "C", "D"].find(key =>
+                    String(question["option" + key] ?? "").trim().toLowerCase() ===
+                    String(value).trim().toLowerCase()
+                );
+
+                if (matchingKey) return matchingKey;
+            }
+
+            return null;
+        }
+
+        function getOptionDisplayLabel(questionId, originalKey) {
+            const order = shuffleMapping?.optionOrders?.[String(questionId)] || [];
+            const index = order.indexOf(originalKey);
+
+            return index >= 0 ? ["A", "B", "C", "D"][index] : originalKey;
+        }
+
+        function renderAnswerReview(reviewData) {
+            const reviewContainer = document.getElementById("answerReview");
+            reviewContainer.innerHTML = "";
+
+            const heading = document.createElement("h2");
+            heading.textContent = "Answer Review";
+            reviewContainer.appendChild(heading);
+
+            const reviewItems = Array.isArray(reviewData) ? reviewData : [];
+            const reviewById = new Map(
+                reviewItems.map(item => [Number(item.questionId), item])
+            );
+
+            // Keep the review in the same shuffled question order the student saw.
+            const orderedReview = questions
+                .map(question => reviewById.get(Number(question.id)))
+                .filter(Boolean);
+
+            // Fallback in case the server returns an item not present in the local list.
+            if (orderedReview.length === 0 && reviewItems.length > 0) {
+                orderedReview.push(...reviewItems);
+            }
+
+            const correctCount = orderedReview.filter(item => item.isCorrect).length;
+            const wrongCount = orderedReview.filter(
+                item => !item.isCorrect && !item.isUnanswered
+            ).length;
+            const unattemptedCount = orderedReview.filter(
+                item => item.isUnanswered
+            ).length;
+
+            const summary = document.createElement("div");
+            summary.className = "review-summary";
+
+            const stats = [
+                { label: "Correct", value: correctCount, className: "correct" },
+                { label: "Wrong", value: wrongCount, className: "wrong" },
+                { label: "Unattempted", value: unattemptedCount, className: "unattempted" }
+            ];
+
+            stats.forEach(stat => {
+                const card = document.createElement("div");
+                card.className = "review-stat " + stat.className;
+
+                const value = document.createElement("strong");
+                value.textContent = stat.value;
+
+                const label = document.createElement("span");
+                label.textContent = stat.label;
+
+                card.appendChild(value);
+                card.appendChild(label);
+                summary.appendChild(card);
+            });
+
+            reviewContainer.appendChild(summary);
+
+            orderedReview.forEach((item, index) => {
+                const statusClass = item.isUnanswered
+                    ? "unattempted"
+                    : item.isCorrect ? "correct" : "wrong";
+
+                const card = document.createElement("div");
+                card.className = "review-question " + statusClass;
+
+                const status = document.createElement("span");
+                status.className = "review-status " + statusClass;
+                status.textContent = item.isUnanswered
+                    ? "Not attempted"
+                    : item.isCorrect ? "✓ Correct" : "✗ Wrong";
+
+                const questionTitle = document.createElement("h3");
+                questionTitle.textContent =
+                    "Q" + (index + 1) + ". " +
+                    String(item.questionText || "Question");
+
+                card.appendChild(status);
+                card.appendChild(questionTitle);
+
+                const selectedKey = String(item.selectedAnswer || "").trim().toUpperCase();
+                const correctKey = String(item.correctAnswer || "").trim().toUpperCase();
+
+                const selectedLine = document.createElement("p");
+                selectedLine.className = "review-answer";
+
+                const selectedLabel = document.createElement("strong");
+                selectedLabel.textContent = "Your answer: ";
+                selectedLine.appendChild(selectedLabel);
+
+                selectedLine.appendChild(document.createTextNode(
+                    item.isUnanswered
+                        ? "Not attempted"
+                        : (["A", "B", "C", "D"].includes(selectedKey)
+                            ? getOptionDisplayLabel(item.questionId, selectedKey) + ". "
+                            : "") + String(item.selectedAnswerText || "")
+                ));
+                card.appendChild(selectedLine);
+
+                const correctLine = document.createElement("p");
+                correctLine.className = "review-answer";
+
+                const correctLabel = document.createElement("strong");
+                correctLabel.textContent = "Correct answer: ";
+                correctLine.appendChild(correctLabel);
+
+                correctLine.appendChild(document.createTextNode(
+                    (["A", "B", "C", "D"].includes(correctKey)
+                        ? getOptionDisplayLabel(item.questionId, correctKey) + ". "
+                        : "") + String(item.correctAnswerText || "")
+                ));
+                card.appendChild(correctLine);
+
+                reviewContainer.appendChild(card);
+            });
+
+            if (orderedReview.length === 0) {
+                const note = document.createElement("p");
+                note.className = "muted";
+                note.textContent =
+                    "The server did not return answer-review details. Please check the submit API response.";
+                reviewContainer.appendChild(note);
+            }
+        }
+
+
+        /* ==============================
+           FINISH QUIZ
+        ============================== */
+
+        async function finishQuiz(timeUp = false) {
+
+            if (submitting) return;
+
+
+            submitting = true;
+
+
+            if (timerInterval) {
+
+                clearInterval(timerInterval);
+
+                timerInterval = null;
+
+            }
+
+
+            if (!studentId) {
+
+                submitting = false;
+
+                showError(
+                    "Student login not found. Please login again."
+                );
+
+                return;
+
+            }
+
+
+            // Send ORIGINAL answer keys to backend
+
+            const answerList = Object.keys(answers).map(
+                questionId => ({
+
+                    questionId: parseInt(questionId, 10),
+
+                    answer: answers[questionId]
+
+                })
+            );
+
+
+            try {
+
+                const response = await fetch(
+                    API_BASE + "/api/TestAttempt/submit",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            studentId: studentId,
+
+                            testId: parseInt(actualTestId, 10),
+
+                            answers: answerList
+
+                        })
+
+                    }
+                );
+
+
+                let data = {};
+
+                try {
+
+                    data = await response.json();
+
+                } catch {
+
+                    data = {};
+
+                }
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to submit quiz."
+                    );
+
+                }
+
+
+                document.getElementById("quizArea").style.display =
+                    "none";
+
+
+                const resultCard =
+                    document.getElementById("resultCard");
+
+                resultCard.style.display = "block";
+
+                resultCard.style.visibility = "visible";
+
+                resultCard.style.opacity = "1";
+
+
+                const leaderboardBox =
+                    document.getElementById("leaderboard");
+
+                leaderboardBox.style.display = "block";
+
+                leaderboardBox.style.visibility = "visible";
+
+                leaderboardBox.style.opacity = "1";
+
+
+                document.getElementById("score").innerText =
+
+                    data.score + " / " + data.totalQuestions;
+
+                // Use the secure answer review returned after submission.
+                renderAnswerReview(data.answerReview);
+
+
+                let message = "Great job!";
+
+
+                if (data.percentage >= 90) {
+
+                    message =
+                        "Excellent! You're a quiz champion! 🏆";
+
+                } else if (data.percentage >= 75) {
+
+                    message =
+                        "Amazing performance! Keep it up! 🎉";
+
+                } else if (data.percentage >= 50) {
+
+                    message =
+                        "Good attempt! You can improve even more. 💪";
+
+                } else {
+
+                    message =
+                        "Keep practicing. You've got this! 📚";
+
+                }
+
+
+                if (timeUp) {
+
+                    message = "Time's up! " + message;
+
+                }
+
+
+                document.getElementById("resultMessage").innerText =
+                    message;
+
+
+                await loadLeaderboard();
+
+
+            } catch (error) {
+
+                console.error("SUBMIT ERROR:", error);
+
+                submitting = false;
+
+                showError(
+                    error.message || "Unable to submit quiz."
+                );
+
+            }
+
+        }
+
+
+        /* ==============================
+           LOAD LEADERBOARD
+        ============================== */
+
+        async function loadLeaderboard() {
+
+            const leaderboardBox =
+                document.getElementById("leaderboard");
+
+            const leaderboardList =
+                document.getElementById("leaderboardList");
+
+
+            leaderboardBox.style.display = "block";
+
+            leaderboardBox.style.visibility = "visible";
+
+            leaderboardBox.style.opacity = "1";
+
+
+            leaderboardList.innerHTML = `
+
+                            <div class="leaderboard-empty">
+                                ⏳ Loading leaderboard...
+                            </div>
+
+                        `;
+
+
+            try {
+
+                if (!sessionId) {
+
+                    throw new Error(
+                        "Live quiz session ID is missing."
+                    );
+
+                }
+
+
+                const response = await fetch(
+
+                    API_BASE +
+
+                    "/api/LiveQuiz/leaderboard/" +
+
+                    encodeURIComponent(sessionId)
+
+                );
+
+
+                let data = {};
+
+                try {
+
+                    data = await response.json();
+
+                } catch {
+
+                    data = {};
+
+                }
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to load leaderboard."
+                    );
+
+                }
+
+
+                const leaderboard =
+                    data.leaderboard || [];
+
+                leaderboardList.innerHTML = "";
+
+
+                if (leaderboard.length === 0) {
+
+                    leaderboardList.innerHTML = `
+
+                                    <div class="leaderboard-empty">
+                                        🏆 No leaderboard data available yet.
+                                    </div>
+
+                                `;
+
+                    return;
+
+                }
+
+
+                leaderboard.forEach(item => {
+
+                    let medal = item.rank;
+
+
+                    if (item.rank === 1) {
+
+                        medal = "🥇";
+
+                    } else if (item.rank === 2) {
+
+                        medal = "🥈";
+
+                    } else if (item.rank === 3) {
+
+                        medal = "🥉";
+
+                    }
+
+
+                    const div =
+                        document.createElement("div");
+
+                    div.className = "leaderboard-item";
+
+
+                    const rank =
+                        document.createElement("div");
+
+                    rank.className = "leaderboard-rank";
+
+                    rank.textContent = medal;
+
+
+                    const name =
+                        document.createElement("div");
+
+                    name.className = "leaderboard-name";
+
+                    name.textContent =
+                        item.studentName ?? "Student";
+
+
+                    const percentage =
+                        document.createElement("div");
+
+                    percentage.className =
+                        "leaderboard-percent";
+
+                    percentage.textContent =
+                        `${item.percentage ?? 0}%`;
+
+
+                    name.appendChild(percentage);
+
+
+                    const score =
+                        document.createElement("div");
+
+                    score.className =
+                        "leaderboard-score";
+
+                    score.textContent =
+
+                        `${item.score ?? 0}/` +
+                        `${item.totalQuestions ?? 0}`;
+
+
+                    div.appendChild(rank);
+
+                    div.appendChild(name);
+
+                    div.appendChild(score);
+
+
+                    leaderboardList.appendChild(div);
+
+                });
+
+
+            } catch (error) {
+
+                console.error(
+                    "LEADERBOARD ERROR:",
+                    error
+                );
+
+
+                leaderboardBox.style.display = "block";
+
+                leaderboardBox.style.visibility = "visible";
+
+                leaderboardBox.style.opacity = "1";
+
+
+                leaderboardList.innerHTML = "";
+
+
+                const message =
+                    document.createElement("div");
+
+                message.className =
+                    "leaderboard-empty";
+
+                message.textContent =
+
+                    "⚠️ Leaderboard unavailable: " +
+
+                    (error.message ||
+                        "Please try again later.");
+
+
+                leaderboardList.appendChild(message);
+
+            }
+
+        }
+
+
+        /* ==============================
+           ERROR HANDLING
+        ============================== */
+
+        function showError(message) {
+
+            if (timerInterval) {
+
+                clearInterval(timerInterval);
+
+                timerInterval = null;
+
+            }
+
+
+            document.getElementById("loading").style.display =
+                "none";
+
+            document.getElementById("quizArea").style.display =
+                "none";
+
+            document.getElementById("resultCard").style.display =
+                "none";
+
+            document.getElementById("errorBox").style.display =
+                "block";
+
+            document.getElementById("errorText").innerText =
+                message;
+
+        }
+
+
+        /* ==============================
+           DASHBOARD
+        ============================== */
+
+        function goDashboard() {
+
+            window.location.href =
+                "/student-dashboard.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

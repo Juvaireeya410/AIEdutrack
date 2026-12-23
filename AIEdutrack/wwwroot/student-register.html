@@ -1,0 +1,361 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFF7EB">
+
+    <title>Student Register - AIEdutrack</title>
+
+    <style>
+        :root {
+            --peach: #F8D6C5;
+            --coral: #F07868;
+            --coral-dark: #D96550;
+            --coral-light: #FFF0E9;
+            --cream: #FFF7EB;
+            --text: #633E34;
+            --muted: #92766B;
+            --border: #F0D9C9;
+            --white: #FFFFFF;
+            --shadow: 0 15px 40px rgba(99, 62, 52, 0.10);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, rgba(248, 214, 197, .45), transparent 35%), var(--cream);
+            color: var(--text);
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--peach), #F7BDAA);
+            color: var(--text);
+            padding: 19px clamp(20px, 8%, 100px);
+            border-bottom: 1px solid rgba(217, 101, 80, .12);
+            box-shadow: 0 4px 18px rgba(99, 62, 52, .06);
+        }
+
+            header h2 {
+                margin: 0;
+                font-size: 1.5rem;
+                font-weight: 800;
+                letter-spacing: -.5px;
+            }
+
+        .container {
+            width: calc(100% - 32px);
+            max-width: 440px;
+            margin: 48px auto;
+            background: var(--white);
+            padding: 35px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            animation: fadeIn .4s ease;
+        }
+
+        .register-icon {
+            width: 66px;
+            height: 66px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: var(--coral-light);
+            font-size: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0 0 10px;
+            font-size: clamp(1.65rem, 5vw, 2rem);
+            letter-spacing: -.6px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin: 0 0 30px;
+            line-height: 1.6;
+            font-size: .96rem;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: .94rem;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #FFFCF9;
+            color: var(--text);
+            font-size: 16px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+            input::placeholder {
+                color: #B29A90;
+            }
+
+            input:hover {
+                border-color: #E8B8A6;
+            }
+
+            input:focus {
+                border-color: var(--coral);
+                background: var(--white);
+                box-shadow: 0 0 0 4px rgba(240, 120, 104, .13);
+            }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(120deg, var(--coral), var(--coral-dark));
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(217, 101, 80, .20);
+            transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+        }
+
+            button:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 24px rgba(217, 101, 80, .28);
+            }
+
+            button:focus-visible,
+            .login:focus-visible {
+                outline: 3px solid rgba(240, 120, 104, .4);
+                outline-offset: 4px;
+            }
+
+            button:disabled {
+                opacity: .65;
+                cursor: not-allowed;
+            }
+
+        .login {
+            display: block;
+            text-align: center;
+            margin-top: 24px;
+            color: var(--muted);
+            font-size: .93rem;
+            line-height: 1.6;
+        }
+
+            .login a {
+                color: var(--coral-dark);
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+                .login a:hover {
+                    text-decoration: underline;
+                }
+
+        .footer-note {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #F5E9E1;
+            color: var(--muted);
+            text-align: center;
+            font-size: .82rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 17px 20px;
+            }
+
+                header h2 {
+                    font-size: 1.35rem;
+                }
+
+            .container {
+                margin: 28px auto;
+                padding: 27px 21px;
+                border-radius: 18px;
+            }
+
+            .subtitle {
+                margin-bottom: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h2>🎓 AIEdutrack</h2>
+    </header>
+
+    <main class="container">
+
+        <div class="register-icon" aria-hidden="true">📝</div>
+
+        <h1>Student Register</h1>
+
+        <p class="subtitle">
+            Create your student account and start your learning journey.
+        </p>
+
+        <form id="registerForm" onsubmit="registerStudent(event)">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text"
+                       id="name"
+                       name="name"
+                       placeholder="Enter your name"
+                       autocomplete="name"
+                       maxlength="100"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       maxlength="254"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Create your password"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <button type="submit" id="registerButton">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="login">
+            Already have an account?
+            <a href="student-login.html">Login here</a>
+        </div>
+
+        <div class="footer-note">
+            Learn better. Track your progress. Grow every day. 🌱
+        </div>
+
+    </main>
+
+    <script>
+        async function registerStudent(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            const registerButton =
+                document.getElementById("registerButton");
+
+            if (!name || !email || !password) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            registerButton.disabled = true;
+            registerButton.innerText = "Creating Account...";
+
+            try {
+                const response = await fetch(
+                    `${window.AIEDUTRACK_API_BASE}/api/Student/register`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    alert(data.message || "Registration failed. Please try again.");
+                    return;
+                }
+
+                alert("Registration successful! Please login.");
+
+                window.location.href = "student-login.html";
+
+            } catch (error) {
+                console.error("Registration error:", error);
+
+                alert(
+                    "Unable to connect with server. Please check whether the API is running."
+                );
+
+            } finally {
+                registerButton.disabled = false;
+                registerButton.innerText = "Create Account";
+            }
+        }
+    </script>
+
+</body>
+</html>
+```
